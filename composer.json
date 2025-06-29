@@ -115,6 +115,15 @@
         "fix:php:cs-fixer": "\"./.phive/php-cs-fixer\" fix --config=./Build/php-cs-fixer/config.php Build bin src tests",
         "fix:php:rector": "rector process --config=./Build/rector/config.php",
         "fix:php:sniff": "phpcbf --standard=./Build/phpcs/config.xml Build bin src tests",
+        "generate:class-diagram": [
+            "composer require --dev tasuku43/mermaid-class-diagram:0.6.0",
+            "mermaid-class-diagram generate --path src --exclude-relationships composition > class-diagram.md",
+            "perl -i -0pe 's/(    %% start of the generated part).*(    %% end of the generated part)/\\1\\nCLASS_DIAGRAM\\n\\2/s' README.md",
+            "sed -i -n '/CLASS_DIAGRAM/!{p;d;}; r class-diagram.md' README.md",
+            "sed -i -E 's/(classDiagram)/\\1\\n    direction LR\\n/' README.md",
+            "rm class-diagram.md",
+            "composer remove --dev tasuku43/mermaid-class-diagram"
+        ],
         "phpstan:baseline": "phpstan --configuration=./Build/phpstan/phpstan.neon --allow-empty-baseline --generate-baseline=./Build/phpstan/phpstan-baseline.neon",
         "phpstan:clearcache": "phpstan clear-result-cache"
     },
@@ -138,6 +147,7 @@
         "fix:php:cs-fixer": "Fixes the code style with PHP-CS-Fixer.",
         "fix:php:rector": "Updates the code with Rector.",
         "fix:php:sniff": "Fixes the code style with PHP_CodeSniffer.",
+        "generate:class-diagram": "Updates the class diagram in the README.md file.",
         "phpstan:baseline": "Updates the PHPStan baseline file to match the code.",
         "phpstan:clearcache": "Clears the PHPStan cache."
     }
