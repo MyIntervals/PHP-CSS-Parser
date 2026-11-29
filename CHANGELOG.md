@@ -33,6 +33,7 @@ Please also have a look at our
 
 ### Fixed
 
+- Render the comments of `@namespace` rules (#0000)
 - Do not throw for an escaped non-ASCII character without multibyte support or
   with a single-byte charset (#1745)
 - Do not throw for a non-ASCII character after an incomplete Unicode escape
