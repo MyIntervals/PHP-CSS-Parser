@@ -362,6 +362,18 @@ final class ValueTest extends TestCase
     /**
      * @test
      */
+    public function parsesUnicodeRangeWithLowercasePrefix(): void
+    {
+        $parserState = new ParserState('u+0025-00ff', Settings::create());
+
+        $result = Value::parsePrimitiveValue($parserState);
+
+        self::assertSame('U+0025-00ff', $result);
+    }
+
+    /**
+     * @test
+     */
     public function parseValueDoesNotAcceptMicrosoftFilterInStrictMode(): void
     {
         $parserState = new ParserState(
