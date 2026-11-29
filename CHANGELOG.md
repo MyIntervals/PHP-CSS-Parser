@@ -33,7 +33,7 @@ Please also have a look at our
 
 ### Fixed
 
-- Parse `unicode-range` values with a lowercase `u+` prefix (#0000)
+- Parse `unicode-range` values with a lowercase `u+` prefix (#1750)
 - Do not throw for an escaped non-ASCII character without multibyte support or
   with a single-byte charset (#1745)
 - Do not throw for a non-ASCII character after an incomplete Unicode escape
