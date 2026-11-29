@@ -101,6 +101,18 @@ final class CSSStringTest extends TestCase
     /**
      * @test
      */
+    public function renderedNewlineIsParsedAsNewlineBeforeHexDigit(): void
+    {
+        $rendered = (new CSSString("1\n2"))->render(OutputFormat::create());
+
+        $result = CSSString::parse(new ParserState($rendered, Settings::create()));
+
+        self::assertSame("1\n2", $result->getString());
+    }
+
+    /**
+     * @test
+     */
     public function parseParsesSingleQuotedStringWithWhitespace(): void
     {
         $parserState = new ParserState("'a b'", Settings::create());

@@ -33,6 +33,8 @@ Please also have a look at our
 
 ### Fixed
 
+- Render a newline in a string so that a following hex digit is not taken as
+  part of its escape (#0000)
 - Do not throw for an escaped non-ASCII character without multibyte support or
   with a single-byte charset (#1745)
 - Do not throw for a non-ASCII character after an incomplete Unicode escape
