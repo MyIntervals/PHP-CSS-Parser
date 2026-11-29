@@ -18,6 +18,17 @@ use TRegx\PhpUnit\DataProviders\DataProvider;
 final class ParserStateTest extends TestCase
 {
     /**
+     * @return array<non-empty-string, array{0: bool}>
+     */
+    public static function provideMultibyteSupportFlag(): array
+    {
+        return [
+            'with multibyte support' => [true],
+            'without multibyte support' => [false],
+        ];
+    }
+
+    /**
      * @test
      */
     public function constructorThrowsForTextThatIsNotValidUtf8(): void
@@ -52,10 +63,12 @@ final class ParserStateTest extends TestCase
 
     /**
      * @test
+     *
+     * @dataProvider provideMultibyteSupportFlag
      */
-    public function parseIdentifierAcceptsMultibyteCharacters(): void
+    public function parseIdentifierAcceptsUtf8Characters(bool $multibyteSupport): void
     {
-        $subject = new ParserState('Café', Settings::create()->withMultibyteSupport(true));
+        $subject = new ParserState('Café', Settings::create()->withMultibyteSupport($multibyteSupport));
 
         $result = $subject->parseIdentifier(false);
 
@@ -86,15 +99,25 @@ final class ParserStateTest extends TestCase
      *
      * @param non-empty-string $character
      *
-     * @dataProvider provideIdentifierCharacter
+     * @dataProvider provideIdentifierCharacterAndMultibyteSupportFlag
      */
-    public function parseCharacterForIdentifierConsumesIdentifierCharacter(string $character): void
-    {
-        $subject = new ParserState($character, Settings::create()->withMultibyteSupport(true));
+    public function parseCharacterForIdentifierConsumesIdentifierCharacter(
+        string $character,
+        bool $multibyteSupport
+    ): void {
+        $subject = new ParserState($character, Settings::create()->withMultibyteSupport($multibyteSupport));
 
         $result = $subject->parseCharacter(true);
 
         self::assertSame($character, $result);
+    }
+
+    /**
+     * @return DataProvider<non-empty-string, array{0: non-empty-string, 1: bool}>
+     */
+    public static function provideIdentifierCharacterAndMultibyteSupportFlag(): DataProvider
+    {
+        return DataProvider::cross(self::provideIdentifierCharacter(), self::provideMultibyteSupportFlag());
     }
 
     /**
@@ -118,15 +141,25 @@ final class ParserStateTest extends TestCase
      *
      * @param non-empty-string $character
      *
-     * @dataProvider provideNonIdentifierCharacter
+     * @dataProvider provideNonIdentifierCharacterAndMultibyteSupportFlag
      */
-    public function parseCharacterForIdentifierReturnsNullForNonIdentifierCharacter(string $character): void
-    {
-        $subject = new ParserState($character, Settings::create()->withMultibyteSupport(true));
+    public function parseCharacterForIdentifierReturnsNullForNonIdentifierCharacter(
+        string $character,
+        bool $multibyteSupport
+    ): void {
+        $subject = new ParserState($character, Settings::create()->withMultibyteSupport($multibyteSupport));
 
         $result = $subject->parseCharacter(true);
 
         self::assertNull($result);
+    }
+
+    /**
+     * @return DataProvider<non-empty-string, array{0: non-empty-string, 1: bool}>
+     */
+    public static function provideNonIdentifierCharacterAndMultibyteSupportFlag(): DataProvider
+    {
+        return DataProvider::cross(self::provideNonIdentifierCharacter(), self::provideMultibyteSupportFlag());
     }
 
     /**
@@ -204,8 +237,10 @@ final class ParserStateTest extends TestCase
 
     /**
      * @test
+     *
+     * @dataProvider provideMultibyteSupportFlag
      */
-    public function parseIdentifierThrowsForTextThatIsNotValidUtf8WithMultibyteSupport(): void
+    public function parseIdentifierThrowsForTextThatIsNotValidUtf8(bool $multibyteSupport): void
     {
         if (\PHP_VERSION_ID < 70304) {
             // https://bugs.php.net/76127
@@ -216,21 +251,10 @@ final class ParserStateTest extends TestCase
         $this->expectExceptionMessage('The CSS is not valid UTF-8.');
         $this->expectExceptionCode(1787112623);
 
-        $subject = new ParserState("a\xFF", Settings::create()->withMultibyteSupport(true));
+        $subject = new ParserState("a\xFF", Settings::create()->withMultibyteSupport($multibyteSupport));
         $subject->parseIdentifier();
     }
 
-    /**
-     * @test
-     */
-    public function parseIdentifierAcceptsUtf8CharactersWithoutMultibyteSupport(): void
-    {
-        $subject = new ParserState('Café', Settings::create()->withMultibyteSupport(false));
-
-        $result = $subject->parseIdentifier(false);
-
-        self::assertSame('Café', $result);
-    }
 
     /**
      * @test
@@ -249,8 +273,10 @@ final class ParserStateTest extends TestCase
 
     /**
      * @test
+     *
+     * @dataProvider provideMultibyteSupportFlag
      */
-    public function parseCharacterThrowsForEscapedTextThatIsNotValidUtf8WithMultibyteSupport(): void
+    public function parseCharacterThrowsForEscapedTextThatIsNotValidUtf8(bool $multibyteSupport): void
     {
         if (\PHP_VERSION_ID < 70304) {
             // https://bugs.php.net/76127
@@ -261,21 +287,22 @@ final class ParserStateTest extends TestCase
         $this->expectExceptionMessage('The CSS is not valid UTF-8.');
         $this->expectExceptionCode(1787112623);
 
-        $subject = new ParserState("\\\xFF", Settings::create()->withMultibyteSupport(true));
+        $subject = new ParserState("\\\xFF", Settings::create()->withMultibyteSupport($multibyteSupport));
         $subject->parseCharacter(true);
     }
 
     /**
      * @test
+     *
+     * @dataProvider provideMultibyteSupportFlag
      */
-    public function parseCharacterReturnsEscapedByteWithoutMultibyteSupport(): void
+    public function parseCharacterReturnsEscapedUtf8Character(bool $multibyteSupport): void
     {
-        // "\xC3\xA9" is "é". Without multibyte support, it is split into two separate "characters".
-        $subject = new ParserState("\\\xC3\xA9", Settings::create()->withMultibyteSupport(false));
+        $subject = new ParserState('\\é', Settings::create()->withMultibyteSupport($multibyteSupport));
 
         $result = $subject->parseCharacter(true);
 
-        self::assertSame("\xC3", $result);
+        self::assertSame('é', $result);
     }
 
     /**
@@ -295,17 +322,17 @@ final class ParserStateTest extends TestCase
 
     /**
      * @test
+     *
+     * @dataProvider provideMultibyteSupportFlag
      */
-    public function parseCharacterKeepsUtf8CharacterAfterIncompleteUnicodeEscapeWithoutMultibyteSupport(): void
+    public function parseCharacterKeepsUtf8CharacterAfterIncompleteUnicodeEscape(bool $multibyteSupport): void
     {
-        // "\xC3\xA9" is "é". Without multibyte support, it is split into two separate "characters",
-        // each of which is not valid UTF-8 on its own.
-        $subject = new ParserState("\\26\xC3\xA9", Settings::create()->withMultibyteSupport(false));
+        $subject = new ParserState('\\26é', Settings::create()->withMultibyteSupport($multibyteSupport));
 
         $result = $subject->parseCharacter(true);
 
         self::assertSame('&', $result);
-        self::assertTrue($subject->comes("\xC3\xA9"));
+        self::assertTrue($subject->comes('é'));
     }
 
     /**
@@ -632,8 +659,10 @@ final class ParserStateTest extends TestCase
 
     /**
      * @test
+     *
+     * @dataProvider provideMultibyteSupportFlag
      */
-    public function consumeWhiteSpaceThrowsForTextThatIsNotValidUtf8WithMultibyteSupport(): void
+    public function consumeWhiteSpaceThrowsForTextThatIsNotValidUtf8(bool $multibyteSupport): void
     {
         if (\PHP_VERSION_ID < 70304) {
             // https://bugs.php.net/76127
@@ -644,16 +673,18 @@ final class ParserStateTest extends TestCase
         $this->expectExceptionMessage('The CSS is not valid UTF-8.');
         $this->expectExceptionCode(1787112623);
 
-        $subject = new ParserState("\xFF body{}", Settings::create()->withMultibyteSupport(true));
+        $subject = new ParserState("\xFF body{}", Settings::create()->withMultibyteSupport($multibyteSupport));
         $subject->consumeWhiteSpace();
     }
 
     /**
      * @test
+     *
+     * @dataProvider provideMultibyteSupportFlag
      */
-    public function consumeWhiteSpaceStopsAtUtf8CharacterWithoutMultibyteSupport(): void
+    public function consumeWhiteSpaceStopsAtUtf8Character(bool $multibyteSupport): void
     {
-        $subject = new ParserState(' é', Settings::create()->withMultibyteSupport(false));
+        $subject = new ParserState(' é', Settings::create()->withMultibyteSupport($multibyteSupport));
 
         $result = $subject->consumeWhiteSpace();
 
@@ -680,9 +711,9 @@ final class ParserStateTest extends TestCase
     /**
      * @test
      */
-    public function consumeExpressionThrowsForTextThatIsNotValidUtf8WithoutMultibyteSupport(): void
+    public function consumeExpressionThrowsForSingleByteCharsetTextThatIsNotValidUtf8(): void
     {
-        $subject = new ParserState("\xFF", Settings::create()->withMultibyteSupport(false));
+        $subject = new ParserState("\xFF", Settings::create()->withDefaultCharset('ISO-8859-1'));
 
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('The CSS is not valid UTF-8.');
@@ -1147,5 +1178,17 @@ final class ParserStateTest extends TestCase
 
         self::assertSame($firstCharacter, $first);
         self::assertSame($secondCharacter, $second);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider provideMultibyteSupportFlag
+     */
+    public function strlenCountsUtf8Characters(bool $multibyteSupport): void
+    {
+        $subject = new ParserState('', Settings::create()->withMultibyteSupport($multibyteSupport));
+
+        self::assertSame(3, $subject->strlen('a€😀'));
     }
 }

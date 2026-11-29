@@ -16,9 +16,22 @@ use Sabberworm\CSS\Value\CSSString;
 final class CSSStringTest extends TestCase
 {
     /**
-     * @test
+     * @return array<non-empty-string, array{0: bool}>
      */
-    public function parseThrowsForUnquotedStringThatIsNotValidUtf8WithMultibyteSupport(): void
+    public static function provideMultibyteSupportFlag(): array
+    {
+        return [
+            'with multibyte support' => [true],
+            'without multibyte support' => [false],
+        ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider provideMultibyteSupportFlag
+     */
+    public function parseThrowsForUnquotedStringThatIsNotValidUtf8(bool $multibyteSupport): void
     {
         if (\PHP_VERSION_ID < 70304) {
             // https://bugs.php.net/76127
@@ -29,16 +42,18 @@ final class CSSStringTest extends TestCase
         $this->expectExceptionMessage('The CSS is not valid UTF-8.');
         $this->expectExceptionCode(1787112623);
 
-        $parserState = new ParserState("\xFF", Settings::create()->withMultibyteSupport(true));
+        $parserState = new ParserState("\xFF", Settings::create()->withMultibyteSupport($multibyteSupport));
         CSSString::parse($parserState);
     }
 
     /**
      * @test
+     *
+     * @dataProvider provideMultibyteSupportFlag
      */
-    public function parseParsesUnquotedStringWithUtf8CharacterWithoutMultibyteSupport(): void
+    public function parseParsesUnquotedStringWithUtf8Character(bool $multibyteSupport): void
     {
-        $parserState = new ParserState('café cd', Settings::create()->withMultibyteSupport(false));
+        $parserState = new ParserState('café cd', Settings::create()->withMultibyteSupport($multibyteSupport));
 
         $result = CSSString::parse($parserState);
 
