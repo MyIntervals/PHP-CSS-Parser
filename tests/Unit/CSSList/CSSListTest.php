@@ -423,6 +423,43 @@ final class CSSListTest extends TestCase
     /**
      * @test
      */
+    public function replaceAfterRemoveReplacesItemProvided(): void
+    {
+        $subject = new ConcreteCSSList();
+        $first = new DeclarationBlock();
+        $second = new DeclarationBlock();
+        $third = new DeclarationBlock();
+        $subject->setContents([$first, $second, $third]);
+        $newItem = new DeclarationBlock();
+
+        $subject->remove($first);
+        $subject->replace($third, $newItem);
+
+        self::assertSame([$second, $newItem], $subject->getContents());
+    }
+
+    /**
+     * @test
+     */
+    public function replaceAfterRemoveDeclarationBlockBySelectorReplacesItemProvided(): void
+    {
+        $subject = new ConcreteCSSList();
+        $first = new DeclarationBlock();
+        $first->setSelectors(['html']);
+        $second = new DeclarationBlock();
+        $third = new DeclarationBlock();
+        $subject->setContents([$first, $second, $third]);
+        $newItem = new DeclarationBlock();
+
+        $subject->removeDeclarationBlockBySelector('html');
+        $subject->replace($third, $newItem);
+
+        self::assertSame([$second, $newItem], $subject->getContents());
+    }
+
+    /**
+     * @test
+     */
     public function removeForItemNotInListReturnsFalse(): void
     {
         $subject = new ConcreteCSSList();
