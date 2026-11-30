@@ -285,7 +285,7 @@ trait DeclarationListTests
 
     /**
      * This covers appending many declarations that all have the same property name, which is the
-     * scenario behind the quadratic run time that adding a declaration without a sibling used to
+     * scenario behind the quadratic time complexity that adding a declaration without a sibling used to
      * have (it appended with `array_splice()`, re-indexing the whole per-property array each time).
      * All the declarations must be kept, in insertion order.
      *
