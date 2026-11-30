@@ -33,6 +33,8 @@ Please also have a look at our
 
 ### Fixed
 
+- Parse keyframe selectors with a decimal percentage (e.g. `33.3%`) instead of
+  dropping the block (#1753)
 - Add a declaration without a sibling in constant instead of linear time, so
   that parsing a declaration block with many same-named declarations is no
   longer quadratic in time complexity (#1747)

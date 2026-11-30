@@ -49,4 +49,53 @@ final class KeyframeSelectorTest extends TestCase
 
         KeyframeSelector::isValid("a\xFF");
     }
+
+    /**
+     * @return array<non-empty-string, array{0: non-empty-string}>
+     */
+    public static function provideValidKeyframeSelectors(): array
+    {
+        return [
+            'from' => ['from'],
+            'to' => ['to'],
+            'integer percentage' => ['50%'],
+            'decimal percentage' => ['50.5%'],
+            'decimal percentage without integer part' => ['.5%'],
+            'decimal percentage with surrounding whitespace' => [' 50.5% '],
+        ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider provideValidKeyframeSelectors
+     */
+    public function isValidReturnsTrueForValidSelector(string $selector): void
+    {
+        self::assertTrue(KeyframeSelector::isValid($selector));
+    }
+
+    /**
+     * @return array<non-empty-string, array{0: non-empty-string}>
+     */
+    public static function provideInvalidKeyframeSelectors(): array
+    {
+        return [
+            'percent sign only' => ['%'],
+            'decimal point without fractional part' => ['50.%'],
+            'two decimal points' => ['5.0.5%'],
+            'whitespace before percent sign' => ['50 %'],
+            'two percentages' => ['50% 60%'],
+        ];
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider provideInvalidKeyframeSelectors
+     */
+    public function isValidReturnsFalseForInvalidSelector(string $selector): void
+    {
+        self::assertFalse(KeyframeSelector::isValid($selector));
+    }
 }

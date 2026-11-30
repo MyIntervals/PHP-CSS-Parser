@@ -67,8 +67,8 @@ class CompoundSelector implements Component
                     )
                 )++ # one or more times
                 |
-                # keyframe animation progress percentage (e.g. 50%)
-                (?:\\d++%)
+                # keyframe animation progress percentage (e.g. 50% or 33.3%)
+                (?:(?:\\d++(?:\\.\\d++)?+|\\.\\d++)%)
             )
             # not ending with whitespace
             (?<!\\s)
