@@ -173,7 +173,7 @@ class RuleSet implements CSSElement, CSSListItem, Positionable, DeclarationList
             // Appending at the end is the common case (e.g. when parsing a declaration block).
             // Doing it directly keeps this constant-time: `array_splice()` re-indexes the entire
             // array on every call, which would make adding many same-named declarations (and hence
-            // parsing a block that contains them) quadratic in their number.
+            // parsing a block that contains them) quadratic in time complexity.
             $this->declarations[$propertyName][] = $declarationToAdd;
         } else {
             \array_splice($this->declarations[$propertyName], $position, 0, [$declarationToAdd]);
