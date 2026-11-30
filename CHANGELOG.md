@@ -33,6 +33,7 @@ Please also have a look at our
 
 ### Fixed
 
+- Parse `unicode-range` values with a lowercase `u+` prefix (#1750)
 - Render the comments of `@namespace` rules (#1749)
 - Split UTF-8 CSS into characters instead of bytes without multibyte support
   (#1748)
