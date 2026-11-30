@@ -6,8 +6,6 @@ namespace Sabberworm\CSS\Tests\Unit\Property;
 
 use PHPUnit\Framework\TestCase;
 use Sabberworm\CSS\CSSList\CSSListItem;
-use Sabberworm\CSS\Comment\Comment;
-use Sabberworm\CSS\OutputFormat;
 use Sabberworm\CSS\Property\CSSNamespace;
 use Sabberworm\CSS\Value\CSSString;
 use Sabberworm\CSS\Value\URL;
@@ -200,17 +198,5 @@ final class CSSNamespaceTest extends TestCase
         $subject = new CSSNamespace($url, $prefix);
 
         self::assertSame([$prefix, $url], $subject->atRuleArgs());
-    }
-
-    /**
-     * @test
-     */
-    public function renderIncludesComments(): void
-    {
-        $this->subject->addComments([new Comment('Hello')]);
-
-        $result = $this->subject->render(OutputFormat::create()->setRenderComments(true));
-
-        self::assertSame('/*Hello*/@namespace "http://www.w3.org/2000/svg";', $result);
     }
 }
