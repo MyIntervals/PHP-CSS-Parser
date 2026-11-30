@@ -76,16 +76,58 @@ class CompoundSelector implements Component
         /ux';
 
     /**
+     * The same as `SELECTOR_VALIDATION_RX`, but for single-byte charsets, where the CSS is not valid UTF-8 and the
+     * characters are not split as UTF-8.  The `u` modifier cannot be used, and the high characters are the bytes
+     * U+00A0 to U+00FF instead of the code points U+00A0 upwards.
+     */
+    private const SELECTOR_VALIDATION_RX_SINGLE_BYTE = '/
+        ^
+            # not starting with whitespace
+            (?!\\s)
+            (?:
+                (?:
+                    # any sequence of valid unescaped characters, except quotes
+                    [a-zA-Z0-9\\xA0-\\xFF_^$|*=~\\[\\]()\\-\\s\\.:#+>,]++
+                    |
+                    # one or more escaped characters
+                    (?:\\\\.)++
+                    |
+                    # quoted text, like in `[id="example"]`
+                    (?:
+                        # opening quote
+                        ([\'"])
+                        (?:
+                            # sequence of characters except closing quote or backslash
+                            (?:(?!\\g{-1}|\\\\).)++
+                            |
+                            # one or more escaped characters
+                            (?:\\\\.)++
+                        )*+ # zero or more times
+                        # closing quote or end (unmatched quote is currently allowed)
+                        (?:\\g{-1}|$)
+                    )
+                )++ # one or more times
+                |
+                # keyframe animation progress percentage (e.g. 50%)
+                (?:\\d++%)
+            )
+            # not ending with whitespace
+            (?<!\\s)
+        $
+        /x';
+
+    /**
      * @var non-empty-string
      */
     private $value;
 
     /**
      * @param non-empty-string $value
+     * @param bool $isUtf8 whether `$value` is encoded in UTF-8, as opposed to a single-byte charset
      */
-    public function __construct(string $value)
+    public function __construct(string $value, bool $isUtf8 = true)
     {
-        $this->setValue($value);
+        $this->setValue($value, $isUtf8);
     }
 
     /**
@@ -224,7 +266,7 @@ class CompoundSelector implements Component
         if ($value === '') {
             throw new UnexpectedTokenException('selector', $nextCharacter, 'literal', $parserState->currentLine());
         }
-        if (!self::isValid($value)) {
+        if (!self::isValid($value, $parserState->usesUtf8Charset())) {
             throw new UnexpectedTokenException(
                 'Selector component is not valid:',
                 '`' . $value . '`',
@@ -233,7 +275,7 @@ class CompoundSelector implements Component
             );
         }
 
-        return new self($value);
+        return new self($value, $parserState->usesUtf8Charset());
     }
 
     /**
@@ -246,12 +288,13 @@ class CompoundSelector implements Component
 
     /**
      * @param non-empty-string $value
+     * @param bool $isUtf8 whether `$value` is encoded in UTF-8, as opposed to a single-byte charset
      *
      * @throws \UnexpectedValueException if `$value` contains invalid characters or has surrounding whitespce
      */
-    public function setValue(string $value): void
+    public function setValue(string $value, bool $isUtf8 = true): void
     {
-        if (!self::isValid($value)) {
+        if (!self::isValid($value, $isUtf8)) {
             throw new \UnexpectedValueException('`' . $value . '` is not a valid compound selector.');
         }
 
@@ -284,9 +327,12 @@ class CompoundSelector implements Component
         ];
     }
 
-    private static function isValid(string $value): bool
+    private static function isValid(string $value, bool $isUtf8 = true): bool
     {
-        $numberOfMatches = \preg_match(self::SELECTOR_VALIDATION_RX, $value);
+        $numberOfMatches = \preg_match(
+            $isUtf8 ? self::SELECTOR_VALIDATION_RX : self::SELECTOR_VALIDATION_RX_SINGLE_BYTE,
+            $value
+        );
         if (!\is_int($numberOfMatches)) {
             throw new \RuntimeException('The selector is not valid UTF-8.', 1787283476);
         }

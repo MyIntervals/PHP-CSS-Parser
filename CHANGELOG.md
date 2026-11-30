@@ -33,6 +33,8 @@ Please also have a look at our
 
 ### Fixed
 
+- Do not throw for non-ASCII characters in selectors with a single-byte
+  charset (#1738)
 - Split UTF-8 CSS into characters instead of bytes without multibyte support
   (#1748)
 - Do not throw for an escaped non-ASCII character without multibyte support or

@@ -200,6 +200,52 @@ final class SelectorTest extends TestCase
     /**
      * @return array<non-empty-string, array{0: non-empty-string}>
      */
+    public static function provideSelectorsWithSingleByteCharacters(): array
+    {
+        return [
+            'class' => [".caf\xE9"],
+            'ID' => ["#caf\xE9"],
+            'type' => ["caf\xE9"],
+            'descendant' => [".a\xE9 .b"],
+            'attribute value' => ["[data-x='caf\xE9']"],
+        ];
+    }
+
+    /**
+     * @test
+     *
+     * @param non-empty-string $selector
+     *
+     * @dataProvider provideSelectorsWithSingleByteCharacters
+     */
+    public function parseWithSingleByteCharsetParsesSelectorWithHighBytes(string $selector): void
+    {
+        $parserState = new ParserState($selector, Settings::create()->withDefaultCharset('ISO-8859-1'));
+
+        $result = Selector::parse($parserState);
+
+        self::assertInstanceOf(Selector::class, $result);
+        self::assertSame($selector, $result->getSelector());
+    }
+
+    /**
+     * @test
+     *
+     * @param non-empty-string $selector
+     *
+     * @dataProvider provideSelectorsWithSingleByteCharacters
+     */
+    public function isValidWithUtf8CharsetThrowsForSelectorWithHighBytes(string $selector): void
+    {
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('The selector is not valid UTF-8.');
+
+        Selector::isValid($selector);
+    }
+
+    /**
+     * @return array<non-empty-string, array{0: non-empty-string}>
+     */
     public static function provideStopCharacters(): array
     {
         return [
