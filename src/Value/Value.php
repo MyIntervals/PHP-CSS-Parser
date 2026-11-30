@@ -236,7 +236,7 @@ abstract class Value implements CSSElement, Positionable
     {
         $codepointMaxLength = 6; // Code points outside BMP can use up to six digits
         $range = '';
-        $parserState->consume(2);
+        $parserState->consumeExpression('/^U\\+/i');
         while (true) {
             if ($parserState->comes('-')) {
                 $codepointMaxLength = 13; // Max length is 2 six-digit code points + the dash(-) between them
