@@ -455,9 +455,11 @@ class ParserState
      */
     public function strlen(string $string): int
     {
-        return $this->parserSettings->hasMultibyteSupport()
-            ? \mb_strlen($string, $this->charset)
-            : \strlen($string);
+        if ($this->parserSettings->hasMultibyteSupport()) {
+            return \mb_strlen($string, $this->charset);
+        }
+
+        return $this->streql($this->charset, 'utf-8') ? \count($this->strsplit($string)) : \strlen($string);
     }
 
     /**
@@ -496,18 +498,17 @@ class ParserState
      */
     private function strsplit(string $string): array
     {
-        if ($this->parserSettings->hasMultibyteSupport()) {
-            if ($this->streql($this->charset, 'utf-8')) {
-                $result = \preg_split('//u', $string, -1, PREG_SPLIT_NO_EMPTY);
-                if (!\is_array($result)) {
-                    throw new \RuntimeException('The CSS is not valid UTF-8.', 1787112623);
-                }
-            } else {
-                $length = \mb_strlen($string, $this->charset);
-                $result = [];
-                for ($i = 0; $i < $length; ++$i) {
-                    $result[] = \mb_substr($string, $i, 1, $this->charset);
-                }
+        // UTF-8 is natively supported by PCRE, so it does not need `mbstring`.
+        if ($this->streql($this->charset, 'utf-8')) {
+            $result = \preg_split('//u', $string, -1, PREG_SPLIT_NO_EMPTY);
+            if (!\is_array($result)) {
+                throw new \RuntimeException('The CSS is not valid UTF-8.', 1787112623);
+            }
+        } elseif ($this->parserSettings->hasMultibyteSupport()) {
+            $length = \mb_strlen($string, $this->charset);
+            $result = [];
+            for ($i = 0; $i < $length; ++$i) {
+                $result[] = \mb_substr($string, $i, 1, $this->charset);
             }
         } else {
             $result = ($string !== '') ? \str_split($string) : [];
@@ -520,7 +521,7 @@ class ParserState
     {
         // Ranges: a-z A-Z 0-9 _ - and code points from U+00A0 upwards,
         // or bytes from 0xA0 upwards if the characters are not split as UTF-8.
-        $pattern = $this->parserSettings->hasMultibyteSupport() && $this->streql($this->charset, 'utf-8')
+        $pattern = $this->streql($this->charset, 'utf-8')
             ? '/^[a-zA-Z0-9_\\x{00A0}-\\x{10FFFF}-]/u'
             : '/^[a-zA-Z0-9_\\xA0-\\xFF-]/';
 
