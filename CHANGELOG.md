@@ -34,6 +34,8 @@ Please also have a look at our
 ### Fixed
 
 - Parse `unicode-range` values with a lowercase `u+` prefix (#1750)
+- Split UTF-8 CSS into characters instead of bytes without multibyte support
+  (#1748)
 - Do not throw for an escaped non-ASCII character without multibyte support or
   with a single-byte charset (#1745)
 - Do not throw for a non-ASCII character after an incomplete Unicode escape
