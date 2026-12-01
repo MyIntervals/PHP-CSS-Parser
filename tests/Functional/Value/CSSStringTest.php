@@ -114,6 +114,33 @@ final class CSSStringTest extends TestCase
     }
 
     /**
+     * @return array<non-empty-string, array{0: non-empty-string}>
+     */
+    public static function provideStringWithNewline(): array
+    {
+        return [
+            'newline before hex digit' => ["1\n2"],
+            'newline before space' => ["1\n 2"],
+        ];
+    }
+
+    /**
+     * @test
+     *
+     * @param non-empty-string $string
+     *
+     * @dataProvider provideStringWithNewline
+     */
+    public function renderedNewlineIsParsedAsNewline(string $string): void
+    {
+        $rendered = (new CSSString($string))->render(OutputFormat::create());
+
+        $result = CSSString::parse(new ParserState($rendered, Settings::create()));
+
+        self::assertSame($string, $result->getString());
+    }
+
+    /**
      * @test
      */
     public function parseParsesSingleQuotedStringWithWhitespace(): void

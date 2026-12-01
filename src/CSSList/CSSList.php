@@ -351,7 +351,7 @@ abstract class CSSList implements CSSElement, CSSListItem, Positionable
     {
         $key = \array_search($itemToRemove, $this->contents, true);
         if ($key !== false) {
-            unset($this->contents[$key]);
+            \array_splice($this->contents, $key, 1);
             return true;
         }
 
@@ -425,10 +425,12 @@ abstract class CSSList implements CSSElement, CSSListItem, Positionable
             if (self::selectorsMatch($item->getSelectors(), $selectors)) {
                 unset($this->contents[$key]);
                 if (!$removeAll) {
-                    return;
+                    break;
                 }
             }
         }
+        // Reindex the contents, so that `splice()` and `replace()` use the right offsets.
+        $this->contents = \array_values($this->contents);
     }
 
     protected function renderListContents(OutputFormat $outputFormat): string

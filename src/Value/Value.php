@@ -168,7 +168,7 @@ abstract class Value implements CSSElement, Positionable
             $value = self::parseMicrosoftFilter($parserState);
         } elseif ($parserState->comes('[')) {
             $value = LineName::parse($parserState);
-        } elseif ($parserState->comes('U+')) {
+        } elseif ($parserState->comes('U+', true)) {
             $value = self::parseUnicodeRangeValue($parserState);
         } else {
             $nextCharacter = $parserState->peek(1);
@@ -236,7 +236,7 @@ abstract class Value implements CSSElement, Positionable
     {
         $codepointMaxLength = 6; // Code points outside BMP can use up to six digits
         $range = '';
-        $parserState->consume('U+');
+        $parserState->consumeExpression('/^U\\+/i');
         while (true) {
             if ($parserState->comes('-')) {
                 $codepointMaxLength = 13; // Max length is 2 six-digit code points + the dash(-) between them

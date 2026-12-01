@@ -35,12 +35,21 @@ Please also have a look at our
 
 - Do not throw for non-ASCII characters in selectors with a single-byte
   charset (#1738)
+- Replace or insert the right item after removing an item from a CSS list
+  (#1751)
+- Render a newline in a string so that a following hex digit is not taken as
+  part of its escape (#1752)
+- Parse `unicode-range` values with a lowercase `u+` prefix (#1750)
+- Render the comments of `@namespace` rules (#1749)
 - Split UTF-8 CSS into characters instead of bytes without multibyte support
   (#1748)
 - Do not throw for an escaped non-ASCII character without multibyte support or
   with a single-byte charset (#1745)
 - Do not throw for a non-ASCII character after an incomplete Unicode escape
   without multibyte support or with a single-byte charset (#1746)
+- Add a declaration without a sibling in constant instead of linear time, so
+  that parsing a declaration block with many same-named declarations is no
+  longer quadratic in time complexity (#1747)
 - Do not throw for non-ASCII characters in an unquoted string without
   multibyte support or with a single-byte charset (#1742)
 - Do not throw for a non-ASCII character after whitespace without multibyte
