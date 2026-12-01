@@ -436,7 +436,7 @@ class ParserState
     }
 
     /**
-     * @internal since 9.6.0
+     * @internal
      */
     public function usesUtf8Charset(): bool
     {

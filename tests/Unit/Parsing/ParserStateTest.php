@@ -76,6 +76,35 @@ final class ParserStateTest extends TestCase
     }
 
     /**
+     * @return array<non-empty-string, array{0: non-empty-string, 1: bool}>
+     */
+    public static function provideDefaultCharset(): array
+    {
+        return [
+            'utf-8' => ['utf-8', true],
+            'UTF-8 uppercase' => ['UTF-8', true],
+            'iso-8859-1' => ['ISO-8859-1', false],
+            'windows-1252' => ['windows-1252', false],
+        ];
+    }
+
+    /**
+     * @test
+     *
+     * @param non-empty-string $defaultCharset
+     *
+     * @dataProvider provideDefaultCharset
+     */
+    public function usesUtf8CharsetReturnsWhetherTheDefaultCharsetIsUtf8(
+        string $defaultCharset,
+        bool $expectedResult
+    ): void {
+        $subject = new ParserState('a{}', Settings::create()->withDefaultCharset($defaultCharset));
+
+        self::assertSame($expectedResult, $subject->usesUtf8Charset());
+    }
+
+    /**
      * @return array<non-empty-string, array{0: non-empty-string}>
      */
     public static function provideIdentifierCharacter(): array
