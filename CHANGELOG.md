@@ -33,6 +33,10 @@ Please also have a look at our
 
 ### Fixed
 
+- Render a newline in a string so that a following hex digit is not taken as
+  part of its escape (#1752)
+- Parse `unicode-range` values with a lowercase `u+` prefix (#1750)
+- Render the comments of `@namespace` rules (#1749)
 - Split UTF-8 CSS into characters instead of bytes without multibyte support
   (#1748)
 - Do not throw for an escaped non-ASCII character without multibyte support or

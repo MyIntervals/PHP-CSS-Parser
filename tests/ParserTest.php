@@ -197,7 +197,7 @@ final class ParserTest extends TestCase
                 self::assertSame('"¥"', $firstContentDeclarationAsString);
             }
             if ($selector === '.test-7') {
-                self::assertSame('"\\A"', $firstContentDeclarationAsString);
+                self::assertSame('"\\A "', $firstContentDeclarationAsString);
             }
             if ($selector === '.test-8') {
                 self::assertSame('"\\"\\""', $firstContentDeclarationAsString);

@@ -47,7 +47,8 @@ class CSSNamespace implements AtRule, Positionable
      */
     public function render(OutputFormat $outputFormat): string
     {
-        return '@namespace ' . ($this->prefix === null ? '' : $this->prefix . ' ')
+        return $outputFormat->getFormatter()->comments($this)
+            . '@namespace ' . ($this->prefix === null ? '' : $this->prefix . ' ')
             . $this->url->render($outputFormat) . ';';
     }
 

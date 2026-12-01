@@ -122,7 +122,8 @@ class CSSString extends PrimitiveValue
         $charactersToEscape .= ($outputFormat->getStringQuotingType() === '"' ? '"' : "'");
         $withEscapedQuotes = \addcslashes($string, $charactersToEscape);
 
-        $withNewlineEncoded = \str_replace("\n", '\\A', $withEscapedQuotes);
+        // The space ends the escape, so that a following hex digit is not taken as part of it.
+        $withNewlineEncoded = \str_replace("\n", '\\A ', $withEscapedQuotes);
 
         return $withNewlineEncoded;
     }
