@@ -33,6 +33,8 @@ Please also have a look at our
 
 ### Fixed
 
+- Replace or insert the right item after removing an item from a CSS list
+  (#1751)
 - Render a newline in a string so that a following hex digit is not taken as
   part of its escape (#1752)
 - Parse `unicode-range` values with a lowercase `u+` prefix (#1750)
