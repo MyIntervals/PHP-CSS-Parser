@@ -78,7 +78,7 @@ final class ParserStateTest extends TestCase
     /**
      * @return array<non-empty-string, array{0: non-empty-string, 1: bool}>
      */
-    public static function provideDefaultCharset(): array
+    public static function provideCharsetAndWhetherItIsUtf8(): array
     {
         return [
             'utf-8' => ['utf-8', true],
@@ -93,7 +93,7 @@ final class ParserStateTest extends TestCase
      *
      * @param non-empty-string $defaultCharset
      *
-     * @dataProvider provideDefaultCharset
+     * @dataProvider provideCharsetAndWhetherItIsUtf8
      */
     public function usesUtf8CharsetReturnsWhetherTheDefaultCharsetIsUtf8(
         string $defaultCharset,
