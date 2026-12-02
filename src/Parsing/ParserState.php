@@ -435,6 +435,14 @@ class ParserState
         return $this->substr($this->currentPosition, -1);
     }
 
+    /**
+     * @internal
+     */
+    public function usesUtf8Charset(): bool
+    {
+        return $this->streql($this->charset, 'utf-8');
+    }
+
     public function streql(string $string1, string $string2, bool $caseInsensitive = true): bool
     {
         return $caseInsensitive

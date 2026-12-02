@@ -39,6 +39,10 @@ class CompoundSelector implements Component
         '', // `ParserState::peek()` returns empty string rather than `ParserState::EOF` when end of string is reached
     ];
 
+    /**
+     * Template for the selector validation regex, filled in by `getSelectorValidationMatcher()`: the first
+     * placeholder is the high characters of the valid unescaped characters, the second is the `u` modifier.
+     */
     private const SELECTOR_VALIDATION_RX = '/
         ^
             # not starting with whitespace
@@ -46,7 +50,7 @@ class CompoundSelector implements Component
             (?:
                 (?:
                     # any sequence of valid unescaped characters, except quotes
-                    [a-zA-Z0-9\\x{00A0}-\\x{FFFF}_^$|*=~\\[\\]()\\-\\s\\.:#+>,]++
+                    [a-zA-Z0-9%1$s_^$|*=~\\[\\]()\\-\\s\\.:#+>,]++
                     |
                     # one or more escaped characters
                     (?:\\\\.)++
@@ -67,13 +71,13 @@ class CompoundSelector implements Component
                     )
                 )++ # one or more times
                 |
-                # keyframe animation progress percentage (e.g. 50%)
-                (?:\\d++%)
+                # keyframe animation progress percentage (e.g. 50 per cent)
+                (?:\\d++%%)
             )
             # not ending with whitespace
             (?<!\\s)
         $
-        /ux';
+        /x%2$s';
 
     /**
      * @var non-empty-string
@@ -82,10 +86,11 @@ class CompoundSelector implements Component
 
     /**
      * @param non-empty-string $value
+     * @param bool $isUtf8 whether `$value` is encoded in UTF-8, as opposed to a single-byte charset
      */
-    public function __construct(string $value)
+    public function __construct(string $value, bool $isUtf8 = true)
     {
-        $this->setValue($value);
+        $this->setValue($value, $isUtf8);
     }
 
     /**
@@ -224,7 +229,7 @@ class CompoundSelector implements Component
         if ($value === '') {
             throw new UnexpectedTokenException('selector', $nextCharacter, 'literal', $parserState->currentLine());
         }
-        if (!self::isValid($value)) {
+        if (!self::isValid($value, $parserState->usesUtf8Charset())) {
             throw new UnexpectedTokenException(
                 'Selector component is not valid:',
                 '`' . $value . '`',
@@ -233,7 +238,7 @@ class CompoundSelector implements Component
             );
         }
 
-        return new self($value);
+        return new self($value, $parserState->usesUtf8Charset());
     }
 
     /**
@@ -246,12 +251,13 @@ class CompoundSelector implements Component
 
     /**
      * @param non-empty-string $value
+     * @param bool $isUtf8 whether `$value` is encoded in UTF-8, as opposed to a single-byte charset
      *
      * @throws \UnexpectedValueException if `$value` contains invalid characters or has surrounding whitespce
      */
-    public function setValue(string $value): void
+    public function setValue(string $value, bool $isUtf8 = true): void
     {
-        if (!self::isValid($value)) {
+        if (!self::isValid($value, $isUtf8)) {
             throw new \UnexpectedValueException('`' . $value . '` is not a valid compound selector.');
         }
 
@@ -284,14 +290,31 @@ class CompoundSelector implements Component
         ];
     }
 
-    private static function isValid(string $value): bool
+    private static function isValid(string $value, bool $isUtf8 = true): bool
     {
-        $numberOfMatches = \preg_match(self::SELECTOR_VALIDATION_RX, $value);
+        $numberOfMatches = \preg_match(self::getSelectorValidationMatcher($isUtf8), $value);
         if (!\is_int($numberOfMatches)) {
-            throw new \RuntimeException('The selector is not valid UTF-8.', 1787283476);
+            throw new \RuntimeException('The selector is not valid for the charset.', 1787283476);
         }
 
         return $numberOfMatches === 1;
+    }
+
+    /**
+     * Fills in the differences between UTF-8 and single-byte charsets into the regex template.
+     *
+     * In a single-byte charset, the CSS is not valid UTF-8 and the characters are not split as UTF-8, so the `u`
+     * modifier cannot be used and the high characters are the bytes U+00A0 to U+00FF instead of the code points
+     * U+00A0 upwards.
+     *
+     * @return non-empty-string
+     */
+    private static function getSelectorValidationMatcher(bool $isUtf8): string
+    {
+        $highCharacters = $isUtf8 ? '\\x{00A0}-\\x{FFFF}' : '\\xA0-\\xFF';
+        $modifier = $isUtf8 ? 'u' : '';
+
+        return \sprintf(self::SELECTOR_VALIDATION_RX, $highCharacters, $modifier);
     }
 
     /**
