@@ -33,6 +33,8 @@ Please also have a look at our
 
 ### Fixed
 
+- Parse keyframe selectors with a decimal percentage (e.g. `33.3%`) instead of
+  dropping the block (#1753)
 - Do not throw for non-ASCII characters in selectors with a single-byte
   charset (#1754)
 - Add a declaration without a sibling in constant instead of linear time, so

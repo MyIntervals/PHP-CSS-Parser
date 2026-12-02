@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace Sabberworm\CSS\Tests\Unit\Property\Selector;
 
 use PHPUnit\Framework\TestCase;
+use Sabberworm\CSS\Parsing\ParserState;
+use Sabberworm\CSS\Parsing\UnexpectedTokenException;
 use Sabberworm\CSS\Property\Selector\Component;
 use Sabberworm\CSS\Property\Selector\CompoundSelector;
 use Sabberworm\CSS\Renderable;
+use Sabberworm\CSS\Settings;
 use TRegx\PhpUnit\DataProviders\DataProvider;
 
 /**
@@ -77,6 +80,20 @@ final class CompoundSelectorTest extends TestCase
     }
 
     /**
+     * These are only valid as part of a keyframe selector.
+     *
+     * @return array<non-empty-string, array{0: non-empty-string}>
+     */
+    public static function provideKeyframePercentage(): array
+    {
+        return [
+            'integer percentage' => ['50%'],
+            'decimal percentage' => ['50.5%'],
+            'decimal percentage without integer part' => ['.5%'],
+        ];
+    }
+
+    /**
      * @return array<non-empty-string, array{0: string}>
      */
     public static function provideInvalidCompoundSelector(): array
@@ -88,6 +105,8 @@ final class CompoundSelectorTest extends TestCase
             'line feed' => ["\n"],
             'carriage return' => ["\r"],
             'percent sign' => ['%'],
+            'percentage with decimal point without fractional part' => ['50.%'],
+            'percentage with two decimal points' => ['5.0.5%'],
             // This is currently broken.
             // 'hash only' => ['#'],
             // This is currently broken.
@@ -116,6 +135,7 @@ final class CompoundSelectorTest extends TestCase
      * @param non-empty-string $value
      *
      * @dataProvider provideCompoundSelectorAndSpecificity
+     * @dataProvider provideKeyframePercentage
      */
     public function constructsWithValueProvided(string $value): void
     {
@@ -157,6 +177,7 @@ final class CompoundSelectorTest extends TestCase
      * @param non-empty-string $value
      *
      * @dataProvider provideCompoundSelectorAndSpecificity
+     * @dataProvider provideKeyframePercentage
      */
     public function setValueSetsValueProvided(string $value): void
     {
@@ -190,6 +211,7 @@ final class CompoundSelectorTest extends TestCase
      * @param non-empty-string $value
      *
      * @dataProvider provideCompoundSelectorAndSpecificity
+     * @dataProvider provideKeyframePercentage
      */
     public function getValueReturnsValueProvidedToConstructor(string $value): void
     {
@@ -206,6 +228,7 @@ final class CompoundSelectorTest extends TestCase
      * @param non-empty-string $value
      *
      * @dataProvider provideCompoundSelectorAndSpecificity
+     * @dataProvider provideKeyframePercentage
      */
     public function getValueReturnsValueProvidedToSetValue(string $value): void
     {
@@ -271,6 +294,7 @@ final class CompoundSelectorTest extends TestCase
      * @param non-empty-string $value
      *
      * @dataProvider provideCompoundSelectorAndSpecificity
+     * @dataProvider provideKeyframePercentage
      */
     public function getArrayRepresentationIncludesValue(string $value): void
     {
@@ -279,5 +303,31 @@ final class CompoundSelectorTest extends TestCase
         $result = $subject->getArrayRepresentation();
 
         self::assertSame($value, $result['value']);
+    }
+
+    /**
+     * @test
+     *
+     * @param non-empty-string $value
+     *
+     * @dataProvider provideKeyframePercentage
+     */
+    public function parsesKeyframePercentage(string $value): void
+    {
+        $subject = CompoundSelector::parse(new ParserState($value, Settings::create()));
+
+        self::assertSame($value, $subject->getArrayRepresentation()['value']);
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider provideInvalidCompoundSelector
+     */
+    public function parseThrowsExceptionWithInvalidValue(string $value): void
+    {
+        $this->expectException(UnexpectedTokenException::class);
+
+        CompoundSelector::parse(new ParserState($value, Settings::create()));
     }
 }

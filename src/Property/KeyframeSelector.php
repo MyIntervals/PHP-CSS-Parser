@@ -38,8 +38,8 @@ class KeyframeSelector extends Selector
                 )
             )*+ # zero or more times
             |
-            # keyframe animation progress percentage (e.g. 50%), untrimmed
-            \\s*+\\d++%\\s*+
+            # keyframe animation progress percentage (e.g. 50% or 33.3%), untrimmed
+            \\s*+(?:\\d++(?:\\.\\d++)?+|\\.\\d++)%\\s*+
         )$
         /ux';
 }
