@@ -165,7 +165,7 @@ final class CompoundSelectorTest extends TestCase
     public function constructorThrowsForValueThatIsNotValidUtf8(): void
     {
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('The selector is not valid UTF-8.');
+        $this->expectExceptionMessage('The selector is not valid for the charset.');
         $this->expectExceptionCode(1787283476);
 
         new CompoundSelector("a\xFF");
