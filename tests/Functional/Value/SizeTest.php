@@ -239,6 +239,39 @@ final class SizeTest extends TestCase
     }
 
     /**
+     * @return array<non-empty-string, array{0: non-empty-string, 1: float, 2: ?non-empty-string}>
+     */
+    public static function provideNumberWithLeadingPlusSign(): array
+    {
+        return [
+            'integer with unit' => ['+5px', 5.0, 'px'],
+            'decimal with unit' => ['+1.5em', 1.5, 'em'],
+            'decimal without leading zero' => ['+.5em', 0.5, 'em'],
+            'number without unit' => ['+2', 2.0, null],
+            'scientific notation' => ['+1e3', 1000.0, null],
+        ];
+    }
+
+    /**
+     * @test
+     *
+     * @param non-empty-string $css
+     * @param ?non-empty-string $expectedUnit
+     *
+     * @dataProvider provideNumberWithLeadingPlusSign
+     */
+    public function parsesNumberWithLeadingPlusSign(string $css, float $expectedNumber, ?string $expectedUnit): void
+    {
+        $parserState = new ParserState($css, Settings::create());
+
+        $result = Size::parse($parserState);
+
+        self::assertSame($expectedNumber, $result->getNumber());
+        self::assertSame($expectedUnit, $result->getUnit());
+        self::assertTrue($parserState->isEnd());
+    }
+
+    /**
      * @test
      */
     public function parsesDecimalWithoutLeadingZero(): void

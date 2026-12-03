@@ -494,6 +494,54 @@ final class ValueTest extends TestCase
     }
 
     /**
+     * @return array<non-empty-string, array{0: non-empty-string, 1: non-empty-string}>
+     */
+    public static function provideValueWithLeadingPlusSignAndExpectedRendering(): array
+    {
+        return [
+            'single length' => ['+5px', '5px'],
+            'length without leading zero' => ['+.5em', '.5em'],
+            'number without unit' => ['+1.5', '1.5'],
+            'second length in a list' => ['1px +2px', '1px 2px'],
+            'length before a slash' => ['+1.5em/1', '1.5em/1'],
+            'function argument' => ['translate(+5px,-5px)', 'translate(5px,-5px)'],
+            'color component' => ['rgb(+10 20 30)', '#0a141e'],
+            'calc operand' => ['calc(+1px * 2)', 'calc(1px * 2)'],
+        ];
+    }
+
+    /**
+     * @test
+     *
+     * @param non-empty-string $css
+     * @param non-empty-string $expectedRendering
+     *
+     * @dataProvider provideValueWithLeadingPlusSignAndExpectedRendering
+     */
+    public function parsesNumberWithLeadingPlusSignAsSize(string $css, string $expectedRendering): void
+    {
+        $parserState = new ParserState($css, Settings::create());
+
+        $result = Value::parseValue($parserState, self::DEFAULT_DELIMITERS);
+
+        self::assertInstanceOf(Value::class, $result);
+        self::assertSame($expectedRendering, $result->render(OutputFormat::createCompact()));
+    }
+
+    /**
+     * @test
+     */
+    public function parsesPlusOperatorWithWhitespaceInCalcAsOperator(): void
+    {
+        $parserState = new ParserState('calc(1px + .5em)', Settings::create());
+
+        $result = Value::parseValue($parserState, self::DEFAULT_DELIMITERS);
+
+        self::assertInstanceOf(CalcFunction::class, $result);
+        self::assertSame('calc(1px + .5em)', $result->render(OutputFormat::createCompact()));
+    }
+
+    /**
      * @test
      */
     public function parsesBracketedValueAsLineName(): void

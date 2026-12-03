@@ -158,6 +158,8 @@ abstract class Value implements CSSElement, Positionable
             || ($parserState->comes('-.')
                 && \is_numeric($parserState->peek(1, 2)))
             || (($parserState->comes('-') || $parserState->comes('.')) && \is_numeric($parserState->peek(1, 1)))
+            || ($parserState->comes('+') && \is_numeric($parserState->peek(1, 1)))
+            || ($parserState->comes('+.') && \is_numeric($parserState->peek(1, 2)))
         ) {
             $value = Size::parse($parserState);
         } elseif ($parserState->comes('#') || self::comesColorFunction($parserState)) {

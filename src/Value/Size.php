@@ -145,6 +145,9 @@ class Size extends PrimitiveValue
         $number = '';
         if ($parserState->comes('-')) {
             $number .= $parserState->consume('-');
+        } elseif ($parserState->comes('+')) {
+            // A leading plus sign does not change the number, so it is not kept.
+            $parserState->consume('+');
         }
         while (\is_numeric($parserState->peek()) || $parserState->comes('.') || $parserState->comes('e', true)) {
             if ($parserState->comes('.')) {
