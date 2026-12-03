@@ -33,6 +33,8 @@ Please also have a look at our
 
 ### Fixed
 
+- Parse numbers with a leading plus sign (e.g. `+5px`) as sizes instead of
+  rendering invalid CSS or throwing (#1757)
 - Parse keyframe selectors with a decimal percentage (e.g. `33.3%`) instead of
   dropping the block (#1753)
 - Do not throw for non-ASCII characters in selectors with a single-byte
