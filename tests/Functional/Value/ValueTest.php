@@ -12,6 +12,7 @@ use Sabberworm\CSS\Parsing\UnexpectedEOFException;
 use Sabberworm\CSS\Parsing\UnexpectedTokenException;
 use Sabberworm\CSS\Settings;
 use Sabberworm\CSS\Value\CalcFunction;
+use Sabberworm\CSS\Value\CalcRuleValueList;
 use Sabberworm\CSS\Value\Color;
 use Sabberworm\CSS\Value\CSSFunction;
 use Sabberworm\CSS\Value\CSSString;
@@ -494,19 +495,61 @@ final class ValueTest extends TestCase
     }
 
     /**
-     * @return array<non-empty-string, array{0: non-empty-string, 1: non-empty-string}>
+     * @return array<non-empty-string, array{0: non-empty-string, 1: array<string, mixed>}>
      */
-    public static function provideValueWithLeadingPlusSignAndExpectedRendering(): array
+    public static function provideValueWithLeadingPlusSignAndExpectedArrayRepresentation(): array
     {
         return [
-            'single length' => ['+5px', '5px'],
-            'length without leading zero' => ['+.5em', '.5em'],
-            'number without unit' => ['+1.5', '1.5'],
-            'second length in a list' => ['1px +2px', '1px 2px'],
-            'length before a slash' => ['+1.5em/1', '1.5em/1'],
-            'function argument' => ['translate(+5px,-5px)', 'translate(5px,-5px)'],
-            'color component' => ['rgb(+10 20 30)', '#0a141e'],
-            'calc operand' => ['calc(+1px * 2)', 'calc(1px * 2)'],
+            'single length' => ['+5px', ['class' => 'Size', 'number' => 5.0, 'unit' => 'px']],
+            'length without leading zero' => ['+.5em', ['class' => 'Size', 'number' => 0.5, 'unit' => 'em']],
+            'number without unit' => ['+1.5', ['class' => 'Size', 'number' => 1.5, 'unit' => null]],
+            'second length in a list' => [
+                '1px +2px',
+                [
+                    'class' => 'RuleValueList',
+                    'components' => [
+                        ['class' => 'Size', 'number' => 1.0, 'unit' => 'px'],
+                        ['class' => 'Size', 'number' => 2.0, 'unit' => 'px'],
+                    ],
+                    'separator' => ' ',
+                ],
+            ],
+            'length before a slash' => [
+                '+1.5em/1',
+                [
+                    'class' => 'RuleValueList',
+                    'components' => [
+                        ['class' => 'Size', 'number' => 1.5, 'unit' => 'em'],
+                        ['class' => 'Size', 'number' => 1.0, 'unit' => null],
+                    ],
+                    'separator' => '/',
+                ],
+            ],
+            'function argument' => [
+                'translate(+5px,-5px)',
+                [
+                    'class' => 'CSSFunction',
+                    'name' => 'translate',
+                    'components' => [
+                        ['class' => 'Size', 'number' => 5.0, 'unit' => 'px'],
+                        ['class' => 'Size', 'number' => -5.0, 'unit' => 'px'],
+                    ],
+                    'separator' => ',',
+                ],
+            ],
+            'color component' => [
+                'rgb(+10 20 30)',
+                [
+                    'class' => 'Color',
+                    'name' => 'rgb',
+                    'components' => [
+                        'r' => ['class' => 'Size', 'number' => 10.0, 'unit' => null],
+                        'g' => ['class' => 'Size', 'number' => 20.0, 'unit' => null],
+                        'b' => ['class' => 'Size', 'number' => 30.0, 'unit' => null],
+                    ],
+                    'separator' => ',',
+                ],
+            ],
         ];
     }
 
@@ -514,18 +557,38 @@ final class ValueTest extends TestCase
      * @test
      *
      * @param non-empty-string $css
-     * @param non-empty-string $expectedRendering
+     * @param array<string, mixed> $expectedArrayRepresentation
      *
-     * @dataProvider provideValueWithLeadingPlusSignAndExpectedRendering
+     * @dataProvider provideValueWithLeadingPlusSignAndExpectedArrayRepresentation
      */
-    public function parsesNumberWithLeadingPlusSignAsSize(string $css, string $expectedRendering): void
+    public function parsesNumberWithLeadingPlusSignAsSize(string $css, array $expectedArrayRepresentation): void
     {
         $parserState = new ParserState($css, Settings::create());
 
         $result = Value::parseValue($parserState, self::DEFAULT_DELIMITERS);
 
         self::assertInstanceOf(Value::class, $result);
-        self::assertSame($expectedRendering, $result->render(OutputFormat::createCompact()));
+        self::assertSame($expectedArrayRepresentation, $result->getArrayRepresentation());
+    }
+
+    /**
+     * @test
+     */
+    public function parsesNumberWithLeadingPlusSignInCalcAsSize(): void
+    {
+        $parserState = new ParserState('calc(+1px * 2)', Settings::create());
+
+        $result = Value::parseValue($parserState, self::DEFAULT_DELIMITERS);
+
+        self::assertInstanceOf(CalcFunction::class, $result);
+        self::assertSame(
+            [
+                ['class' => 'Size', 'number' => 1.0, 'unit' => 'px'],
+                '*',
+                ['class' => 'Size', 'number' => 2.0, 'unit' => null],
+            ],
+            self::getCalcComponentsRepresentation($result)
+        );
     }
 
     /**
@@ -538,7 +601,41 @@ final class ValueTest extends TestCase
         $result = Value::parseValue($parserState, self::DEFAULT_DELIMITERS);
 
         self::assertInstanceOf(CalcFunction::class, $result);
-        self::assertSame('calc(1px + .5em)', $result->render(OutputFormat::createCompact()));
+        self::assertSame(
+            [
+                ['class' => 'Size', 'number' => 1.0, 'unit' => 'px'],
+                '+',
+                ['class' => 'Size', 'number' => 0.5, 'unit' => 'em'],
+            ],
+            self::getCalcComponentsRepresentation($result)
+        );
+    }
+
+    /**
+     * `CalcFunction::getArrayRepresentation()` is not implemented yet,
+     * so this returns the components of its expression instead,
+     * with operators as strings.
+     *
+     * @return list<array<string, mixed>|string>
+     */
+    private static function getCalcComponentsRepresentation(CalcFunction $calcFunction): array
+    {
+        $arguments = $calcFunction->getListComponents();
+        self::assertCount(1, $arguments);
+        $expression = $arguments[0];
+        self::assertInstanceOf(CalcRuleValueList::class, $expression);
+
+        return \array_map(
+            /**
+             * @param Value|string $component
+             *
+             * @return array<string, mixed>|string
+             */
+            static function ($component) {
+                return \is_string($component) ? $component : $component->getArrayRepresentation();
+            },
+            $expression->getListComponents()
+        );
     }
 
     /**

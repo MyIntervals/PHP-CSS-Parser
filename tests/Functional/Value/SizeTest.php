@@ -241,7 +241,7 @@ final class SizeTest extends TestCase
     /**
      * @return array<non-empty-string, array{0: non-empty-string, 1: float, 2: ?non-empty-string}>
      */
-    public static function provideNumberWithLeadingPlusSign(): array
+    public static function provideNumberOrDimensionWithLeadingPlusSignAndExpectedRepresentation(): array
     {
         return [
             'integer with unit' => ['+5px', 5.0, 'px'],
@@ -258,7 +258,7 @@ final class SizeTest extends TestCase
      * @param non-empty-string $css
      * @param ?non-empty-string $expectedUnit
      *
-     * @dataProvider provideNumberWithLeadingPlusSign
+     * @dataProvider provideNumberOrDimensionWithLeadingPlusSignAndExpectedRepresentation
      */
     public function parsesNumberWithLeadingPlusSign(string $css, float $expectedNumber, ?string $expectedUnit): void
     {
