@@ -179,6 +179,18 @@ final class CSSStringTest extends TestCase
     }
 
     /**
+     * @test
+     */
+    public function parseReplacesEscapedZeroSurrogateAndOutOfRangeCodePointsWithReplacementCharacter(): void
+    {
+        $parserState = new ParserState('"a\\0 b\\D800 c\\110000"', Settings::create());
+
+        $result = CSSString::parse($parserState);
+
+        self::assertSame("a\u{FFFD}b\u{FFFD}c\u{FFFD}", $result->getString());
+    }
+
+    /**
      * @return array<non-empty-string, array{0: non-empty-string}>
      */
     public static function provideUnquotedStringTerminators(): array

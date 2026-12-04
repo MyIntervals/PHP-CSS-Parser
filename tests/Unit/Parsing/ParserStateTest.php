@@ -381,12 +381,54 @@ final class ParserStateTest extends TestCase
     }
 
     /**
+     * @return array<non-empty-string, array{0: non-empty-string}>
+     */
+    public static function provideEscapedCodePointToBeReplaced(): array
+    {
+        return [
+            'zero' => ['\\0'],
+            'zero with six digits' => ['\\000000'],
+            'lowest surrogate' => ['\\D800'],
+            'highest surrogate' => ['\\DFFF'],
+            'just beyond the Unicode range' => ['\\110000'],
+            'highest six-digit value' => ['\\FFFFFF'],
+        ];
+    }
+
+    /**
+     * @return DataProvider<non-empty-string, array{0: non-empty-string, 1: bool}>
+     */
+    public static function provideEscapedCodePointToBeReplacedAndIdentifierFlag(): DataProvider
+    {
+        return DataProvider::cross(
+            self::provideEscapedCodePointToBeReplaced(),
+            ['for identifier' => [true], 'for string' => [false]]
+        );
+    }
+
+    /**
+     * @test
+     *
+     * @dataProvider provideEscapedCodePointToBeReplacedAndIdentifierFlag
+     */
+    public function parseCharacterReturnsReplacementCharacterForEscapedInvalidCodePoint(
+        string $escape,
+        bool $isForIdentifier
+    ): void {
+        $subject = new ParserState($escape, Settings::create());
+
+        $result = $subject->parseCharacter($isForIdentifier);
+
+        self::assertSame("\u{FFFD}", $result);
+    }
+
+    /**
      * @test
      */
     public function parseCharacterThrowsForEscapedCodePointThatCannotBeConverted(): void
     {
-        // 0xFFFFFF is outside the Unicode range, so `\iconv` cannot convert it.
-        $subject = new ParserState('\\FFFFFF', Settings::create());
+        // U+20AC (euro sign) does not exist in ISO-8859-1, so `\iconv` cannot convert it.
+        $subject = new ParserState('\\20AC', Settings::create()->withDefaultCharset('ISO-8859-1'));
 
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage(

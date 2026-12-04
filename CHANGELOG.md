@@ -33,6 +33,8 @@ Please also have a look at our
 
 ### Fixed
 
+- Parse an escaped zero, surrogate or out-of-range code point (e.g. `\0` or
+  `\D800`) as U+FFFD instead of a NUL character or throwing
 - Parse numbers with a leading plus sign (e.g. `+5px`) as sizes instead of
   rendering invalid CSS or throwing (#1757)
 - Parse keyframe selectors with a decimal percentage (e.g. `33.3%`) instead of
