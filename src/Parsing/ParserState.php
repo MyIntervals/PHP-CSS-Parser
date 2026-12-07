@@ -180,6 +180,11 @@ class ParserState
                 }
             }
             $codePoint = \intval($hexCodePoint, 16);
+            // Zero, a surrogate or a code point beyond the Unicode range is replaced with U+FFFD.
+            // See https://www.w3.org/TR/css-syntax-3/#consume-escaped-code-point
+            if ($codePoint === 0 || ($codePoint >= 0xD800 && $codePoint <= 0xDFFF) || $codePoint > 0x10FFFF) {
+                $codePoint = 0xFFFD;
+            }
             $utf32EncodedCharacter = '';
             for ($i = 0; $i < 4; ++$i) {
                 $utf32EncodedCharacter .= \chr($codePoint & 0xff);
