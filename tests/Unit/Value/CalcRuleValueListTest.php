@@ -7,6 +7,7 @@ namespace Sabberworm\CSS\Tests\Unit\Value;
 use PHPUnit\Framework\TestCase;
 use Sabberworm\CSS\Value\CalcRuleValueList;
 use Sabberworm\CSS\Value\RuleValueList;
+use Sabberworm\CSS\Value\Size;
 
 /**
  * @covers \Sabberworm\CSS\Value\CalcRuleValueList
@@ -60,12 +61,71 @@ final class CalcRuleValueListTest extends TestCase
     /**
      * @test
      */
-    public function getArrayRepresentationThrowsException(): void
+    public function getArrayRepresentationIncludesClassName(): void
     {
-        $this->expectException(\BadMethodCallException::class);
-
         $subject = new CalcRuleValueList();
 
-        $subject->getArrayRepresentation();
+        $result = $subject->getArrayRepresentation();
+
+        self::assertSame('CalcRuleValueList', $result['class']);
+    }
+
+    /**
+     * @test
+     */
+    public function getArrayRepresentationIncludesOnlyClassAndComponents(): void
+    {
+        $subject = new CalcRuleValueList();
+
+        $result = $subject->getArrayRepresentation();
+
+        self::assertSame(['class', 'components'], \array_keys($result));
+    }
+
+    /**
+     * @test
+     */
+    public function getArrayRepresentationHasFirstOperandAtFirstComponentIndex(): void
+    {
+        $subject = new CalcRuleValueList();
+        $subject->addListComponent(new Size(50, '%'));
+        $subject->addListComponent('-');
+        $subject->addListComponent(new Size(1, 'px'));
+
+        $result = $subject->getArrayRepresentation();
+
+        self::assertEquals(50, $result['components'][0]['number']);
+        self::assertSame('%', $result['components'][0]['unit']);
+    }
+
+    /**
+     * @test
+     */
+    public function getArrayRepresentationHasOperatorAtSecondComponentIndex(): void
+    {
+        $subject = new CalcRuleValueList();
+        $subject->addListComponent(new Size(50, '%'));
+        $subject->addListComponent('-');
+        $subject->addListComponent(new Size(1, 'px'));
+
+        $result = $subject->getArrayRepresentation();
+
+        self::assertSame('-', $result['components'][1]['value']);
+    }
+
+    /**
+     * @test
+     */
+    public function getArrayRepresentationHasSecondOperandAtThirdComponentIndex(): void
+    {
+        $subject = new CalcRuleValueList();
+        $subject->addListComponent(new Size(50, '%'));
+        $subject->addListComponent('-');
+        $subject->addListComponent(new Size(1, 'px'));
+
+        $result = $subject->getArrayRepresentation();
+
+        self::assertEquals(1, $result['components'][2]['number']);
+        self::assertSame('px', $result['components'][2]['unit']);
     }
 }

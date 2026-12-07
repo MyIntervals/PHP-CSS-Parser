@@ -28,6 +28,12 @@ class CalcRuleValueList extends RuleValueList
      */
     public function getArrayRepresentation(): array
     {
-        throw new \BadMethodCallException('`getArrayRepresentation` is not yet implemented for `' . self::class . '`');
+        // `CalcRuleValueList` has no additional properties beyond `RuleValueList`.
+        // The only difference is the class name, which is taken care of by the parent implementation.
+        // However, the `$separator` property of `RuleValueList` is not applicable, so is removed.
+        $representation = parent::getArrayRepresentation();
+        unset($representation['separator']);
+
+        return $representation;
     }
 }
