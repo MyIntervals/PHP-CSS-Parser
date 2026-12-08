@@ -101,6 +101,22 @@ class CalcFunction extends CSSFunction
      */
     public function getArrayRepresentation(): array
     {
-        throw new \BadMethodCallException('`getArrayRepresentation` is not yet implemented for `' . self::class . '`');
+        // `CalcFunction` has no additional properties beyond `CSSFunction`.
+        // The only difference is the class name, which is taken care of by the parent implementation.
+        $representation = parent::getArrayRepresentation();
+
+        // However, it is currently parsed with `$components` becoming a single-element `RuleValueList` wrapping a
+        // `CalcRuleValueList`.  So it is unwrapped if that's the case to simplify the representation.
+        if (
+            \count($representation['components']) === 1
+            && $representation['components'][0]['class'] === 'CalcRuleValueList'
+        ) {
+            $representation['components'] = $representation['components'][0]['components'];
+        }
+
+        // Also, the `$separator` property from `CSSFunction` is irrelevant.
+        unset($representation['separator']);
+
+        return $representation;
     }
 }
