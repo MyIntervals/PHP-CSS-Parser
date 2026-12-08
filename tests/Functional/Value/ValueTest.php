@@ -12,7 +12,6 @@ use Sabberworm\CSS\Parsing\UnexpectedEOFException;
 use Sabberworm\CSS\Parsing\UnexpectedTokenException;
 use Sabberworm\CSS\Settings;
 use Sabberworm\CSS\Value\CalcFunction;
-use Sabberworm\CSS\Value\CalcRuleValueList;
 use Sabberworm\CSS\Value\Color;
 use Sabberworm\CSS\Value\CSSFunction;
 use Sabberworm\CSS\Value\CSSString;
@@ -550,6 +549,18 @@ final class ValueTest extends TestCase
                     'separator' => ',',
                 ],
             ],
+            'calc function' => [
+                'calc(+1px * 2)',
+                [
+                    'class' => 'CalcFunction',
+                    'name' => 'calc',
+                    'components' => [
+                        ['class' => 'Size', 'number' => 1.0, 'unit' => 'px'],
+                        ['class' => 'string', 'value' => '*'],
+                        ['class' => 'Size', 'number' => 2.0, 'unit' => null],
+                    ],
+                ],
+            ],
         ];
     }
 
@@ -572,26 +583,8 @@ final class ValueTest extends TestCase
     }
 
     /**
-     * @test
-     */
-    public function parsesNumberWithLeadingPlusSignInCalcAsSize(): void
-    {
-        $parserState = new ParserState('calc(+1px * 2)', Settings::create());
-
-        $result = Value::parseValue($parserState, self::DEFAULT_DELIMITERS);
-
-        self::assertInstanceOf(CalcFunction::class, $result);
-        self::assertSame(
-            [
-                ['class' => 'Size', 'number' => 1.0, 'unit' => 'px'],
-                '*',
-                ['class' => 'Size', 'number' => 2.0, 'unit' => null],
-            ],
-            self::getCalcComponentsRepresentation($result)
-        );
-    }
-
-    /**
+     * Note this also confirms the values are parsed correcly, though the main focus is on the `+` operator.
+     *
      * @test
      */
     public function parsesPlusOperatorWithWhitespaceInCalcAsOperator(): void
@@ -603,38 +596,15 @@ final class ValueTest extends TestCase
         self::assertInstanceOf(CalcFunction::class, $result);
         self::assertSame(
             [
-                ['class' => 'Size', 'number' => 1.0, 'unit' => 'px'],
-                '+',
-                ['class' => 'Size', 'number' => 0.5, 'unit' => 'em'],
+                'class' => 'CalcFunction',
+                'name' => 'calc',
+                'components' => [
+                    ['class' => 'Size', 'number' => 1.0, 'unit' => 'px'],
+                    ['class' => 'string', 'value' => '+'],
+                    ['class' => 'Size', 'number' => 0.5, 'unit' => 'em'],
+                ],
             ],
-            self::getCalcComponentsRepresentation($result)
-        );
-    }
-
-    /**
-     * `CalcFunction::getArrayRepresentation()` is not implemented yet,
-     * so this returns the components of its expression instead,
-     * with operators as strings.
-     *
-     * @return list<array<string, mixed>|string>
-     */
-    private static function getCalcComponentsRepresentation(CalcFunction $calcFunction): array
-    {
-        $arguments = $calcFunction->getListComponents();
-        self::assertCount(1, $arguments);
-        $expression = $arguments[0];
-        self::assertInstanceOf(CalcRuleValueList::class, $expression);
-
-        return \array_map(
-            /**
-             * @param Value|string $component
-             *
-             * @return array<string, mixed>|string
-             */
-            static function ($component) {
-                return \is_string($component) ? $component : $component->getArrayRepresentation();
-            },
-            $expression->getListComponents()
+            $result->getArrayRepresentation()
         );
     }
 
