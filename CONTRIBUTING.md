@@ -86,7 +86,7 @@ composer check:tests:unit
 ## Coding Style
 
 Please use the same coding style
-([PER 2.0](https://www.php-fig.org/per/coding-style/)) as the rest of the code.
+([PER 3.1](https://www.php-fig.org/per/coding-style/)) as the rest of the code.
 Indentation is four spaces.
 
 We will only merge pull requests that follow the project's coding style.
