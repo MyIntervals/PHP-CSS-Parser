@@ -22,6 +22,7 @@ use Sabberworm\CSS\Property\Selector;
 use Sabberworm\CSS\RuleSet\AtRuleSet;
 use Sabberworm\CSS\RuleSet\DeclarationBlock;
 use Sabberworm\CSS\RuleSet\RuleSet;
+use Sabberworm\CSS\ShortClassNameProvider;
 use Sabberworm\CSS\Value\CSSString;
 use Sabberworm\CSS\Value\URL;
 use Sabberworm\CSS\Value\Value;
@@ -39,6 +40,7 @@ abstract class CSSList implements CSSElement, CSSListItem, Positionable
 {
     use CommentContainer;
     use Position;
+    use ShortClassNameProvider;
 
     /**
      * @var array<int<0, max>, CSSListItem>
@@ -489,7 +491,15 @@ abstract class CSSList implements CSSElement, CSSListItem, Positionable
      */
     public function getArrayRepresentation(): array
     {
-        throw new \BadMethodCallException('`getArrayRepresentation` is not yet implemented for `' . self::class . '`');
+        return [
+            'class' => $this->getShortClassName(),
+            'contents' => \array_map(
+                static function (CSSListItem $item): array {
+                    return $item->getArrayRepresentation();
+                },
+                $this->contents
+            ),
+        ];
     }
 
     /**
