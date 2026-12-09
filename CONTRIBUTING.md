@@ -19,20 +19,28 @@ This is the workflow for contributing changes to this project::
 1. Clone your forked repository locally and install the development
    dependencies.
 1. Create a local branch for your changes.
-1. Add unit tests for your changes.
+1. [Add unit tests for your changes](#unit-test-your-changes).
    These tests should fail without your changes.
 1. Add your changes. Your added unit tests now should pass, and no other tests
-   should be broken. Check that your changes follow the same coding style as the
-   rest of the project.
+   should be broken. Check that your changes follow the same
+   [coding style](#coding-style) as the rest of the project.
 1. Add a changelog entry, newest on top.
-1. Commit and push your changes.
-1. [Create a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests)
+1. [Commit](#git-commits) and push your changes.
+1. [Create a pull request](https://docs.github.com/en/pull-requests/reference/pull-requests)
    for your changes.
 1. Check that the CI build is green. (If it is not, fix the problems listed.)
    Please note that for first-time contributors, you will need to wait for a
    maintainer to allow your CI build to run.
 1. Wait for a review by the maintainers.
-1. Polish your changes as needed until they are ready to be merged.
+1. Polish your changes as needed in additional commits until they are ready to
+   be merged.
+
+## Licensing
+
+This project is licensed under the [MIT License](LICENSE). When you contribute
+code to this project, you agree to license your contribution under the same
+terms, and you are responsible for ensuring that your contribution does not
+violate any third-party licenses.
 
 ## About code reviews
 
@@ -117,19 +125,34 @@ blank line and a more in depth description of 79 characters per line.
 Please use grammatically correct, complete sentences in the commit messages.
 
 Also, please prefix the subject line of the commit message with either
-`[FEATURE]`, `[TASK]`, `[BUGFIX]` OR `[CLEANUP]`. This makes it faster to see
-what a commit is about.
+`[FEATURE]`, `[TASK]`, `[BUGFIX]`, `[DOCS]` OR `[CLEANUP]`. This makes it faster
+to see what a commit is about.
+
+For a deep-dive into writing helpful commit messages, we recommend this
+[blog article on commit messages](https://cbea.ms/git-commit/).
 
 ## Creating pull requests (PRs)
 
 When you create a pull request, please
 [make your PR editable](https://github.com/blog/2247-improving-collaboration-with-forks).
 
-## Rebasing
+Please do not have more than two or three open PRs at once, until those have
+been reviewed and merged.
 
-If other PRs have been merged during the time between your initial PR creation
-and final approval, it may be required that you rebase your changes against the
-latest `main` branch.
+Please do not submit a PR that 'builds on top' of another unmerged PR; please
+wait for the original PR to be reviewed and merged, then submit the follow-up.
+
+Once a PR has been categorized and assigned to you, please do not make further
+changes and additions until it has been reviewed, and then only make changes
+requested in review; further changes and additions can be made in a follow-up
+PR.
+
+## Updating PRs and PR branches
+
+When you update your PR to address review comments, please do so in additional
+commits instead of amending. This will make it easier for reviewers to see what
+changes you've made. The maintainers will squash your commits into a single
+commit when merging.
 
 There are potential pitfalls here if you follow the suggestions from `git`,
 which could leave your branch in an unrecoverable mess,
@@ -158,7 +181,7 @@ To rebase a feature branch to the latest `main`:
    ```bash
    git rebase main
    ```
-1. Resolve the conflicts in the reported files.  (This will typically require
+1. Resolve the conflicts in the reported files. (This will typically require
    reversing the order of the new entries in `CHANGELOG.md`.)  You may use a
    folder `diff` against the copy taken at step 3 to assist, but bear in mind
    that at this stage `git` is partway through rebasing, so some files will have
