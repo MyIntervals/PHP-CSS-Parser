@@ -154,9 +154,6 @@ commits instead of amending. This will make it easier for reviewers to see what
 changes you've made. The maintainers will squash your commits into a single
 commit when merging.
 
-When you want to integrate the lastest changes from `main` into you PR branch,
-please always **rebase** your branch; do not merge `main` into your branch.
-
 There are potential pitfalls here if you follow the suggestions from `git`,
 which could leave your branch in an unrecoverable mess,
 and you having to start over with a new branch and new PR.
