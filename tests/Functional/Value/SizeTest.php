@@ -10,6 +10,7 @@ use Sabberworm\CSS\Parsing\ParserState;
 use Sabberworm\CSS\Parsing\SourceException;
 use Sabberworm\CSS\Settings;
 use Sabberworm\CSS\Value\Size;
+use TRegx\PhpUnit\DataProviders\DataProvider;
 
 /**
  * @covers \Sabberworm\CSS\Value\Size
@@ -183,10 +184,9 @@ final class SizeTest extends TestCase
             '1.23456789e-5' => [1.23456789e-5, '.0000123456789'],
             '-2.5e-8' => [-2.5e-8, '-.000000025'],
             '1e-5' => [1e-5, '.00001'],
-            // TODO: this is the smallest number that can be set without `number_format()` rendering the equivalent of
-            // 1e15 when the locale is set to Portuguese on Windows 10.
-            // Must be a bug in PHP, since `number_format()` is supposed to be locale-independent.
+            '1e-15' => [1e-15, '.000000000000001'],
             '1e-18' => [1e-18, '.000000000000000001'],
+            '1e-40' => [1e-40, '.0000000000000000000000000000000000000001'],
             '10000000000000000000000' => [10000000000000000000000, '10000000000000000000000'],
             // TODO: the expected rendering may vary depending on the precision of the FPU
             '3.0418206565232E+21' => [3.0418206565232E+21, '3041820656523200167936'],
@@ -206,15 +206,39 @@ final class SizeTest extends TestCase
     }
 
     /**
+     * @return array<non-empty-string, array{0: non-empty-string}>
+     */
+    public static function provideLocale(): array
+    {
+        return [
+            'pt_PT' => ['pt_PT'],
+            'pt_PT.UTF-8' => ['pt_PT.UTF-8'],
+            'de_DE' => ['de_DE'],
+            'de_DE.UTF-8' => ['de_DE.UTF-8'],
+            'no' => ['no'],
+        ];
+    }
+
+    /**
+     * @return DataProvider<non-empty-string, array{0: float, 1: non-empty-string, 2: non-empty-string}>
+     */
+    public static function provideNumberAndExpectedRenderingAndLocale(): DataProvider
+    {
+        return DataProvider::cross(self::provideNumberAndExpectedRendering(), self::provideLocale());
+    }
+
+    /**
      * @test
      *
-     * @dataProvider provideNumberAndExpectedRendering
+     * @dataProvider provideNumberAndExpectedRenderingAndLocale
      */
-    public function renderWritesNumberLocaleIndependent(float $number, string $expected): void
+    public function renderWritesNumberLocaleIndependent(float $number, string $expected, string $locale): void
     {
         $subject = new Size($number, 'px');
 
-        \setlocale(LC_ALL, 'pt_PT', 'no');
+        if (\setlocale(LC_ALL, $locale) === false) {
+            self::markTestSkipped('The locale ' . $locale . ' is not available.');
+        }
 
         try {
             $result = $subject->render(OutputFormat::create());

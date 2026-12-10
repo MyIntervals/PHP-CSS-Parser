@@ -298,7 +298,8 @@ class Size extends PrimitiveValue
         $magnitude = $this->number !== 0.0 ? (int) \ceil(\log10(\abs($this->number))) : 0;
         $numberOfDecimals = \max(15 - $magnitude, 0);
 
-        $formattedNumber = \number_format($this->number, $numberOfDecimals, '.', ''); // no thousands separator
+        // `sprintf()` allows at most 53 decimal places; the `F` conversion does not depend on the locale.
+        $formattedNumber = \sprintf('%.' . \min($numberOfDecimals, 53) . 'F', $this->number);
 
         if (\strpos($formattedNumber, '.') !== false) {
             // Remove trailing zeros after decimal point, and perhaps the point itself

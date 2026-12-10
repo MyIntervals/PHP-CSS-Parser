@@ -33,6 +33,8 @@ Please also have a look at our
 
 ### Fixed
 
+- Render small numbers in `Size` correctly regardless of the locale (e.g.
+  `1e-18` with `de_DE.UTF-8`) (#1777)
 - Parse an escaped zero, surrogate or out-of-range code point (e.g. `\0` or
   `\D800`) as U+FFFD instead of a NUL character or throwing (#1758)
 - Parse numbers with a leading plus sign (e.g. `+5px`) as sizes instead of
