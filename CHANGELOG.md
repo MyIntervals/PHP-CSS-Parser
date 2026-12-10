@@ -16,6 +16,8 @@ Please also have a look at our
 
 ### Changed
 
+- Compare the charset with UTF-8 only once in `ParserState` instead of for
+  each identifier character
 - `Size::setSize()` and `getSize()` are renamed to `setNumber()` and
   `getNumber()` (#1731)
 - Use possessive quantifiers and non-capturing groups in the parser regexps to
