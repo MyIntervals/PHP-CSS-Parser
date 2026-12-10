@@ -66,7 +66,7 @@ $parser = new \Sabberworm\CSS\Parser($css, $settings);
 
 ### Manipulation
 
-The resulting data structure consists mainly of five basic types: `CSSList`, `RuleSet`, `Rule`, `Selector` and `Value`. There are two additional types used: `Import` and `Charset`, which you won’t use often.
+The resulting data structure consists mainly of five basic types: `CSSList`, `RuleSet`, `Declaration`, `Selector` and `Value`. There are two additional types used: `Import` and `Charset`, which you won’t use often.
 
 #### CSSList
 
@@ -78,18 +78,18 @@ To append a new item (selector, media query, etc.) to an existing `CSSList`, con
 
 #### RuleSet
 
-`RuleSet` is a container for individual rules. The most common form of a rule set is one constrained by a selector. The following concrete subtypes exist:
+`RuleSet` is a container for individual property declarations. The most common form of a rule set is one constrained by a selector. The following concrete subtypes exist:
 
 * `AtRuleSet` – for generic at-rules for generic at-rules which are not covered by specific classes, i.e., not `@import`, `@charset` or `@media`. A common example for this is `@font-face`.
 * `DeclarationBlock` – a `RuleSet` constrained by a `Selector`; contains an array of selector objects (comma-separated in the CSS) as well as the rules to be applied to the matching elements.
 
-Note: A `CSSList` can contain other `CSSList`s (and `Import`s as well as a `Charset`), while a `RuleSet` can only contain `Rule`s.
+Note: A `CSSList` can contain other `CSSList`s (and `Import`s as well as a `Charset`), while a `RuleSet` can only contain `Declaration`s.
 
-If you want to manipulate a `RuleSet`, use the methods `addRule(Rule $rule)`, `getRules()` and `removeRule($rule)` (which accepts either a `Rule` or a rule name; optionally suffixed by a dash to remove all related rules).
+If you want to manipulate a `RuleSet`, use the methods `addDeclaration()`, `getDeclarations()` and `removeDeclaration()` (which accepts either a `Declaration` or a declaration property name; optionally suffixed by a dash to remove all related declarations).
 
-#### Rule
+#### Declaration
 
-`Rule`s just have a string key (the rule) and a `Value`.
+`Declaration`s just have a string key (the property name) and a `Value`.
 
 #### Value
 
@@ -113,7 +113,7 @@ There are a few convenience methods on `Document` to ease finding, manipulating 
 
 * `getAllDeclarationBlocks()` – does what it says; no matter how deeply nested the selectors are. Aliased as `getAllSelectors()`.
 * `getAllRuleSets()` – does what it says; no matter how deeply nested the rule sets are.
-* `getAllValues()` – finds all `Value` objects inside `Rule`s.
+* `getAllValues()` – finds all `Value` objects inside `Declaration`s.
 
 ## To-Do
 
@@ -693,9 +693,9 @@ classDiagram
     class Renderable {
         <<interface>>
     }
-    class Rule {
+    class Declaration {
     }
-    class RuleContainer {
+    class DeclarationList {
         <<interface>>
     }
     class RuleSet {
@@ -755,7 +755,7 @@ classDiagram
     CSSElement <|.. DeclarationBlock: realization
     CSSListItem <|.. DeclarationBlock: realization
     Positionable <|.. DeclarationBlock: realization
-    RuleContainer <|.. DeclarationBlock: realization
+    DeclarationList <|.. DeclarationBlock: realization
     DeclarationBlock ..> RuleSet : dependency
     DeclarationBlock ..> Selector: dependency
     CSSBlockList <|-- Document: inheritance
@@ -771,15 +771,15 @@ classDiagram
     Parser ..> ParserState: dependency
     ParserState ..> Settings: dependency
     Value <|-- PrimitiveValue: inheritance
-    CSSElement <|.. Rule: realization
-    Commentable <|.. Rule: realization
-    Positionable <|.. Rule: realization
-    Rule ..> RuleValueList: dependency
+    CSSElement <|.. Declaration: realization
+    Commentable <|.. Declaration: realization
+    Positionable <|.. Declaration: realization
+    Declaration ..> RuleValueList: dependency
     CSSElement <|.. RuleSet: realization
     CSSListItem <|.. RuleSet: realization
     Positionable <|.. RuleSet: realization
-    RuleSet ..> Rule: dependency
-    RuleContainer <|.. RuleSet: realization
+    RuleSet ..> Declaration: dependency
+    DeclarationList <|.. RuleSet: realization
     ValueList <|-- RuleValueList: inheritance
     Renderable <|.. Selector: realization
     PrimitiveValue <|-- Size: inheritance
@@ -800,7 +800,7 @@ classDiagram
     Charset ..> Comment: dependency
     Import ..> Comment: dependency
     OutputFormat ..> OutputFormat: dependency
-    Rule ..> Comment: dependency
+    Declaration ..> Comment: dependency
     RuleSet ..> Comment: dependency
     ValueList ..> Value: dependency
 ```
