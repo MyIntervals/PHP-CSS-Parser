@@ -12,6 +12,7 @@ use Sabberworm\CSS\Parsing\UnexpectedTokenException;
 use Sabberworm\CSS\Property\Charset;
 use Sabberworm\CSS\Property\Selector;
 use Sabberworm\CSS\Renderable;
+use Sabberworm\CSS\RuleSet\AtRuleSet;
 use Sabberworm\CSS\RuleSet\DeclarationBlock;
 use Sabberworm\CSS\Tests\Unit\CSSList\Fixtures\ConcreteCSSList;
 use Sabberworm\CSS\Value\CSSString;
@@ -363,13 +364,52 @@ final class CSSListTest extends TestCase
     /**
      * @test
      */
-    public function getArrayRepresentationThrowsException(): void
+    public function getArrayRepresentationIncludesClassName(): void
     {
-        $this->expectException(\BadMethodCallException::class);
-
         $subject = new ConcreteCSSList();
 
-        $subject->getArrayRepresentation();
+        $result = $subject->getArrayRepresentation();
+
+        // Outside of testing, this would be a genuine class, rather than a mock.
+        self::assertSame('ConcreteCSSList', $result['class']);
+    }
+
+    /**
+     * @test
+     */
+    public function getArrayRepresentationIncludesRepresentationsOfContentsInOrder(): void
+    {
+        $subject = new ConcreteCSSList();
+        $charset = 'UTF-8';
+        $atRuleName = 'font-face';
+        $subject->setContents([
+            new Charset(new CSSString($charset)),
+            new AtRuleSet($atRuleName),
+        ]);
+
+        $result = $subject->getArrayRepresentation();
+
+        self::assertSame(
+            [
+                'class' => 'ConcreteCSSList',
+                'contents' => [
+                    [
+                        'class' => 'Charset',
+                        'charset' => [
+                            'class' => 'CSSString',
+                            'contents' => $charset,
+                        ],
+                    ],
+                    [
+                        'class' => 'AtRuleSet',
+                        'declarations' => [],
+                        'atRuleName' => $atRuleName,
+                        'arguments' => '',
+                    ],
+                ],
+            ],
+            $result
+        );
     }
 
     /**
