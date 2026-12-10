@@ -370,6 +370,7 @@ final class CSSListTest extends TestCase
 
         $result = $subject->getArrayRepresentation();
 
+        // Outside of testing, this would be a genuine class, rather than a mock.
         self::assertSame('ConcreteCSSList', $result['class']);
     }
 
