@@ -42,6 +42,13 @@ class ParserState
     private $charset;
 
     /**
+     * whether `$charset` is UTF-8, so that the identifier check does not compare the charset for each character
+     *
+     * @var bool
+     */
+    private $charsetIsUtf8 = false;
+
+    /**
      * @var int<1, max> $lineNumber
      */
     private $lineNumber;
@@ -64,6 +71,7 @@ class ParserState
     public function setCharset(string $charset): void
     {
         $this->charset = $charset;
+        $this->charsetIsUtf8 = $this->streql($this->charset, 'utf-8');
         $this->characters = $this->strsplit($this->text);
     }
 
@@ -534,7 +542,7 @@ class ParserState
     {
         // Ranges: a-z A-Z 0-9 _ - and code points from U+00A0 upwards,
         // or bytes from 0xA0 upwards if the characters are not split as UTF-8.
-        $pattern = $this->streql($this->charset, 'utf-8')
+        $pattern = $this->charsetIsUtf8
             ? '/^[a-zA-Z0-9_\\x{00A0}-\\x{10FFFF}-]/u'
             : '/^[a-zA-Z0-9_\\xA0-\\xFF-]/';
 
