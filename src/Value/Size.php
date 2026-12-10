@@ -298,9 +298,7 @@ class Size extends PrimitiveValue
         $magnitude = $this->number !== 0.0 ? (int) \ceil(\log10(\abs($this->number))) : 0;
         $numberOfDecimals = \max(15 - $magnitude, 0);
 
-        // `number_format()` renders small numbers wrongly with some locales (e.g., `1e-18` as `1000000000000000`
-        // with `de_DE.UTF-8`), whereas the `F` conversion of `sprintf()` does not depend on the locale.
-        // `sprintf()` allows at most 53 decimal places.
+        // `sprintf()` allows at most 53 decimal places; the `F` conversion does not depend on the locale.
         $formattedNumber = \sprintf('%.' . \min($numberOfDecimals, 53) . 'F', $this->number);
 
         if (\strpos($formattedNumber, '.') !== false) {

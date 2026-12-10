@@ -10,6 +10,7 @@ use Sabberworm\CSS\Parsing\ParserState;
 use Sabberworm\CSS\Parsing\SourceException;
 use Sabberworm\CSS\Settings;
 use Sabberworm\CSS\Value\Size;
+use TRegx\PhpUnit\DataProviders\DataProvider;
 
 /**
  * @covers \Sabberworm\CSS\Value\Size
@@ -205,15 +206,39 @@ final class SizeTest extends TestCase
     }
 
     /**
+     * @return array<non-empty-string, array{0: non-empty-string}>
+     */
+    public static function provideLocale(): array
+    {
+        return [
+            'pt_PT' => ['pt_PT'],
+            'pt_PT.UTF-8' => ['pt_PT.UTF-8'],
+            'de_DE' => ['de_DE'],
+            'de_DE.UTF-8' => ['de_DE.UTF-8'],
+            'no' => ['no'],
+        ];
+    }
+
+    /**
+     * @return DataProvider<non-empty-string, array{0: float, 1: non-empty-string, 2: non-empty-string}>
+     */
+    public static function provideNumberAndExpectedRenderingAndLocale(): DataProvider
+    {
+        return DataProvider::cross(self::provideNumberAndExpectedRendering(), self::provideLocale());
+    }
+
+    /**
      * @test
      *
-     * @dataProvider provideNumberAndExpectedRendering
+     * @dataProvider provideNumberAndExpectedRenderingAndLocale
      */
-    public function renderWritesNumberLocaleIndependent(float $number, string $expected): void
+    public function renderWritesNumberLocaleIndependent(float $number, string $expected, string $locale): void
     {
         $subject = new Size($number, 'px');
 
-        \setlocale(LC_ALL, 'pt_PT.UTF-8', 'pt_PT', 'de_DE.UTF-8', 'de_DE', 'no');
+        if (\setlocale(LC_ALL, $locale) === false) {
+            self::markTestSkipped('The locale ' . $locale . ' is not available.');
+        }
 
         try {
             $result = $subject->render(OutputFormat::create());
