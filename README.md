@@ -78,18 +78,18 @@ To append a new item (selector, media query, etc.) to an existing `CSSList`, con
 
 #### RuleSet
 
-`RuleSet` is a container for individual declaration sets. The most common form of a rule set is one constrained by a selector. The following concrete subtypes exist:
+`RuleSet` is a container for individual property declarations. The most common form of a rule set is one constrained by a selector. The following concrete subtypes exist:
 
 * `AtRuleSet` – for generic at-rules for generic at-rules which are not covered by specific classes, i.e., not `@import`, `@charset` or `@media`. A common example for this is `@font-face`.
 * `DeclarationBlock` – a `RuleSet` constrained by a `Selector`; contains an array of selector objects (comma-separated in the CSS) as well as the rules to be applied to the matching elements.
 
 Note: A `CSSList` can contain other `CSSList`s (and `Import`s as well as a `Charset`), while a `RuleSet` can only contain `Declaration`s.
 
-If you want to manipulate a `RuleSet`, use the methods `addDeclaration()`, `getDeclarations()` and `removeDeclaration()` (which accepts either a `Declaration` or a declaration name; optionally suffixed by a dash to remove all related declarations).
+If you want to manipulate a `RuleSet`, use the methods `addDeclaration()`, `getDeclarations()` and `removeDeclaration()` (which accepts either a `Declaration` or a declaration property name; optionally suffixed by a dash to remove all related declarations).
 
 #### Declaration
 
-`Declaration`s just have a string key (the declaration) and a `Value`.
+`Declaration`s just have a string key (the property name) and a `Value`.
 
 #### Value
 
