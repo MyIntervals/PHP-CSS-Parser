@@ -16,6 +16,7 @@ Please also have a look at our
 
 ### Changed
 
+- Drop the `ext-iconv` dependency (#1784)
 - Compare the charset with UTF-8 only once in `ParserState` instead of for
   each identifier character (#1781)
 - `Size::setSize()` and `getSize()` are renamed to `setNumber()` and
