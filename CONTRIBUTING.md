@@ -79,6 +79,17 @@ You can then run the following command:
 phive install
 ```
 
+## Run all checks
+
+Once you have installed the Composer and PHIVE dependencies, run the
+static checks and the test suite together before opening a pull request.
+
+```bash
+composer check
+```
+
+To rerun a single check, use `composer list` to find its script name.
+
 ## Unit-test your changes
 
 Please cover all changes with unit tests and make sure that your code does not
