@@ -141,6 +141,48 @@ final class CSSStringTest extends TestCase
     }
 
     /**
+     * @return array<non-empty-string, array{0: non-empty-string, 1: non-empty-string}>
+     */
+    public static function provideStringWithOtherNewlineCharacter(): array
+    {
+        return [
+            'carriage return' => ["1\r2", '"1\\D 2"'],
+            'form feed' => ["1\f2", '"1\\C 2"'],
+        ];
+    }
+
+    /**
+     * @test
+     *
+     * @param non-empty-string $string
+     * @param non-empty-string $expected
+     *
+     * @dataProvider provideStringWithOtherNewlineCharacter
+     */
+    public function rendersOtherNewlineCharacterEscaped(string $string, string $expected): void
+    {
+        $result = (new CSSString($string))->render(OutputFormat::create());
+
+        self::assertSame($expected, $result);
+    }
+
+    /**
+     * @test
+     *
+     * @param non-empty-string $string
+     *
+     * @dataProvider provideStringWithOtherNewlineCharacter
+     */
+    public function renderedOtherNewlineCharacterIsParsedAsSameCharacter(string $string): void
+    {
+        $rendered = (new CSSString($string))->render(OutputFormat::create());
+
+        $result = CSSString::parse(new ParserState($rendered, Settings::create()));
+
+        self::assertSame($string, $result->getString());
+    }
+
+    /**
      * @test
      */
     public function parseParsesSingleQuotedStringWithWhitespace(): void
