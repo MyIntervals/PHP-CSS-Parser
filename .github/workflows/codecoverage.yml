@@ -19,7 +19,7 @@ jobs:
     code-coverage:
         name: Code coverage
 
-        runs-on: ubuntu-22.04
+        runs-on: ubuntu-26.04
 
         strategy:
             fail-fast: false
