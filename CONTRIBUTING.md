@@ -11,6 +11,11 @@ Please note that this project is released with a
 [Contributor Code of Conduct](CODE_OF_CONDUCT.md). By participating in this
 project, you agree to abide by its terms.
 
+## AI assistance
+
+We do not accept pull requests or issues that are fully automated by AI. All
+communication on GitHub should be done by humans only.
+
 ## General workflow
 
 This is the workflow for contributing changes to this project::
