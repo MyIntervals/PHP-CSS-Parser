@@ -1,7 +1,7 @@
-# Contributing to PHP-CSS-Parser
+# Contributing to this project
 
 Those that wish to contribute bug fixes, new features, refactorings and
-clean-up to PHP-CSS-Parser are more than welcome.
+clean-up to this project are more than welcome.
 
 When you contribute, please take the following things into account:
 
