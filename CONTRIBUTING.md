@@ -16,8 +16,8 @@ project, you agree to abide by its terms.
 This is the workflow for contributing changes to this project::
 
 1. [Fork the Git repository](https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project).
-1. Clone your forked repository locally and install the development
-   dependencies.
+1. Clone your forked repository locally and
+   [install the development dependencies](#install-the-development-dependencies).
 1. Create a local branch for your changes.
 1. [Add unit tests for your changes](#unit-test-your-changes).
    These tests should fail without your changes.
