@@ -20,7 +20,7 @@ concurrency:
 jobs:
     php-lint:
         name: PHP Lint
-        runs-on: ubuntu-22.04
+        runs-on: ubuntu-26.04
         strategy:
             matrix:
                 php-version: [ '7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6' ]
@@ -61,7 +61,7 @@ jobs:
     unit-tests:
         name: Unit tests
 
-        runs-on: ubuntu-22.04
+        runs-on: ubuntu-26.04
 
         needs: [ php-lint ]
 
@@ -106,7 +106,7 @@ jobs:
     static-analysis:
         name: Static Analysis
 
-        runs-on: ubuntu-22.04
+        runs-on: ubuntu-26.04
 
         needs: [ php-lint ]
 
