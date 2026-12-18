@@ -130,7 +130,7 @@ final class KeyFrameTest extends TestCase
         $atSetType1 = 'supports';
         $atSetType2 = 'font-face';
         $subject = new KeyFrame();
-        $subject->setContents([new AtRuleSet($atSetType1), new AtRuleSet($atSetType2),]);
+        $subject->setContents([new AtRuleSet($atSetType1), new AtRuleSet($atSetType2)]);
 
         $result = $subject->getArrayRepresentation();
 
