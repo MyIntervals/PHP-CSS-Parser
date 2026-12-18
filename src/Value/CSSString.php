@@ -122,8 +122,9 @@ class CSSString extends PrimitiveValue
         $charactersToEscape .= ($outputFormat->getStringQuotingType() === '"' ? '"' : "'");
         $withEscapedQuotes = \addcslashes($string, $charactersToEscape);
 
+        // CSS does not allow any newline character (LF, CR or FF) unescaped in a string.
         // The space ends the escape, so that a following hex digit is not taken as part of it.
-        $withNewlineEncoded = \str_replace("\n", '\\A ', $withEscapedQuotes);
+        $withNewlineEncoded = \str_replace(["\n", "\r", "\f"], ['\\A ', '\\D ', '\\C '], $withEscapedQuotes);
 
         return $withNewlineEncoded;
     }

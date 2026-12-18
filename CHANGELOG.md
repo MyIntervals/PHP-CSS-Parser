@@ -35,6 +35,8 @@ Please also have a look at our
 
 ### Fixed
 
+- Render a carriage return or form feed in a string as an escape instead of
+  as is (#1787)
 - Render small numbers in `Size` correctly regardless of the locale (e.g.
   `1e-18` with `de_DE.UTF-8`) (#1777)
 - Parse an escaped zero, surrogate or out-of-range code point (e.g. `\0` or
