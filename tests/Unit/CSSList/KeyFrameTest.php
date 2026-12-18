@@ -11,6 +11,7 @@ use Sabberworm\CSS\CSSList\CSSListItem;
 use Sabberworm\CSS\CSSList\KeyFrame;
 use Sabberworm\CSS\Property\AtRule;
 use Sabberworm\CSS\Renderable;
+use Sabberworm\CSS\RuleSet\AtRuleSet;
 
 /**
  * @covers \Sabberworm\CSS\CSSList\CSSList
@@ -112,13 +113,72 @@ final class KeyFrameTest extends TestCase
     /**
      * @test
      */
-    public function getArrayRepresentationThrowsException(): void
+    public function getArrayRepresentationIncludesClassName(): void
     {
-        $this->expectException(\BadMethodCallException::class);
-
         $subject = new KeyFrame();
 
-        $subject->getArrayRepresentation();
+        $result = $subject->getArrayRepresentation();
+
+        self::assertSame('KeyFrame', $result['class']);
+    }
+
+    /**
+     * @test
+     */
+    public function getArrayRepresentationIncludesContentsInOrder(): void
+    {
+        $atSetType1 = 'supports';
+        $atSetType2 = 'font-face';
+        $subject = new KeyFrame();
+        $subject->setContents([new AtRuleSet($atSetType1), new AtRuleSet($atSetType2)]);
+
+        $result = $subject->getArrayRepresentation();
+
+        self::assertSame(
+            [
+                [
+                    'class' => 'AtRuleSet',
+                    'declarations' => [],
+                    'atRuleName' => $atSetType1,
+                    'arguments' => '',
+                ],
+                [
+                    'class' => 'AtRuleSet',
+                    'declarations' => [],
+                    'atRuleName' => $atSetType2,
+                    'arguments' => '',
+                ],
+            ],
+            $result['contents']
+        );
+    }
+
+    /**
+     * @test
+     */
+    public function getArrayRepresentationIncludesVendorKeyFrame(): void
+    {
+        $vendorKeyFrame = '-webkit-keyframes';
+        $subject = new KeyFrame();
+        $subject->setVendorKeyFrame($vendorKeyFrame);
+
+        $result = $subject->getArrayRepresentation();
+
+        self::assertSame($vendorKeyFrame, $result['vendorKeyFrame']);
+    }
+
+    /**
+     * @test
+     */
+    public function getArrayRepresentationIncludesAnimationName(): void
+    {
+        $animationName = 'spin';
+        $subject = new KeyFrame();
+        $subject->setAnimationName($animationName);
+
+        $result = $subject->getArrayRepresentation();
+
+        self::assertSame($animationName, $result['animationName']);
     }
 
     /**

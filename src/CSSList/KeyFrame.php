@@ -92,6 +92,10 @@ class KeyFrame extends CSSList implements AtRule
      */
     public function getArrayRepresentation(): array
     {
-        throw new \BadMethodCallException('`getArrayRepresentation` is not yet implemented for `' . self::class . '`');
+        $arrayRepresentation = parent::getArrayRepresentation();
+        $arrayRepresentation['vendorKeyFrame'] = $this->vendorKeyFrame;
+        $arrayRepresentation['animationName'] = $this->animationName;
+
+        return $arrayRepresentation;
     }
 }
