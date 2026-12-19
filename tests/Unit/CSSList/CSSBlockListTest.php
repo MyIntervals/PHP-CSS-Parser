@@ -475,12 +475,51 @@ final class CSSBlockListTest extends TestCase
     /**
      * @test
      */
-    public function getArrayRepresentationThrowsException(): void
+    public function getArrayRepresentationIncludesClassName(): void
     {
-        $this->expectException(\BadMethodCallException::class);
-
         $subject = new ConcreteCSSBlockList();
 
-        $subject->getArrayRepresentation();
+        $result = $subject->getArrayRepresentation();
+
+        // Outside of testing, this would be a genuine class, rather than a mock.
+        self::assertSame('ConcreteCSSBlockList', $result['class']);
+    }
+
+    /**
+     * @test
+     */
+    public function getArrayRepresentationIncludesRepresentationsOfContentsInOrder(): void
+    {
+        $subject = new ConcreteCSSBlockList();
+        $charset = 'UTF-8';
+        $atRuleName = 'font-face';
+        $subject->setContents([
+            new Charset(new CSSString($charset)),
+            new AtRuleSet($atRuleName),
+        ]);
+
+        $result = $subject->getArrayRepresentation();
+
+        self::assertSame(
+            [
+                'class' => 'ConcreteCSSBlockList',
+                'contents' => [
+                    [
+                        'class' => 'Charset',
+                        'charset' => [
+                            'class' => 'CSSString',
+                            'contents' => $charset,
+                        ],
+                    ],
+                    [
+                        'class' => 'AtRuleSet',
+                        'declarations' => [],
+                        'atRuleName' => $atRuleName,
+                        'arguments' => '',
+                    ],
+                ],
+            ],
+            $result
+        );
     }
 }
