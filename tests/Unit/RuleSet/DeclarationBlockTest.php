@@ -319,11 +319,90 @@ final class DeclarationBlockTest extends TestCase
     /**
      * @test
      */
-    public function getArrayRepresentationThrowsException(): void
+    public function getArrayRepresentationIncludesClassName(): void
     {
-        $this->expectException(\BadMethodCallException::class);
+        $result = $this->subject->getArrayRepresentation();
 
-        $this->subject->getArrayRepresentation();
+        self::assertSame('DeclarationBlock', $result['class']);
+    }
+
+    /**
+     * @test
+     */
+    public function getArrayRepresentationIncludesSelectors(): void
+    {
+        $selector1 = 'body';
+        $selector2 = '.teapot';
+        $this->subject->setSelectors(\implode(', ', [$selector1, $selector2]));
+
+        $result = $this->subject->getArrayRepresentation();
+
+        self::assertSame(
+            [
+                [
+                    'class' => 'Selector',
+                    'components' => [
+                        [
+                            'class' => 'CompoundSelector',
+                            'value' => $selector1,
+                        ],
+                    ],
+                ],
+                [
+                    'class' => 'Selector',
+                    'components' => [
+                        [
+                            'class' => 'CompoundSelector',
+                            'value' => $selector2,
+                        ],
+                    ],
+                ],
+            ],
+            $result['selectors']
+        );
+    }
+
+    /**
+     * @test
+     */
+    public function getArrayRepresentationIncludesDeclarations(): void
+    {
+        $lineHeightPropertyName = 'line-height';
+        $colorPropertyName = 'color';
+
+        $this->subject->addDeclaration(new Declaration($lineHeightPropertyName));
+        $this->subject->addDeclaration(new Declaration($lineHeightPropertyName));
+        $this->subject->addDeclaration(new Declaration($colorPropertyName));
+
+        $result = $this->subject->getArrayRepresentation();
+
+        self::assertSame(
+            [
+                $lineHeightPropertyName => [
+                    [
+                        'class' => 'Declaration',
+                        'propertyName' => $lineHeightPropertyName,
+                        'propertyValue' => null,
+                        'important' => false,
+                    ],
+                    [
+                        'class' => 'Declaration',
+                        'propertyName' => $lineHeightPropertyName,
+                        'propertyValue' => null,
+                        'important' => false,
+                    ],
+                ],
+                $colorPropertyName => [
+                    [
+                        'class' => 'Declaration',
+                        'propertyName' => $colorPropertyName,
+                        'propertyValue' => null,
+                        'important' => false,
+                    ],
+                ],
+            ],
+            $result['declarations']
+        );
     }
 
     /**

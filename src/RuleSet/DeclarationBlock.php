@@ -21,6 +21,7 @@ use Sabberworm\CSS\Property\Declaration;
 use Sabberworm\CSS\Property\KeyframeSelector;
 use Sabberworm\CSS\Property\Selector;
 use Sabberworm\CSS\Settings;
+use Sabberworm\CSS\ShortClassNameProvider;
 
 /**
  * This class represents a `RuleSet` constrained by a `Selector`.
@@ -37,6 +38,7 @@ class DeclarationBlock implements CSSElement, CSSListItem, Positionable, Declara
     use CommentContainer;
     use LegacyDeclarationListMethods;
     use Position;
+    use ShortClassNameProvider;
 
     /**
      * @var list<Selector>
@@ -279,7 +281,16 @@ class DeclarationBlock implements CSSElement, CSSListItem, Positionable, Declara
      */
     public function getArrayRepresentation(): array
     {
-        throw new \BadMethodCallException('`getArrayRepresentation` is not yet implemented for `' . self::class . '`');
+        return [
+            'class' => $this->getShortClassName(),
+            'selectors' => \array_map(
+                static function (Selector $selector): array {
+                    return $selector->getArrayRepresentation();
+                },
+                $this->selectors
+            ),
+            'declarations' => $this->ruleSet->getArrayRepresentation()['declarations'],
+        ];
     }
 
     /**
