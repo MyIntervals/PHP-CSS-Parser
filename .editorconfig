@@ -1,17 +1,81 @@
 # top-most EditorConfig file
 root = true
 
-# Unix-style newlines with a newline ending every file, and with sane defaults
+# Unix-style newlines with a newline ending every file
 [*]
 charset = utf-8
 end_of_line = lf
-insert_final_newline = true
-trim_trailing_whitespace = true
 indent_style = space
 indent_size = 4
-max_line_length = 120
+insert_final_newline = true
+trim_trailing_whitespace = true
 
+# JS files
+[*.js]
+indent_size = 2
+
+# JSON files
+[*.json]
+indent_style = tab
+
+# package.json
+[package.json]
+indent_size = 2
+
+# ReST files
+[{*.rst,*.rst.txt}]
+indent_size = 4
+max_line_length = 80
+
+# SQL files
+[*.sql]
+indent_style = tab
+indent_size = 2
+
+# TypoScript files
+[*.{typoscript,tsconfig}]
+indent_size = 2
+
+# YAML files
+[{*.yml,*.yaml}]
+indent_size = 2
+
+# XLF files
+[*.xlf]
+indent_size = 2
+
+# .htaccess
+[.htaccess]
+indent_style = tab
+
+# Markdown files
 [*.md]
 max_line_length = 80
-# GitHub-flavored markdown uses two spaces and the end of a line to indicate a linebreak.
-trim_trailing_whitespace = false
+
+[*.{htm,html}]
+ij_html_add_new_line_before_tags = body,div,form,h1,h2,h3,p
+ij_html_align_attributes = true
+ij_html_align_text = false
+ij_html_attribute_wrap = normal
+ij_html_block_comment_add_space = false
+ij_html_block_comment_at_first_column = true
+ij_html_do_not_align_children_of_min_lines = 0
+ij_html_do_not_break_if_inline_tags = title,h1,h2,h3,h4,h5,h6,p
+ij_html_do_not_indent_children_of_tags =
+ij_html_enforce_quotes = false
+ij_html_inline_tags = a,abbr,acronym,b,basefont,bdo,big,br,cite,code,dfn,em,font,i,img,input,kbd,label,q,s,samp,select,small,span,strike,strong,sub,sup,textarea,tt,u,var
+ij_html_keep_blank_lines = 2
+ij_html_keep_indents_on_empty_lines = false
+ij_html_keep_line_breaks = true
+ij_html_keep_line_breaks_in_text = true
+ij_html_keep_whitespaces = false
+ij_html_keep_whitespaces_inside = span,pre,textarea
+ij_html_line_comment_at_first_column = true
+ij_html_new_line_after_last_attribute = never
+ij_html_new_line_before_first_attribute = never
+ij_html_quote_style = double
+ij_html_remove_new_line_before_tags = br
+ij_html_space_after_tag_name = false
+ij_html_space_around_equality_in_attribute = false
+ij_html_space_inside_empty_tag = false
+ij_html_text_wrap = normal
