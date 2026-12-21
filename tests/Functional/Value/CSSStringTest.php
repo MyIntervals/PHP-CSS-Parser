@@ -114,13 +114,17 @@ final class CSSStringTest extends TestCase
     }
 
     /**
-     * @return array<non-empty-string, array{0: non-empty-string}>
+     * @return array<non-empty-string, array{0: non-empty-string, 1: non-empty-string}>
      */
-    public static function provideStringWithNewline(): array
+    public static function provideStringWithNewlineAndExpectedRendering(): array
     {
         return [
-            'newline before hex digit' => ["1\n2"],
-            'newline before space' => ["1\n 2"],
+            'line feed before hex digit' => ["1\n2", '"1\\A 2"'],
+            'line feed before space' => ["1\n 2", '"1\\A  2"'],
+            'carriage return before hex digit' => ["1\r2", '"1\\D 2"'],
+            'carriage return before space' => ["1\r 2", '"1\\D  2"'],
+            'form feed before hex digit' => ["1\f2", '"1\\C 2"'],
+            'form feed before space' => ["1\f 2", '"1\\C  2"'],
         ];
     }
 
@@ -128,15 +132,16 @@ final class CSSStringTest extends TestCase
      * @test
      *
      * @param non-empty-string $string
+     * @param non-empty-string $expectedRendering
      *
-     * @dataProvider provideStringWithNewline
+     * @dataProvider provideStringWithNewlineAndExpectedRendering
      */
-    public function renderedNewlineIsParsedAsNewline(string $string): void
+    public function renderedNewlineIsParsedAsNewline(string $string, string $expectedRendering): void
     {
         $rendered = (new CSSString($string))->render(OutputFormat::create());
 
+        self::assertSame($expectedRendering, $rendered);
         $result = CSSString::parse(new ParserState($rendered, Settings::create()));
-
         self::assertSame($string, $result->getString());
     }
 
