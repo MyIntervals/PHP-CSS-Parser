@@ -10,33 +10,12 @@ indent_size = 4
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-# JS files
-[*.js]
-indent_size = 2
-
-# package.json
-[package.json]
-indent_size = 2
-
 # ReST files
 [{*.rst,*.rst.txt}]
-indent_size = 4
 max_line_length = 80
-
-# SQL files
-[*.sql]
-indent_size = 2
-
-# TypoScript files
-[*.{typoscript,tsconfig}]
-indent_size = 2
 
 # YAML files
 [{*.yml,*.yaml}]
-indent_size = 2
-
-# XLF files
-[*.xlf]
 indent_size = 2
 
 # Markdown files
