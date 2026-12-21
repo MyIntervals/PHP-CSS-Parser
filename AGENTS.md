@@ -18,7 +18,7 @@ the [composer.json](composer.json) file. This means that PHP features introduced
 in later versions are not allowed, and that language features deprecated in
 later versions are not allowed either.
 
-Also, all code must be compatible with the PHPUnit versions defined in the
+All code must be compatible with the PHPUnit versions defined in the
 [composer.json](composer.json) file. This means that PHPUnit features introduced
 in later versions are not allowed, and that PHPUnit features deprecated in
 later versions are not allowed either.
@@ -29,4 +29,4 @@ function, the replacement must be used instead of the native function.
 
 This project uses the ([PER 3.1](https://www.php-fig.org/per/coding-style/))
 coding standard. Application of the coding standard is limited to what is
-compatible with the PHP versions supported by this project, though.
+compatible with the PHP versions supported by this project.
