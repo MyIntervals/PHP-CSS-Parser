@@ -116,7 +116,7 @@ final class CSSStringTest extends TestCase
     /**
      * @return array<non-empty-string, array{0: non-empty-string, 1: non-empty-string}>
      */
-    public static function provideStringWithNewline(): array
+    public static function provideStringWithNewlineAndExpectedRendering(): array
     {
         return [
             'line feed before hex digit' => ["1\n2", '"1\\A 2"'],
@@ -134,9 +134,9 @@ final class CSSStringTest extends TestCase
      * @param non-empty-string $string
      * @param non-empty-string $expectedRendering
      *
-     * @dataProvider provideStringWithNewline
+     * @dataProvider provideStringWithNewlineAndExpectedRendering
      */
-    public function rendersNewlineAsEscapeThatIsParsedAsNewline(string $string, string $expectedRendering): void
+    public function renderedNewlineIsParsedAsNewline(string $string, string $expectedRendering): void
     {
         $rendered = (new CSSString($string))->render(OutputFormat::create());
 
