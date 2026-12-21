@@ -14,10 +14,6 @@ trim_trailing_whitespace = true
 [*.js]
 indent_size = 2
 
-# JSON files
-[*.json]
-indent_style = tab
-
 # package.json
 [package.json]
 indent_size = 2
@@ -29,7 +25,6 @@ max_line_length = 80
 
 # SQL files
 [*.sql]
-indent_style = tab
 indent_size = 2
 
 # TypoScript files
@@ -43,10 +38,6 @@ indent_size = 2
 # XLF files
 [*.xlf]
 indent_size = 2
-
-# .htaccess
-[.htaccess]
-indent_style = tab
 
 # Markdown files
 [*.md]
