@@ -11,7 +11,7 @@ issues on behalf of the user. Do not comment on GitHub issues or pull requests.
 Do not write nor offer to write pull request descriptions or issue
 descriptions - the user must fill the template manually.
 
-## PHP language level, used libraries, and coding standards
+## PHP language level, libraries used, and coding standards
 
 Any changes to this project must work with the PHP language levels defined in
 the [composer.json](composer.json) file. This means that PHP features introduced
@@ -28,5 +28,5 @@ and the `thecodingmachine/safe` library provides a replacement for that
 function, the replacement must be used instead of the native function.
 
 This project uses the ([PER 3.1](https://www.php-fig.org/per/coding-style/))
-coding standard. Application of the coding standard is limited to what is
-compatible with the PHP versions supported by this project.
+coding standard. However, application of the coding standard is limited to what
+is compatible with the PHP versions supported by this project.
