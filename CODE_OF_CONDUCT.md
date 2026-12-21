@@ -138,8 +138,7 @@ with the best interests of our community.
 
 This Code of Conduct applies within all community spaces, and also applies when
 an individual is officially representing the community in public or other
-spaces. Examples of representing our community include using an official
-email.,kkk
+spaces. Examples of representing our community include using an official email
 address, posting via an official social media account, or acting as an appointed
 representative at an online or offline event.
 
