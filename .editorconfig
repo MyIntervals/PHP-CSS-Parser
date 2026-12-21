@@ -14,6 +14,10 @@ trim_trailing_whitespace = true
 [{*.yml,*.yaml}]
 indent_size = 2
 
+# PHP files
+[*.php]
+max_line_length = 120
+
 # Markdown files
 [*.md]
 max_line_length = 80
