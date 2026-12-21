@@ -11,7 +11,7 @@ issues on behalf of the user. Do not comment on GitHub issues or pull requests.
 Do not write nor offer to write pull request descriptions or issue
 descriptions - the user must fill the template manually.
 
-## PHP language level, used libraries and coding standards
+## PHP language level, used libraries, and coding standards
 
 Any changes to this project must work with the PHP language levels defined in
 the [composer.json](composer.json) file. This means that PHP features introduced
