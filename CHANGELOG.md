@@ -26,6 +26,7 @@ Please also have a look at our
 
 ### Deprecated
 
+- Support for PHP versions below 7.4 is deprecated (#1799)
 - `Size::setSize()` and `getSize()` are deprecated; use `setNumber()` and
   `getNumber()` instead; they are direct replacements (#1731)
 - `Size::isSize()` is deprecated; use `isLength()` instead; it is a direct
