@@ -148,12 +148,95 @@ final class AtRuleBlockListTest extends TestCase
     /**
      * @test
      */
-    public function getArrayRepresentationThrowsException(): void
+    public function getArrayRepresentationIncludesClassName(): void
     {
-        $this->expectException(\BadMethodCallException::class);
-
         $subject = new AtRuleBlockList('media');
 
-        $subject->getArrayRepresentation();
+        $result = $subject->getArrayRepresentation();
+
+        self::assertSame('AtRuleBlockList', $result['class']);
+    }
+
+    /**
+     * @test
+     */
+    public function getArrayRepresentationIncludesEmptyContents(): void
+    {
+        $subject = new AtRuleBlockList('media');
+
+        $result = $subject->getArrayRepresentation();
+
+        self::assertSame([], $result['contents']);
+    }
+
+    /**
+     * @test
+     */
+    public function getArrayRepresentationIncludesContentsInOrder(): void
+    {
+        $firstType = 'supports';
+        $firstItem = new AtRuleBlockList($firstType, 'display: grid');
+        $secondType = 'container';
+        $secondItem = new AtRuleBlockList($secondType, 'sidebar');
+        $subject = new AtRuleBlockList('media');
+        $subject->setContents([$firstItem, $secondItem]);
+
+        $result = $subject->getArrayRepresentation();
+
+        self::assertSame(
+            [
+                [
+                    'class' => 'AtRuleBlockList',
+                    'contents' => [],
+                    'type' => $firstType,
+                    'arguments' => 'display: grid',
+                ],
+                [
+                    'class' => 'AtRuleBlockList',
+                    'contents' => [],
+                    'type' => $secondType,
+                    'arguments' => 'sidebar',
+                ],
+            ],
+            $result['contents']
+        );
+    }
+
+    /**
+     * @test
+     */
+    public function getArrayRepresentationIncludesype(): void
+    {
+        $type = 'supports';
+        $subject = new AtRuleBlockList($type);
+
+        $result = $subject->getArrayRepresentation();
+
+        self::assertSame($type, $result['type']);
+    }
+
+    /**
+     * @test
+     */
+    public function getArrayRepresentationIncludesEmptyArgumentsByDefault(): void
+    {
+        $subject = new AtRuleBlockList('supports');
+
+        $result = $subject->getArrayRepresentation();
+
+        self::assertSame('', $result['arguments']);
+    }
+
+    /**
+     * @test
+     */
+    public function getArrayRepresentationIncludesArguments(): void
+    {
+        $arguments = 'display: grid';
+        $subject = new AtRuleBlockList('supports', $arguments);
+
+        $result = $subject->getArrayRepresentation();
+
+        self::assertSame($arguments, $result['arguments']);
     }
 }

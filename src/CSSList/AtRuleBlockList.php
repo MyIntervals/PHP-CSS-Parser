@@ -77,6 +77,10 @@ class AtRuleBlockList extends CSSBlockList implements AtRule
      */
     public function getArrayRepresentation(): array
     {
-        throw new \BadMethodCallException('`getArrayRepresentation` is not yet implemented for `' . self::class . '`');
+        $arrayRepresentation = parent::getArrayRepresentation();
+        $arrayRepresentation['type'] = $this->type;
+        $arrayRepresentation['arguments'] = $this->arguments;
+
+        return $arrayRepresentation;
     }
 }
