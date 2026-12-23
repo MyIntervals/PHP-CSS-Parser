@@ -13,7 +13,7 @@ use function Safe\file_get_contents;
 
 require_once(__DIR__ . '/../vendor/autoload.php');
 
-// Using 'Safe' libraray, this will throw an exception on failure, so no further checking is needed.
+// Using the 'Safe' library, this will throw an exception on failure, so no further checking is needed.
 $source = file_get_contents('php://stdin');
 $parser = new Parser($source);
 
