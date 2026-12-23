@@ -83,10 +83,12 @@ Please also have a look at our
   as black (#1726)
 - Allow generic parsing of CSS units that might be added to the spec in future
   (#1689)
-- Allow empty default value in var() e.g. `.a { border: var(--w,) solid red; }` (#1659)
+- Allow empty default value in var() e.g. `.a { border: var(--w,) solid red; }`
+  (#1659)
 - Prevent warning when `ord()` handles multibyte string on PHP 8.5 (#1660)
 - Enable parsing selectors that contain escaped characters `{}[]~+"` (#1658)
-- Ignore braces and semicolons inside quoted strings when parsing at-rule preludes (#1650)
+- Ignore braces and semicolons inside quoted strings when parsing at-rule
+  preludes (#1650)
 - Render very small numbers in `Size` without rounding them to zero (#1647)
 
 ### Documentation
@@ -191,8 +193,8 @@ Please also have a look at our
 
 ### Fixed
 
-- Improve performance of selector validation
-  (avoiding silent PCRE catastrophic failure) (#1372)
+- Improve performance of selector validation (avoiding silent PCRE catastrophic
+  failure) (#1372)
 - Use typesafe versions of PHP functions (#1368, #1370)
 
 ## 9.0.0: New features, deprecation removals and bug fixes
@@ -215,8 +217,8 @@ Please also have a look at our
 - The default line (and column) number is now `null` (not zero) (#1288)
 - `setPosition()` (in `Rule` and other classes) now has fluent interface,
   returning itself (#1259)
-- `RuleSet::removeRule()` now only allows `Rule` as the parameter
-  (implementing classes are `AtRuleSet` and `DeclarationBlock`);
+- `RuleSet::removeRule()` now only allows `Rule` as the parameter (implementing
+  classes are `AtRuleSet` and `DeclarationBlock`);
   use `removeMatchingRules()` or `removeAllRules()` for other functions (#1255)
 - `RuleSet::getRules()` and `getRulesAssoc()` now only allow `string` or `null`
   as the parameter (implementing classes are `AtRuleSet` and `DeclarationBlock`)
@@ -225,8 +227,8 @@ Please also have a look at our
 - Make `OutputFormat` `final` (#1128)
 - Make `Selector` a `Renderable` (#1017)
 - Only allow `string` for some `OutputFormat` properties (#885)
-- Use more native type declarations and strict mode
-  (#641, #772, #774, #778, #804, #841, #873, #875, #891, #922, #923, #933, #958,
+- Use more native type declarations and strict mode (#641, #772, #774, #778,
+  #804, #841, #873, #875, #891, #922, #923, #933, #958,
   #964, #967, #1000, #1044, #1134, #1136, #1137, #1139, #1140, #1141, #1145,
   #1162, #1163, #1166, #1172, #1174, #1178, #1179, #1181, #1183, #1184, #1186,
   #1187, #1190, #1192, #1193, #1203)
@@ -268,8 +270,8 @@ Please also have a look at our
 - Parse selector functions (like `:not`) with comma-separated arguments (#1292)
 - Parse quoted attribute selector value containing comma (#1323)
 - Allow comma in selectors (e.g. `:not(html, body)`) (#1293)
-- Insert `Rule` before sibling even with different property name
-  (in `RuleSet::addRule()`) (#1270)
+- Insert `Rule` before sibling even with different property name (in
+  `RuleSet::addRule()`) (#1270)
 - Ensure `RuleSet::addRule()` sets non-negative column number when sibling
   provided (#1268)
 - Don't render `rgb` colors with percentage values using hex notation (#803)
@@ -285,17 +287,17 @@ lifting. Thanks! :heart:
 
 ### Added
 
-- `RuleSet::removeMatchingRules()` method
-  (for the implementing classes `AtRuleSet` and `DeclarationBlock`) (#1249)
-- `RuleSet::removeAllRules()` method
-  (for the implementing classes `AtRuleSet` and `DeclarationBlock`) (#1249)
+- `RuleSet::removeMatchingRules()` method (for the implementing classes
+  `AtRuleSet` and `DeclarationBlock`) (#1249)
+- `RuleSet::removeAllRules()` method (for the implementing classes `AtRuleSet`
+  and `DeclarationBlock`) (#1249)
 - Add Interface `CSSElement` (#1231)
 - Methods `getLineNumber` and `getColumnNumber` which return a nullable `int`
   for the following classes:
   `Comment`, `CSSList`, `SourceException`, `Charset`, `CSSNamespace`, `Import`,
   `Rule`, `DeclarationBlock`, `RuleSet`, `CSSFunction`, `Value` (#1225, #1263)
-- `Positionable` interface for CSS items that may have a position
-  (line and perhaps column number) in the parsed CSS (#1221)
+- `Positionable` interface for CSS items that may have a position (line and
+  perhaps column number) in the parsed CSS (#1221)
 
 ### Changed
 
@@ -383,8 +385,8 @@ lifting. Thanks! :heart:
 
 ### Deprecated
 
-- Deprecate the expansion of shorthand properties
-  (#578, #580, #579, #577, #576, #575, #574, #573, #572, #571, #570, #569, #566,
+- Deprecate the expansion of shorthand properties (#578, #580, #579, #577, #576,
+  #575, #574, #573, #572, #571, #570, #569, #566,
   #567, #558, #714)
 - Deprecate `Parser::setCharset()` and `Parser::getCharset()` (#688)
 
