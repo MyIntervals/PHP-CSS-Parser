@@ -35,6 +35,7 @@ Please also have a look at our
 
 ### Fixed
 
+- Fix PHPDoc for `CSSList::removeDeclarationBlockBySelector()` (#1809)
 - Render a carriage return or form feed in a string as an escape instead of
   as is (#1787)
 - Render small numbers in `Size` correctly regardless of the locale (e.g.
