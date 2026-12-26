@@ -30,3 +30,14 @@ function, the replacement must be used instead of the native function.
 This project uses the ([PER 3.1](https://www.php-fig.org/per/coding-style/))
 coding standard. However, application of the coding standard is limited to what
 is compatible with the PHP versions supported by this project.
+
+## Repository layout
+
+- `.github/`: CI workflows and GitHub configuration files
+- `.phive/`: PHIVE configuration file and PHARS for some non-Composer
+  development tools
+- `bin/`: script used for generating examples in the README
+- `Build/`: configuration files for the development tools
+- `docs/`: documentation
+- `src/`: production source code
+- `tests/`: PHPUnit tests
