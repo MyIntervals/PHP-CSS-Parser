@@ -371,6 +371,7 @@ body {color: green;}',
             $fontDeclarations = $declarationBlock->getDeclarations('font');
             $fontDeclaration = $fontDeclarations[0];
             $fontDeclarationValue = $fontDeclaration->getValue();
+            self::assertInstanceOf(ValueList::class, $fontDeclarationValue);
             self::assertSame(' ', $fontDeclarationValue->getListSeparator());
             $fontDeclarationValueComponents = $fontDeclarationValue->getListComponents();
             $commaList = $fontDeclarationValueComponents[1];
@@ -382,6 +383,7 @@ body {color: green;}',
             $borderRadiusDeclarations = $declarationBlock->getDeclarations('border-radius');
             $borderRadiusDeclaration = $borderRadiusDeclarations[0];
             $slashList = $borderRadiusDeclaration->getValue();
+            self::assertInstanceOf(ValueList::class, $slashList);
             self::assertSame('/', $slashList->getListSeparator());
             $slashListComponents = $slashList->getListComponents();
             $secondSlashListComponent = $slashListComponents[1];
