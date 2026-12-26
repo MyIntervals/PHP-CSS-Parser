@@ -65,9 +65,3 @@ parameters:
 			identifier: argument.type
 			count: 10
 			path: ../../tests/Unit/CSSList/CSSBlockListTest.php
-
-		-
-			message: '#^Parameter \#1 \$selectors of method Sabberworm\\CSS\\CSSList\\CSSList\:\:removeDeclarationBlockBySelector\(\) expects array\<Sabberworm\\CSS\\Property\\Selector\>\|Sabberworm\\CSS\\RuleSet\\DeclarationBlock\|string, array\<int, string\> given\.$#'
-			identifier: argument.type
-			count: 2
-			path: ../../tests/Unit/CSSList/CSSListTest.php

@@ -397,7 +397,7 @@ abstract class CSSList implements CSSElement, CSSListItem, Positionable
     /**
      * Removes a declaration block from the CSS list if it matches all given selectors.
      *
-     * @param DeclarationBlock|array<Selector>|string $selectors the selectors to match
+     * @param DeclarationBlock|array<Selector|string>|string $selectors the selectors to match
      * @param bool $removeAll whether to stop at the first declaration block found or remove all blocks
      */
     public function removeDeclarationBlockBySelector($selectors, bool $removeAll = false): void
