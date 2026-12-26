@@ -108,7 +108,7 @@ abstract class ValueList extends Value
             'class' => $this->getShortClassName(),
             'components' => \array_map(
                 /**
-                 * @parm Value|string $component
+                 * @param Value|string $component
                  */
                 function ($component): array {
                     if (\is_string($component)) {
