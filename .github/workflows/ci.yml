@@ -1,162 +1,162 @@
 # https://help.github.com/en/categories/automating-your-workflow-with-github-actions
 
 on:
-    push:
-        branches:
-            - main
-    pull_request:
-    schedule:
-        - cron: '3 3 * * 1'
+  push:
+    branches:
+      - main
+  pull_request:
+  schedule:
+    - cron: '3 3 * * 1'
 
 name: CI
 
 permissions:
-    contents: read
+  contents: read
 
 concurrency:
-    group: ci-${{ github.event.pull_request.number || github.ref }}
-    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-    php-lint:
-        name: PHP Lint
-        runs-on: ubuntu-26.04
-        strategy:
-            matrix:
-                php-version: [ '7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6' ]
+  php-lint:
+    name: PHP Lint
+    runs-on: ubuntu-26.04
+    strategy:
+      matrix:
+        php-version: [ '7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6' ]
 
-        steps:
-            - name: Checkout
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                persist-credentials: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-            - name: Install PHP
-              uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
-              with:
-                  php-version: ${{ matrix.php-version }}
-                  ini-file: development
-                  tools: composer:v2
-                  coverage: none
+      - name: Install PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php-version }}
+          ini-file: development
+          tools: composer:v2
+          coverage: none
 
-            - name: Show the Composer configuration
-              run: composer config --global --list
+      - name: Show the Composer configuration
+        run: composer config --global --list
 
-            - name: Cache dependencies installed with composer
-              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-              with:
-                  path: ~/.cache/composer
-                  key: php${{ matrix.php-version }}-composer-${{ hashFiles('**/composer.json') }}
-                  restore-keys: |
-                      php${{ matrix.php-version }}-composer-
+      - name: Cache dependencies installed with composer
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer
+          key: php${{ matrix.php-version }}-composer-${{ hashFiles('**/composer.json') }}
+          restore-keys: |
+            php${{ matrix.php-version }}-composer-
 
-            - name: Install Composer dependencies
-              run: |
-                  composer update --with-dependencies --no-progress;
-                  composer show;
+      - name: Install Composer dependencies
+        run: |
+          composer update --with-dependencies --no-progress;
+          composer show;
 
-            - name: PHP Lint
-              run: composer check:php:lint
+      - name: PHP Lint
+        run: composer check:php:lint
 
-    unit-tests:
-        name: Unit tests
+  unit-tests:
+    name: Unit tests
 
-        runs-on: ubuntu-26.04
+    runs-on: ubuntu-26.04
 
-        needs: [ php-lint ]
+    needs: [ php-lint ]
 
-        strategy:
-            fail-fast: false
-            matrix:
-                php-version: [ '7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6' ]
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: [ '7.2', '7.3', '7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6' ]
 
-        steps:
-            - name: Checkout
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                persist-credentials: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-            - name: Install PHP
-              uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
-              with:
-                  php-version: ${{ matrix.php-version }}
-                  ini-file: development
-                  tools: composer:v2
-                  coverage: none
+      - name: Install PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php-version }}
+          ini-file: development
+          tools: composer:v2
+          coverage: none
 
-            - name: Show the Composer configuration
-              run: composer config --global --list
+      - name: Show the Composer configuration
+        run: composer config --global --list
 
-            - name: Cache dependencies installed with composer
-              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-              with:
-                  path: ~/.cache/composer
-                  key: php${{ matrix.php-version }}-composer-${{ hashFiles('**/composer.json') }}
-                  restore-keys: |
-                      php${{ matrix.php-version }}-composer-
+      - name: Cache dependencies installed with composer
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer
+          key: php${{ matrix.php-version }}-composer-${{ hashFiles('**/composer.json') }}
+          restore-keys: |
+            php${{ matrix.php-version }}-composer-
 
-            - name: Install Composer dependencies
-              run: |
-                  composer update --with-dependencies --no-progress;
-                  composer show;
+      - name: Install Composer dependencies
+        run: |
+          composer update --with-dependencies --no-progress;
+          composer show;
 
-            - name: Run Tests
-              run: composer check:tests:unit
+      - name: Run Tests
+        run: composer check:tests:unit
 
-    static-analysis:
-        name: Static Analysis
+  static-analysis:
+    name: Static Analysis
 
-        runs-on: ubuntu-26.04
+    runs-on: ubuntu-26.04
 
-        needs: [ php-lint ]
+    needs: [ php-lint ]
 
-        strategy:
-            fail-fast: false
-            matrix:
-                command:
-                    - composer:normalize
-                    - php:cs-fixer
-                    - php:sniff
-                    - php:stan
-                    - php:rector
-                php-version:
-                    - '8.3'
+    strategy:
+      fail-fast: false
+      matrix:
+        command:
+          - composer:normalize
+          - php:cs-fixer
+          - php:sniff
+          - php:stan
+          - php:rector
+        php-version:
+          - '8.3'
 
-        steps:
-            - name: Checkout
-              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-              with:
-                persist-credentials: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-            - name: Install PHP
-              uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
-              with:
-                  php-version: ${{ matrix.php-version }}
-                  ini-file: development
-                  tools: "composer:v2, phive"
-                  coverage: none
+      - name: Install PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php-version }}
+          ini-file: development
+          tools: "composer:v2, phive"
+          coverage: none
 
-            - name: Show the Composer configuration
-              run: composer config --global --list
+      - name: Show the Composer configuration
+        run: composer config --global --list
 
-            - name: Cache dependencies installed with composer
-              uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-              with:
-                  path: ~/.cache/composer
-                  key: php${{ matrix.php-version }}-composer-${{ hashFiles('**/composer.json') }}
-                  restore-keys: |
-                      php${{ matrix.php-version }}-composer-
+      - name: Cache dependencies installed with composer
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer
+          key: php${{ matrix.php-version }}-composer-${{ hashFiles('**/composer.json') }}
+          restore-keys: |
+            php${{ matrix.php-version }}-composer-
 
-            - name: Install Composer dependencies
-              run: |
-                  composer update --with-dependencies --no-progress;
-                  composer show;
+      - name: Install Composer dependencies
+        run: |
+          composer update --with-dependencies --no-progress;
+          composer show;
 
-            - name: Install development tools
-              env:
-                  GITHUB_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-              run: |
-                  phive --no-progress install --trust-gpg-keys 0FDE18AE1D09E19F60F6B1CBC00543248C87FB13,BBAB5DF0A0D6672989CF1869E82B2FB314E9906E
+      - name: Install development tools
+        env:
+          GITHUB_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          phive --no-progress install --trust-gpg-keys 0FDE18AE1D09E19F60F6B1CBC00543248C87FB13,BBAB5DF0A0D6672989CF1869E82B2FB314E9906E
 
-            - name: Run Command
-              run: composer check:${{ matrix.command }}
+      - name: Run Command
+        run: composer check:${{ matrix.command }}

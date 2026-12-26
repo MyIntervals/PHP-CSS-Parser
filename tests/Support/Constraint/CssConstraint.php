@@ -111,7 +111,7 @@ abstract class CssConstraint extends Constraint
     private const URL_REPLACEMENT_MATCHER = '(?:([\'"]?+)$8$10\\g{-1})';
 
     private const AT_IMPORT_URL_REPLACEMENT_MATCHER = '@(?i:import)\\s++(?:' . self::URL_REPLACEMENT_MATCHER
-        . '|url\\(\\s*+' . self::URL_REPLACEMENT_MATCHER . '\\s*+\\))';
+    . '|url\\(\\s*+' . self::URL_REPLACEMENT_MATCHER . '\\s*+\\))';
 
     /**
      * Regular expression replacements for parts of the CSS matched by {@see CSS_REGULAR_EXPRESSION_PATTERN}, indexed by
