@@ -37,7 +37,7 @@ final class EndToEndTest extends TestCase
      * @param non-empty-string $fixture
      * @dataProvider cssFixturesDataProvider
      */
-    public function parseAndRenderWithStrictRenderingAndDefaultOutputFormatCreatesFunctionallyEquivalentCss(
+    public function parseWithStrictParsingAndRenderWithDefaultOutputFormatCreatesFunctionallyEquivalentCss(
         string $fixture
     ): void {
         $fixturePath = self::FIXTURES_PATH . '/' . $fixture;
@@ -60,7 +60,7 @@ final class EndToEndTest extends TestCase
      * @param non-empty-string $fixture
      * @dataProvider cssFixturesDataProvider
      */
-    public function parseAndRenderWithLenientRenderingAndDefaultOutputFormatCreatesFunctionallyEquivalentCss(
+    public function parseWithLenientParsingAndRenderWithDefaultOutputFormatCreatesFunctionallyEquivalentCss(
         string $fixture
     ): void {
         $fixturePath = self::FIXTURES_PATH . '/' . $fixture;
@@ -83,7 +83,7 @@ final class EndToEndTest extends TestCase
      * @param non-empty-string $fixture
      * @dataProvider cssFixturesDataProvider
      */
-    public function parseAndRenderWithStrictRenderingAndCompactOutputFormatCreatesFunctionallyEquivalentCss(
+    public function parseWithStrictParsingAndRenderWithCompactOutputFormatCreatesFunctionallyEquivalentCss(
         string $fixture
     ): void {
         $fixturePath = self::FIXTURES_PATH . '/' . $fixture;
@@ -106,7 +106,7 @@ final class EndToEndTest extends TestCase
      * @param non-empty-string $fixture
      * @dataProvider cssFixturesDataProvider
      */
-    public function parseAndRenderWithLenientRenderingAndCompactOutputFormatCreatesFunctionallyEquivalentCss(
+    public function parseWithLenientParsingRenderWithCompactOutputFormatCreatesFunctionallyEquivalentCss(
         string $fixture
     ): void {
         $fixturePath = self::FIXTURES_PATH . '/' . $fixture;
@@ -129,7 +129,7 @@ final class EndToEndTest extends TestCase
      * @param non-empty-string $fixture
      * @dataProvider cssFixturesDataProvider
      */
-    public function parseAndRenderWithStrictRenderingAndPrettyOutputFormatCreatesFunctionallyEquivalentCss(
+    public function parseWithStrictParsingRenderWithPrettyOutputFormatCreatesFunctionallyEquivalentCss(
         string $fixture
     ): void {
         $fixturePath = self::FIXTURES_PATH . '/' . $fixture;
@@ -152,7 +152,7 @@ final class EndToEndTest extends TestCase
      * @param non-empty-string $fixture
      * @dataProvider cssFixturesDataProvider
      */
-    public function parseAndRenderWithLenientRenderingAndPrettyOutputFormatCreatesFunctionallyEquivalentCss(
+    public function parseWithLenientParsingAndRenderWithPrettyOutputFormatCreatesFunctionallyEquivalentCss(
         string $fixture
     ): void {
         $fixturePath = self::FIXTURES_PATH . '/' . $fixture;
