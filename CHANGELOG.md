@@ -35,6 +35,7 @@ Please also have a look at our
 
 ### Fixed
 
+- Avoid using an object as a string in `CSSList` (#1818)
 - Fix PHPDoc for `CSSList::removeDeclarationBlockBySelector()` (#1809)
 - Render a carriage return or form feed in a string as an escape instead of
   as is (#1787)
