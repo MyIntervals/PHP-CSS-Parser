@@ -201,7 +201,12 @@ abstract class CSSList implements CSSElement, CSSListItem, Positionable
             }
             $parserState->consumeUntil([';', ParserState::EOF], true, true);
             if ($prefix !== null && !\is_string($prefix)) {
-                throw new UnexpectedTokenException('Wrong namespace prefix', $prefix, 'custom', $identifierLineNumber);
+                throw new UnexpectedTokenException(
+                    'Wrong namespace prefix',
+                    \get_class($prefix),
+                    'custom',
+                    $identifierLineNumber
+                );
             }
             if (!($url instanceof CSSString || $url instanceof URL)) {
                 throw new UnexpectedTokenException(
