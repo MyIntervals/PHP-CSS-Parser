@@ -277,7 +277,6 @@ class ParserState
 
     /**
      * @param int<1, max> $length
-     * @param int<0, max> $offset
      */
     public function peek(int $length = 1, int $offset = 0): string
     {
