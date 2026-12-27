@@ -153,6 +153,8 @@ class ParserState
     /**
      * @throws UnexpectedEOFException
      * @throws UnexpectedTokenException
+     *
+     * @phpstan-impure This method advances the parser state.
      */
     public function parseCharacter(bool $isForIdentifier): ?string
     {
