@@ -109,7 +109,7 @@ final class AtRuleBlockListTest extends TestCase
     {
         $arguments = 'bar';
 
-        $subject = new AtRuleBlockList('', $arguments);
+        $subject = new AtRuleBlockList('media', $arguments);
 
         self::assertSame($arguments, $subject->atRuleArgs());
     }
@@ -119,7 +119,7 @@ final class AtRuleBlockListTest extends TestCase
      */
     public function getLineNumberByDefaultReturnsNull(): void
     {
-        $subject = new AtRuleBlockList('');
+        $subject = new AtRuleBlockList('media');
 
         self::assertNull($subject->getLineNumber());
     }
@@ -130,7 +130,7 @@ final class AtRuleBlockListTest extends TestCase
     public function getLineNumberReturnsLineNumberProvidedToConstructor(): void
     {
         $lineNumber = 42;
-        $subject = new AtRuleBlockList('', '', $lineNumber);
+        $subject = new AtRuleBlockList('media', '', $lineNumber);
 
         self::assertSame($lineNumber, $subject->getLineNumber());
     }

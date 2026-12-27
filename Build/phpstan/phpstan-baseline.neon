@@ -49,12 +49,6 @@ parameters:
 			path: ../../tests/RuleSet/DeclarationBlockTest.php
 
 		-
-			message: '#^Parameter \#1 \$type of class Sabberworm\\CSS\\CSSList\\AtRuleBlockList constructor expects non\-empty\-string, '''' given\.$#'
-			identifier: argument.type
-			count: 3
-			path: ../../tests/Unit/CSSList/AtRuleBlockListTest.php
-
-		-
 			message: '#^Parameter \#1 \$value of method Sabberworm\\CSS\\Property\\Declaration\:\:setValue\(\) expects Sabberworm\\CSS\\Value\\RuleValueList\|string\|null, Sabberworm\\CSS\\Value\\CSSFunction given\.$#'
 			identifier: argument.type
 			count: 2
