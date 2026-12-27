@@ -45,7 +45,6 @@ final class EndToEndTest extends TestCase
 
         $settings = Settings::create()->beStrict();
         $parser = new Parser($originalCss, $settings);
-        $parser->parse();
         $document = $parser->parse();
 
         $outputFormat = OutputFormat::create();
@@ -68,7 +67,6 @@ final class EndToEndTest extends TestCase
 
         $settings = Settings::create()->withLenientParsing();
         $parser = new Parser($originalCss, $settings);
-        $parser->parse();
         $document = $parser->parse();
 
         $outputFormat = OutputFormat::create();
@@ -91,7 +89,6 @@ final class EndToEndTest extends TestCase
 
         $settings = Settings::create()->beStrict();
         $parser = new Parser($originalCss, $settings);
-        $parser->parse();
         $document = $parser->parse();
 
         $outputFormat = OutputFormat::createCompact();
@@ -114,7 +111,6 @@ final class EndToEndTest extends TestCase
 
         $settings = Settings::create()->withLenientParsing();
         $parser = new Parser($originalCss, $settings);
-        $parser->parse();
         $document = $parser->parse();
 
         $outputFormat = OutputFormat::createCompact();
@@ -137,7 +133,6 @@ final class EndToEndTest extends TestCase
 
         $settings = Settings::create()->beStrict();
         $parser = new Parser($originalCss, $settings);
-        $parser->parse();
         $document = $parser->parse();
 
         $outputFormat = OutputFormat::createPretty();
@@ -160,7 +155,6 @@ final class EndToEndTest extends TestCase
 
         $settings = Settings::create()->withLenientParsing();
         $parser = new Parser($originalCss, $settings);
-        $parser->parse();
         $document = $parser->parse();
 
         $outputFormat = OutputFormat::createPretty();
