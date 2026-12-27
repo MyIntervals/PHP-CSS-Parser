@@ -27,6 +27,7 @@
         "ext-iconv": "*"
     },
     "require-dev": {
+        "pelago/css-test-helpers": "1.0.0",
         "php-parallel-lint/php-parallel-lint": "1.4.0",
         "phpstan/extension-installer": "1.4.3",
         "phpstan/phpstan": "1.12.33 || 2.4.0",

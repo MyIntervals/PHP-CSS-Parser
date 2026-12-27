@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Sabberworm\CSS\Tests\Integration;
 
+use Pelago\CssTestHelpers\Traits\AssertCss;
 use PHPUnit\Framework\TestCase;
 use Sabberworm\CSS\OutputFormat;
 use Sabberworm\CSS\Parser;
 use Sabberworm\CSS\Settings;
-use Sabberworm\CSS\Tests\Support\Traits\AssertCss;
 
 use function Safe\file_get_contents;
 
