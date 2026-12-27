@@ -13,12 +13,6 @@ parameters:
 			path: ../../src/Value/CSSFunction.php
 
 		-
-			message: '#^Parameter \#2 \$offset of method Sabberworm\\CSS\\Parsing\\ParserState\:\:peek\(\) expects int\<0, max\>, \-1 given\.$#'
-			identifier: argument.type
-			count: 2
-			path: ../../src/Value/CalcFunction.php
-
-		-
 			message: '#^Cannot call method getNumber\(\) on Sabberworm\\CSS\\Value\\Value\|string\.$#'
 			identifier: method.nonObject
 			count: 3
@@ -26,12 +20,6 @@ parameters:
 
 		-
 			message: '#^Parameter \#2 \$arguments of class Sabberworm\\CSS\\Value\\CSSFunction constructor expects array\<Sabberworm\\CSS\\Value\\Value\|string\>\|Sabberworm\\CSS\\Value\\RuleValueList, Sabberworm\\CSS\\Value\\Value\|string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: ../../src/Value/Value.php
-
-		-
-			message: '#^Parameter \#2 \$offset of method Sabberworm\\CSS\\Parsing\\ParserState\:\:peek\(\) expects int\<0, max\>, \-1 given\.$#'
 			identifier: argument.type
 			count: 1
 			path: ../../src/Value/Value.php
