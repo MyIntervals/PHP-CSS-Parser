@@ -27,7 +27,7 @@ final class EndToEndTest extends TestCase
     public static function cssFixturesDataProvider(): array
     {
         return [
-            'empty' => ['empty.css'],
+            'empty' => ['own/empty.css'],
         ];
     }
 
