@@ -106,7 +106,7 @@ abstract class Value implements CSSElement, Positionable
         if (!isset($stack[0])) {
             throw new UnexpectedTokenException(
                 " {$parserState->peek()} ",
-                $parserState->peek(1, -1) . $parserState->peek(2),
+                $parserState->peek(2),
                 'literal',
                 $parserState->currentLine()
             );
