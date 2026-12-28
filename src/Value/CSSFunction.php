@@ -25,7 +25,7 @@ class CSSFunction extends ValueList
 
     /**
      * @param non-empty-string $name
-     * @param RuleValueList|array<Value|string> $arguments
+     * @param Value|array<Value|string>|string $arguments
      * @param non-empty-string $separator
      * @param int<1, max>|null $lineNumber
      */
