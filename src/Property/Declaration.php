@@ -35,7 +35,7 @@ class Declaration implements Commentable, CSSElement, Positionable
     private $propertyName;
 
     /**
-     * @var RuleValueList|string|null
+     * @var Value|string|null
      */
     private $value;
 
@@ -156,7 +156,7 @@ class Declaration implements Commentable, CSSElement, Positionable
     }
 
     /**
-     * @return RuleValueList|string|null
+     * @return Value|string|null
      */
     public function getValue()
     {
@@ -164,7 +164,7 @@ class Declaration implements Commentable, CSSElement, Positionable
     }
 
     /**
-     * @param RuleValueList|string|null $value
+     * @param Value|string|null $value
      */
     public function setValue($value): void
     {
