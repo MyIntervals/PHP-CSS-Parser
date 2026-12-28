@@ -140,7 +140,7 @@ class Size extends PrimitiveValue
      *
      * @internal since V8.8.0
      */
-    public static function parse(ParserState $parserState, bool $isColorComponent = false): Size
+    public static function parse(ParserState $parserState, bool $isColorComponent = false): self
     {
         $number = '';
         if ($parserState->comes('-')) {
@@ -179,7 +179,7 @@ class Size extends PrimitiveValue
         $parsedUnit = $parserState->consumeExpression('/^(?:%|[\\p{L}]*+)/u', 5);
         $unit = $parsedUnit !== '' ? self::getUnitInRecommendedCasing($parsedUnit) : null;
 
-        return new Size((float) $number, $unit, $isColorComponent, $parserState->currentLine());
+        return new self((float) $number, $unit, $isColorComponent, $parserState->currentLine());
     }
 
     /**

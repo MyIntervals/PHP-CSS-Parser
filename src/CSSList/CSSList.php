@@ -63,7 +63,7 @@ abstract class CSSList implements CSSElement, CSSListItem, Positionable
      *
      * @internal since V8.8.0
      */
-    public static function parseList(ParserState $parserState, CSSList $list): void
+    public static function parseList(ParserState $parserState, self $list): void
     {
         $isRoot = $list instanceof Document;
         $usesLenientParsing = $parserState->getSettings()->usesLenientParsing();
@@ -113,7 +113,7 @@ abstract class CSSList implements CSSElement, CSSListItem, Positionable
      * @throws UnexpectedEOFException
      * @throws UnexpectedTokenException
      */
-    private static function parseListItem(ParserState $parserState, CSSList $list)
+    private static function parseListItem(ParserState $parserState, self $list)
     {
         $isRoot = $list instanceof Document;
         if ($parserState->comes('@')) {

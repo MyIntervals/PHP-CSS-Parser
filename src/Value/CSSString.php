@@ -41,7 +41,7 @@ class CSSString extends PrimitiveValue
      *
      * @internal since V8.8.0
      */
-    public static function parse(ParserState $parserState): CSSString
+    public static function parse(ParserState $parserState): self
     {
         $begin = $parserState->peek();
         $quote = null;
@@ -79,7 +79,7 @@ class CSSString extends PrimitiveValue
             }
             $parserState->consume($quote);
         }
-        return new CSSString($result, $parserState->currentLine());
+        return new self($result, $parserState->currentLine());
     }
 
     public function setString(string $string): void

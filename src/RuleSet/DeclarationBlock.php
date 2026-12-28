@@ -65,10 +65,10 @@ class DeclarationBlock implements CSSElement, CSSListItem, Positionable, Declara
      *
      * @internal since V8.8.0
      */
-    public static function parse(ParserState $parserState, ?CSSList $list = null): ?DeclarationBlock
+    public static function parse(ParserState $parserState, ?CSSList $list = null): ?self
     {
         $comments = [];
-        $result = new DeclarationBlock($parserState->currentLine());
+        $result = new self($parserState->currentLine());
         try {
             $selectors = self::parseSelectors($parserState, $list, $comments);
             $result->setSelectors($selectors, $list);

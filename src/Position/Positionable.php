@@ -27,5 +27,5 @@ interface Positionable
      *
      * @return $this fluent interface
      */
-    public function setPosition(?int $lineNumber, ?int $columnNumber = null): Positionable;
+    public function setPosition(?int $lineNumber, ?int $columnNumber = null): self;
 }

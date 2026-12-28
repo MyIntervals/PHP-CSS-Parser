@@ -32,7 +32,7 @@ class LineName extends ValueList
      *
      * @internal since V8.8.0
      */
-    public static function parse(ParserState $parserState): LineName
+    public static function parse(ParserState $parserState): self
     {
         $parserState->consume('[');
         $parserState->consumeWhiteSpace();
@@ -52,7 +52,7 @@ class LineName extends ValueList
             $parserState->consumeWhiteSpace();
         } while (!$parserState->comes(']'));
         $parserState->consume(']');
-        return new LineName($names, $parserState->currentLine());
+        return new self($names, $parserState->currentLine());
     }
 
     /**

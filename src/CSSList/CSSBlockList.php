@@ -34,7 +34,7 @@ abstract class CSSBlockList extends CSSList
         foreach ($this->contents as $item) {
             if ($item instanceof DeclarationBlock) {
                 $result[] = $item;
-            } elseif ($item instanceof CSSBlockList) {
+            } elseif ($item instanceof self) {
                 $result = \array_merge($result, $item->getAllDeclarationBlocks());
             }
         }
@@ -54,7 +54,7 @@ abstract class CSSBlockList extends CSSList
         foreach ($this->contents as $item) {
             if ($item instanceof RuleSet) {
                 $result[] = $item;
-            } elseif ($item instanceof CSSBlockList) {
+            } elseif ($item instanceof self) {
                 $result = \array_merge($result, $item->getAllRuleSets());
             } elseif ($item instanceof DeclarationBlock) {
                 $result[] = $item->getRuleSet();
@@ -88,7 +88,7 @@ abstract class CSSBlockList extends CSSList
         $element = $element ?? $this;
 
         $result = [];
-        if ($element instanceof CSSBlockList) {
+        if ($element instanceof self) {
             foreach ($element->getContents() as $contentItem) {
                 // Statement at-rules are skipped since they do not contain values.
                 if ($contentItem instanceof CSSElement) {

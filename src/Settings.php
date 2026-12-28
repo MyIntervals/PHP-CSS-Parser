@@ -42,7 +42,7 @@ class Settings
 
     public static function create(): self
     {
-        return new Settings();
+        return new self();
     }
 
     /**

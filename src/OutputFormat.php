@@ -731,7 +731,7 @@ final class OutputFormat
      */
     public static function create(): self
     {
-        return new OutputFormat();
+        return new self();
     }
 
     /**
