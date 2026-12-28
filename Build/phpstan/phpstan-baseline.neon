@@ -1,7 +1,2 @@
 parameters:
-	ignoreErrors:
-		-
-			message: '#^Cannot call method getNumber\(\) on Sabberworm\\CSS\\Value\\Value\|string\.$#'
-			identifier: method.nonObject
-			count: 3
-			path: ../../src/Value/Color.php
+	ignoreErrors: []

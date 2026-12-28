@@ -302,11 +302,17 @@ class Color extends CSSFunction
      */
     private function renderAsHex(): string
     {
+        $redComponent = $this->components['r'] ?? null;
+        \assert($redComponent instanceof Size);
+        $greenComponent = $this->components['g'] ?? null;
+        \assert($greenComponent instanceof Size);
+        $blueComponent = $this->components['b'] ?? null;
+        \assert($blueComponent instanceof Size);
         $result = \sprintf(
             '%02x%02x%02x',
-            $this->components['r']->getNumber(),
-            $this->components['g']->getNumber(),
-            $this->components['b']->getNumber()
+            $redComponent->getNumber(),
+            $greenComponent->getNumber(),
+            $blueComponent->getNumber()
         );
         $canUseShortVariant = ($result[0] === $result[1]) && ($result[2] === $result[3]) && ($result[4] === $result[5]);
 
