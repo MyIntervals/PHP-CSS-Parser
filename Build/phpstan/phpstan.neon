@@ -28,7 +28,7 @@ parameters:
     # https://www.php.net/manual/en/language.oop5.constants.php
     constant: 0
     param: 90
-    # Native types for class constants are only available in PHP >= 7.4.0:
+    # Native types for class properties are only available in PHP >= 7.4.0:
     # https://www.php.net/manual/en/language.types.declarations.php
     property: 0
     return: 95
