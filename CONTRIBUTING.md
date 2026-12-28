@@ -29,7 +29,7 @@ This is the workflow for contributing changes to this project::
 1. Add your changes. Your added unit tests now should pass, and no other tests
    should be broken. Check that your changes follow the same
    [coding style](#coding-style) as the rest of the project.
-1. Add a changelog entry, newest on top.
+1. If the changes are user-facing: add a changelog entry, newest on top.
 1. [Commit](#git-commits) and push your changes.
 1. [Create a pull request](https://docs.github.com/en/pull-requests/reference/pull-requests)
    for your changes.
