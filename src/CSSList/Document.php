@@ -20,9 +20,9 @@ class Document extends CSSBlockList
      *
      * @internal since V8.8.0
      */
-    public static function parse(ParserState $parserState): Document
+    public static function parse(ParserState $parserState): self
     {
-        $document = new Document($parserState->currentLine());
+        $document = new self($parserState->currentLine());
         CSSList::parseList($parserState, $document);
 
         return $document;

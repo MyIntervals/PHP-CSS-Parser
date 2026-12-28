@@ -41,7 +41,7 @@ class Color extends CSSFunction
      * @throws UnexpectedEOFException
      * @throws UnexpectedTokenException
      */
-    private static function parseHexColor(ParserState $parserState): Color
+    private static function parseHexColor(ParserState $parserState): self
     {
         $parserState->consume('#');
         $hexValue = $parserState->parseIdentifier(false);
@@ -88,7 +88,7 @@ class Color extends CSSFunction
             );
         }
 
-        return new Color($colorValues, $parserState->currentLine());
+        return new self($colorValues, $parserState->currentLine());
     }
 
     /**
@@ -203,7 +203,7 @@ class Color extends CSSFunction
 
         return $containsVar
             ? new CSSFunction($colorMode, \array_values($colorValues), ',', $parserState->currentLine())
-            : new Color($colorValues, $parserState->currentLine());
+            : new self($colorValues, $parserState->currentLine());
     }
 
     private static function mapRange(float $value, float $fromMin, float $fromMax, float $toMin, float $toMax): float

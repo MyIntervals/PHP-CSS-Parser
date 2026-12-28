@@ -47,13 +47,13 @@ class CSSFunction extends ValueList
      *
      * @internal since V8.8.0
      */
-    public static function parse(ParserState $parserState, bool $ignoreCase = false): CSSFunction
+    public static function parse(ParserState $parserState, bool $ignoreCase = false): self
     {
         $name = self::parseName($parserState, $ignoreCase);
         $parserState->consume('(');
         $arguments = self::parseArguments($parserState, \strcmp($name, 'var') === 0);
 
-        $result = new CSSFunction($name, $arguments, ',', $parserState->currentLine());
+        $result = new self($name, $arguments, ',', $parserState->currentLine());
         $parserState->consume(')');
 
         return $result;

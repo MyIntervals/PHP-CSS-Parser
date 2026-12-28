@@ -52,10 +52,10 @@ class CalcFunction extends CSSFunction
                 $parserState->consumeWhiteSpace();
                 continue;
             }
-            if ($lastComponentType !== CalcFunction::T_OPERAND) {
+            if ($lastComponentType !== self::T_OPERAND) {
                 $value = Value::parsePrimitiveValue($parserState);
                 $calcRuleValueList->addListComponent($value);
-                $lastComponentType = CalcFunction::T_OPERAND;
+                $lastComponentType = self::T_OPERAND;
             } else {
                 if (\in_array($parserState->peek(), $operators, true)) {
                     if (($parserState->comes('-') || $parserState->comes('+'))) {
@@ -73,7 +73,7 @@ class CalcFunction extends CSSFunction
                         }
                     }
                     $calcRuleValueList->addListComponent($parserState->consume(1));
-                    $lastComponentType = CalcFunction::T_OPERATOR;
+                    $lastComponentType = self::T_OPERATOR;
                 } else {
                     throw new UnexpectedTokenException(
                         \sprintf(
@@ -91,7 +91,7 @@ class CalcFunction extends CSSFunction
         }
         $list->addListComponent($calcRuleValueList);
         $parserState->consume(')');
-        return new CalcFunction($function, $list, ',', $parserState->currentLine());
+        return new self($function, $list, ',', $parserState->currentLine());
     }
 
     /**

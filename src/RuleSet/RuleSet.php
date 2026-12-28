@@ -56,7 +56,7 @@ class RuleSet implements CSSElement, CSSListItem, Positionable, DeclarationList
      *
      * @internal since V8.8.0
      */
-    public static function parseRuleSet(ParserState $parserState, RuleSet $ruleSet): void
+    public static function parseRuleSet(ParserState $parserState, self $ruleSet): void
     {
         while ($parserState->comes(';')) {
             $parserState->consume(';');

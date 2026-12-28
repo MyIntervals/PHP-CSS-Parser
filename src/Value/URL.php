@@ -39,7 +39,7 @@ class URL extends PrimitiveValue
      *
      * @internal since V8.8.0
      */
-    public static function parse(ParserState $parserState): URL
+    public static function parse(ParserState $parserState): self
     {
         $anchor = $parserState->anchor();
         $identifier = '';
@@ -58,7 +58,7 @@ class URL extends PrimitiveValue
             $anchor->backtrack();
         }
         $parserState->consumeWhiteSpace();
-        $result = new URL(CSSString::parse($parserState), $parserState->currentLine());
+        $result = new self(CSSString::parse($parserState), $parserState->currentLine());
         if ($useUrl) {
             $parserState->consumeWhiteSpace();
             $parserState->consume(')');
