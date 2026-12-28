@@ -22,7 +22,9 @@ updates:
       - dependency-name: "phpstan/*"
       - dependency-name: "phpunit/phpunit"
         versions: [ ">= 9.0.0" ]
-      - dependency-name: "rector/rector"
+      - dependency-name: "rector/*"
+      - dependency-name: "thecodingmachine/*"
+      - dependency-name: "tomasvotruba/type-coverage"
     versioning-strategy: "increase"
     commit-message:
       prefix: "[Dependabot] "
