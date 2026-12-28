@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Sabberworm\CSS\Tests\Comment;
+namespace Sabberworm\CSS\Tests\Legacy\Comment;
 
 use PHPUnit\Framework\TestCase;
 use Sabberworm\CSS\OutputFormat;
-use Sabberworm\CSS\Tests\ParserTest as TestsParserTest;
+use Sabberworm\CSS\Tests\Legacy\ParserTest as TestsParserTest;
 
 /**
  * @coversNothing

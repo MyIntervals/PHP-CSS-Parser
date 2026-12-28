@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Sabberworm\CSS\Tests\RuleSet;
+namespace Sabberworm\CSS\Tests\Legacy\RuleSet;
 
 use PHPUnit\Framework\TestCase;
 use Sabberworm\CSS\OutputFormat;

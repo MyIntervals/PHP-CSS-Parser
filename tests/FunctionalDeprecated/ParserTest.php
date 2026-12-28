@@ -26,7 +26,7 @@ final class ParserTest extends TestCase
      */
     public static function parsedStructureForFile($filename, $settings = null): Document
     {
-        $filename = \dirname(__DIR__) . "/fixtures/$filename.css";
+        $filename = \dirname(__DIR__) . "/Legacy/fixtures/$filename.css";
         $parser = new Parser(file_get_contents($filename), $settings);
         return $parser->parse();
     }
