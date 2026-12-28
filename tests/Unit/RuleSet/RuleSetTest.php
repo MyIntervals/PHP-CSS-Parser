@@ -84,6 +84,56 @@ final class RuleSetTest extends TestCase
     /**
      * @test
      */
+    public function addDeclarationThrowsForExistingDeclarationWithoutLineNumber(): void
+    {
+        $existingDeclaration = new Declaration('color');
+        $this->subject->addDeclaration($existingDeclaration);
+        $existingDeclaration->setPosition(null);
+
+        $this->expectException(\UnexpectedValueException::class);
+        $this->expectExceptionMessage('A Declaration without a line number was found during addDeclaration');
+        $this->expectExceptionCode(1750718399);
+
+        $this->subject->addDeclaration(new Declaration('display'));
+    }
+
+    /**
+     * @test
+     */
+    public function addDeclarationWithSiblingThrowsWhenSiblingHasNoLineNumber(): void
+    {
+        $this->subject->addDeclaration(new Declaration('color'));
+        $sibling = new Declaration('display');
+        $this->subject->addDeclaration($sibling);
+        $sibling->setPosition(null);
+
+        $this->expectException(\UnexpectedValueException::class);
+        $this->expectExceptionMessage('A Declaration without a line number was passed to comparePositionable');
+        $this->expectExceptionCode(1750637683);
+
+        $this->subject->addDeclaration(new Declaration('color'), $sibling);
+    }
+
+    /**
+     * @test
+     */
+    public function addDeclarationWithSiblingThrowsWhenSiblingHasNoColumnNumber(): void
+    {
+        $this->subject->addDeclaration(new Declaration('color'));
+        $sibling = new Declaration('display');
+        $this->subject->addDeclaration($sibling);
+        $sibling->setPosition(1);
+
+        $this->expectException(\UnexpectedValueException::class);
+        $this->expectExceptionMessage('A Declaration without a column number was passed to comparePositionable');
+        $this->expectExceptionCode(1750637761);
+
+        $this->subject->addDeclaration(new Declaration('color'), $sibling);
+    }
+
+    /**
+     * @test
+     */
     public function getArrayRepresentationIncludesClassName(): void
     {
         $subject = new RuleSet();
