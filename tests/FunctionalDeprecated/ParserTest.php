@@ -17,11 +17,11 @@ use function Safe\file_get_contents;
  */
 final class ParserTest extends TestCase
 {
-    private const LEGACY_FIXTURES_DIRECTORY = __DIR__ . '/../Legacy/fixtures';
+    private const INTEGRATION_FIXTURES_DIRECTORY = __DIR__ . '/../Integration/Fixtures/own';
 
     private function parsedStructureForFile(string $filename): Document
     {
-        $fullPath = self::LEGACY_FIXTURES_DIRECTORY . "/$filename.css";
+        $fullPath = self::INTEGRATION_FIXTURES_DIRECTORY . "/$filename.css";
         self::assertFileExists($fullPath);
 
         return (new Parser(file_get_contents($fullPath)))->parse();

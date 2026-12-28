@@ -16,16 +16,16 @@ use function Safe\file_get_contents;
  */
 final class CommentTest extends TestCase
 {
-    private const LEGACY_FIXTURES_DIRECTORY = __DIR__ . '/../fixtures';
+    private const INTEGRATION_FIXTURES_DIRECTORY = __DIR__ . '/../../Integration/Fixtures/own';
 
     private function parsedStructureForFile(string $filename): Document
     {
-        $fullLegacyFixturePath = self::LEGACY_FIXTURES_DIRECTORY . "/$filename.css";
-        if (\file_exists($fullLegacyFixturePath)) {
-            $fullPath = $fullLegacyFixturePath;
+        $fullIntegrationFixturePath = self::INTEGRATION_FIXTURES_DIRECTORY . "/$filename.css";
+        if (file_exists($fullIntegrationFixturePath)) {
+            $fullPath = $fullIntegrationFixturePath;
         } else {
             $message = "Fixture file not found: $filename.css"
-                . "\n- Legacy fixture file not found: $fullLegacyFixturePath";
+                . "\n- Integration fixture file not found: $fullIntegrationFixturePath";
             throw new \RuntimeException($message);
         }
 
