@@ -7,6 +7,7 @@ namespace Sabberworm\CSS\Tests\Functional\RuleSet;
 use PHPUnit\Framework\TestCase;
 use Sabberworm\CSS\Comment\Comment;
 use Sabberworm\CSS\OutputFormat;
+use Sabberworm\CSS\Parsing\OutputException;
 use Sabberworm\CSS\Parsing\ParserState;
 use Sabberworm\CSS\Parsing\UnexpectedTokenException;
 use Sabberworm\CSS\Property\Declaration;
@@ -349,6 +350,17 @@ final class DeclarationBlockTest extends TestCase
         DeclarationBlock::parse($parserState);
 
         self::assertTrue($parserState->isEnd());
+    }
+
+    /**
+     * @test
+     */
+    public function renderThrowsOutputExceptionWhenThereAreNoSelectors(): void
+    {
+        $this->expectException(OutputException::class);
+        $this->expectExceptionMessage('Attempt to print declaration block with missing selector');
+
+        (new DeclarationBlock())->render(new OutputFormat());
     }
 
     /**
