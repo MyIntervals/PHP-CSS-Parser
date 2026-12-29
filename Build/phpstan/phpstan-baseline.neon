@@ -235,12 +235,6 @@ parameters:
 			path: ../../tests/Unit/Position/PositionTest.php
 
 		-
-			message: '#^Cannot access offset 0 on array\<mixed\>\|bool\|float\|int\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: ../../tests/Unit/Property/KeyframeSelectorTest.php
-
-		-
 			message: '#^Parameter \#2 \$haystack of static method PHPUnit\\Framework\\Assert\:\:assertCount\(\) expects Countable\|iterable, array\<mixed\>\|bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
@@ -251,12 +245,6 @@ parameters:
 			identifier: argument.type
 			count: 1
 			path: ../../tests/Unit/Property/Selector/CombinatorTest.php
-
-		-
-			message: '#^Cannot access offset 0 on array\<mixed\>\|bool\|float\|int\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: ../../tests/Unit/Property/SelectorTest.php
 
 		-
 			message: '#^Parameter \#1 \$selector of class Sabberworm\\CSS\\Property\\Selector constructor expects non\-empty\-list\<Sabberworm\\CSS\\Property\\Selector\\Component\>\|non\-empty\-string, string given\.$#'
@@ -283,91 +271,7 @@ parameters:
 			path: ../../tests/Unit/RuleSet/RuleSetTest.php
 
 		-
-			message: '#^Cannot access offset 0 on array\<mixed\>\|bool\|float\|int\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 4
-			path: ../../tests/Unit/Value/CalcFunctionTest.php
-
-		-
-			message: '#^Cannot access offset 1 on array\<mixed\>\|bool\|float\|int\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: ../../tests/Unit/Value/CalcFunctionTest.php
-
-		-
-			message: '#^Cannot access offset 2 on array\<mixed\>\|bool\|float\|int\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: ../../tests/Unit/Value/CalcFunctionTest.php
-
-		-
 			message: '#^Parameter \#2 \$haystack of static method PHPUnit\\Framework\\Assert\:\:assertCount\(\) expects Countable\|iterable, array\<mixed\>\|bool\|float\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: ../../tests/Unit/Value/CalcFunctionTest.php
-
-		-
-			message: '#^Cannot access offset 0 on array\<mixed\>\|bool\|float\|int\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: ../../tests/Unit/Value/CalcRuleValueListTest.php
-
-		-
-			message: '#^Cannot access offset 1 on array\<mixed\>\|bool\|float\|int\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: ../../tests/Unit/Value/CalcRuleValueListTest.php
-
-		-
-			message: '#^Cannot access offset 2 on array\<mixed\>\|bool\|float\|int\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: ../../tests/Unit/Value/CalcRuleValueListTest.php
-
-		-
-			message: '#^Cannot access offset 0 on array\<mixed\>\|bool\|float\|int\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: ../../tests/Unit/Value/LineNameTest.php
-
-		-
-			message: '#^Cannot access offset 1 on array\<mixed\>\|bool\|float\|int\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: ../../tests/Unit/Value/LineNameTest.php
-
-		-
-			message: '#^Cannot access offset 0 on array\<mixed\>\|bool\|float\|int\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 3
-			path: ../../tests/Unit/Value/RuleValueListTest.php
-
-		-
-			message: '#^Cannot access offset 1 on array\<mixed\>\|bool\|float\|int\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: ../../tests/Unit/Value/RuleValueListTest.php
-
-		-
-			message: '#^Cannot access offset 2 on array\<mixed\>\|bool\|float\|int\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: ../../tests/Unit/Value/RuleValueListTest.php
-
-		-
-			message: '#^Cannot access offset 0 on array\<mixed\>\|bool\|float\|int\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 3
-			path: ../../tests/Unit/Value/ValueListTest.php
-
-		-
-			message: '#^Cannot access offset 1 on array\<mixed\>\|bool\|float\|int\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: ../../tests/Unit/Value/ValueListTest.php
-
-		-
-			message: '#^Cannot access offset 2 on array\<mixed\>\|bool\|float\|int\|string\|null\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: ../../tests/Unit/Value/ValueListTest.php

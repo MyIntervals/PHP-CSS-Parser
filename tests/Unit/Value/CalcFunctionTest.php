@@ -78,8 +78,8 @@ final class CalcFunctionTest extends TestCase
 
         $result = $subject->getArrayRepresentation();
 
-        self::assertEquals(50, $result['components'][0]['number']);
-        self::assertSame('%', $result['components'][0]['unit']);
+        self::assertEquals(50, $result['components'][0]['number'] ?? null);
+        self::assertSame('%', $result['components'][0]['unit'] ?? null);
     }
 
     /**
@@ -91,7 +91,7 @@ final class CalcFunctionTest extends TestCase
 
         $result = $subject->getArrayRepresentation();
 
-        self::assertSame('-', $result['components'][1]['value']);
+        self::assertSame('-', $result['components'][1]['value'] ?? null);
     }
 
     /**
@@ -103,8 +103,8 @@ final class CalcFunctionTest extends TestCase
 
         $result = $subject->getArrayRepresentation();
 
-        self::assertEquals(1, $result['components'][2]['number']);
-        self::assertSame('px', $result['components'][2]['unit']);
+        self::assertEquals(1, $result['components'][2]['number'] ?? null);
+        self::assertSame('px', $result['components'][2]['unit'] ?? null);
     }
 
     /**
@@ -120,8 +120,8 @@ final class CalcFunctionTest extends TestCase
 
         $result = $subject->getArrayRepresentation();
 
-        self::assertCount(2, $result['components']);
-        self::assertSame('CalcRuleValueList', $result['components'][0]['class']);
-        self::assertCount(3, $result['components'][0]['components']);
+        self::assertCount(2, $result['components'] ?? null);
+        self::assertSame('CalcRuleValueList', $result['components'][0]['class'] ?? null);
+        self::assertCount(3, $result['components'][0]['components'] ?? null);
     }
 }
