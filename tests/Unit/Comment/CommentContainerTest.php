@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Sabberworm\CSS\Tests\Unit\Comment;
 
-use PHPUnit\Framework\Constraint\LogicalAnd;
-use PHPUnit\Framework\Constraint\TraversableContains;
 use PHPUnit\Framework\TestCase;
 use Sabberworm\CSS\Comment\Comment;
 use Sabberworm\CSS\Tests\Unit\Comment\Fixtures\ConcreteCommentContainer;
@@ -129,21 +127,6 @@ final class CommentContainerTest extends TestCase
         return DataProvider::cross($this->provideCommentArray(), $this->provideAlternativeNonemptyCommentArray());
     }
 
-    private static function createContainsConstraint(Comment $comment): TraversableContains
-    {
-        return new TraversableContains($comment);
-    }
-
-    /**
-     * @param non-empty-list<Comment> $comments
-     *
-     * @return non-empty-list<TraversableContains>
-     */
-    private static function createContainsConstraints(array $comments): array
-    {
-        return \array_map([self::class, 'createContainsConstraint'], $comments);
-    }
-
     /**
      * @test
      *
@@ -158,10 +141,10 @@ final class CommentContainerTest extends TestCase
 
         $this->subject->addComments($commentsToAdd);
 
-        self::assertThat(
-            $this->subject->getComments(),
-            LogicalAnd::fromConstraints(...self::createContainsConstraints($originalComments))
-        );
+        $subjectComments = $this->subject->getComments();
+        foreach ($originalComments as $originalComment) {
+            self::assertContains($originalComment, $subjectComments);
+        }
     }
 
     /**
@@ -178,10 +161,10 @@ final class CommentContainerTest extends TestCase
 
         $this->subject->addComments($commentsToAdd);
 
-        self::assertThat(
-            $this->subject->getComments(),
-            LogicalAnd::fromConstraints(...self::createContainsConstraints($commentsToAdd))
-        );
+        $subjectComments = $this->subject->getComments();
+        foreach ($commentsToAdd as $commentToAdd) {
+            self::assertContains($commentToAdd, $subjectComments);
+        }
     }
 
     /**
