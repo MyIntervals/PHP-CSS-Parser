@@ -19,7 +19,7 @@ final class ParserTest extends TestCase
 {
     private const LEGACY_FIXTURES_DIRECTORY = __DIR__ . '/../Legacy/fixtures';
 
-    public static function parsedStructureForFile(string $filename): Document
+    private static function parsedStructureForFile(string $filename): Document
     {
         $fullPath = self::LEGACY_FIXTURES_DIRECTORY . "/$filename.css";
         self::assertFileExists($fullPath);

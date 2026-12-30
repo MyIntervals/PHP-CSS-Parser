@@ -918,10 +918,10 @@ body {background-color: red;}';
         self::assertSame('inline-block', $declaration->getValue());
     }
 
-    public static function parsedStructureForFile(string $filename, ?Settings $settings = null): Document
+    private static function parsedStructureForFile(string $filename, ?Settings $settings = null): Document
     {
         $fullLegacyFixturePath = self::LEGACY_FIXTURES_DIRECTORY . "/$filename.css";
-        if (file_exists($fullLegacyFixturePath)) {
+        if (\file_exists($fullLegacyFixturePath)) {
             $fullPath = $fullLegacyFixturePath;
         } else {
             $message = "Fixture file not found: $filename.css"
