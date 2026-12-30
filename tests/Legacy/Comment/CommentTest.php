@@ -8,7 +8,6 @@ use PHPUnit\Framework\TestCase;
 use Sabberworm\CSS\CSSList\Document;
 use Sabberworm\CSS\OutputFormat;
 use Sabberworm\CSS\Parser;
-use Sabberworm\CSS\Settings;
 
 use function Safe\file_get_contents;
 
@@ -19,7 +18,7 @@ final class CommentTest extends TestCase
 {
     private const LEGACY_FIXTURES_DIRECTORY = __DIR__ . '/../fixtures';
 
-    private function parsedStructureForFile(string $filename, ?Settings $settings = null): Document
+    private function parsedStructureForFile(string $filename): Document
     {
         $fullLegacyFixturePath = self::LEGACY_FIXTURES_DIRECTORY . "/$filename.css";
         if (\file_exists($fullLegacyFixturePath)) {
@@ -30,7 +29,7 @@ final class CommentTest extends TestCase
             throw new \RuntimeException($message);
         }
 
-        return (new Parser(file_get_contents($fullPath), $settings))->parse();
+        return (new Parser(file_get_contents($fullPath)))->parse();
     }
 
     /**
