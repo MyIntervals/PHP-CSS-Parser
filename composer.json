@@ -27,6 +27,7 @@
         "ext-iconv": "*"
     },
     "require-dev": {
+        "ergebnis/composer-normalize": "2.19.0 || 2.59.0",
         "pelago/css-test-helpers": "1.0.0",
         "php-parallel-lint/php-parallel-lint": "1.4.0",
         "phpstan/extension-installer": "1.4.3",
@@ -60,6 +61,7 @@
     },
     "config": {
         "allow-plugins": {
+            "ergebnis/composer-normalize": true,
             "phpstan/extension-installer": true
         },
         "preferred-install": {
@@ -77,7 +79,7 @@
             "@check:static",
             "@check:dynamic"
         ],
-        "check:composer:normalize": "\"./.phive/composer-normalize\" --no-check-lock --dry-run",
+        "check:composer:normalize": "@composer normalize --no-check-lock --dry-run",
         "check:dynamic": [
             "@check:tests"
         ],
@@ -106,7 +108,7 @@
         "fix": [
             "@fix:php"
         ],
-        "fix:composer:normalize": "\"./.phive/composer-normalize\" --no-check-lock",
+        "fix:composer:normalize": "@composer normalize --no-check-lock",
         "fix:php": [
             "@fix:composer:normalize",
             "@fix:php:rector",
