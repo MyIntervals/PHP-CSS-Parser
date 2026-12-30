@@ -19,7 +19,7 @@ final class ParserTest extends TestCase
 {
     private const LEGACY_FIXTURES_DIRECTORY = __DIR__ . '/../Legacy/fixtures';
 
-    private static function parsedStructureForFile(string $filename): Document
+    private function parsedStructureForFile(string $filename): Document
     {
         $fullPath = self::LEGACY_FIXTURES_DIRECTORY . "/$filename.css";
         self::assertFileExists($fullPath);
@@ -35,7 +35,7 @@ final class ParserTest extends TestCase
      */
     public function slashedValues(): void
     {
-        $document = self::parsedStructureForFile('slashed');
+        $document = $this->parsedStructureForFile('slashed');
         self::assertSame(
             '.test {font: 12px/1.5 Verdana,Arial,sans-serif;border-radius: 5px 10px 5px 10px/10px 5px 10px 5px;}',
             $document->render()
@@ -85,7 +85,7 @@ final class ParserTest extends TestCase
      */
     public function functionSyntax(): void
     {
-        $document = self::parsedStructureForFile('functions');
+        $document = $this->parsedStructureForFile('functions');
         $expected = "div.main {background-image: linear-gradient(#000,#fff);}\n"
             . '.collapser::before, .collapser::-moz-before, .collapser::-webkit-before {content: "»";font-size: 1.2em;'
             . 'margin-right: .2em;-moz-transition-property: -moz-transform;-moz-transition-duration: .2s;'
