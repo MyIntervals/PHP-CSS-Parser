@@ -39,6 +39,8 @@ use function Safe\preg_match;
  */
 final class ParserTest extends TestCase
 {
+    private const LEGACY_FIXTURES_DIRECTORY = __DIR__ . '/fixtures';
+
     /**
      * @test
      */
@@ -59,9 +61,13 @@ final class ParserTest extends TestCase
     /**
      * @test
      */
-    public function files(): void
+    public function validateFixtureFiles(): void
     {
-        $directory = __DIR__ . '/fixtures';
+        $this->checkFixturesInDirectory(self::LEGACY_FIXTURES_DIRECTORY);
+    }
+
+    private function checkFixturesInDirectory(string $directory): void
+    {
         $directoryHandle = opendir($directory);
 
         /* This is the correct way to loop over the directory. */
@@ -69,7 +75,7 @@ final class ParserTest extends TestCase
             if (\strpos($filename, '.') === 0) {
                 continue;
             }
-            if (\strrpos($filename, '.css') !== \strlen($filename) - \strlen('.css')) {
+            if (\strrpos($filename, '.css') !== (\strlen($filename) - \strlen('.css'))) {
                 continue;
             }
             if (\strpos($filename, '-') === 0) {
@@ -92,7 +98,7 @@ final class ParserTest extends TestCase
     }
 
     /**
-     * @depends files
+     * @depends validateFixtureFiles
      *
      * @test
      */
@@ -912,21 +918,22 @@ body {background-color: red;}';
         self::assertSame('inline-block', $declaration->getValue());
     }
 
-    /**
-     * Parses structure for file.
-     *
-     * @param string $filename
-     * @param Settings|null $settings
-     */
-    public static function parsedStructureForFile($filename, $settings = null): Document
+    public static function parsedStructureForFile(string $filename, ?Settings $settings = null): Document
     {
-        $filename = __DIR__ . "/fixtures/$filename.css";
-        $parser = new Parser(file_get_contents($filename), $settings);
-        return $parser->parse();
+        $fullLegacyFixturePath = self::LEGACY_FIXTURES_DIRECTORY . "/$filename.css";
+        if (file_exists($fullLegacyFixturePath)) {
+            $fullPath = $fullLegacyFixturePath;
+        } else {
+            $message = "Fixture file not found: $filename.css"
+                . "\n- Legacy fixture file not found: $fullLegacyFixturePath";
+            throw new \RuntimeException($message);
+        }
+
+        return (new Parser(file_get_contents($fullPath), $settings))->parse();
     }
 
     /**
-     * @depends files
+     * @depends validateFixtureFiles
      *
      * @test
      */
@@ -1003,7 +1010,7 @@ body {background-color: red;}';
     }
 
     /**
-     * @depends files
+     * @depends validateFixtureFiles
      *
      * @test
      */
