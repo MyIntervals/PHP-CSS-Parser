@@ -32,6 +32,7 @@ use Sabberworm\CSS\Value\ValueList;
 
 use function Safe\file_get_contents;
 use function Safe\opendir;
+use function Safe\preg_match;
 
 /**
  * @covers \Sabberworm\CSS\Parser
@@ -76,8 +77,15 @@ final class ParserTest extends TestCase
                 // or a future test of an as-of-now missing feature
                 continue;
             }
-            $parser = new Parser(file_get_contents($directory . '/' . $filename));
-            self::assertNotSame('', $parser->parse()->render());
+            $css = file_get_contents($directory . '/' . $filename);
+            $result = (new Parser($css))->parse()->render();
+            if (preg_match('/^\\s*+$/', $css) === 1) {
+                // Empty CSS provided
+                self::assertSame('', $result);
+            } else {
+                // Non-empty CSS provided
+                self::assertNotSame('', $result);
+            }
         }
 
         \closedir($directoryHandle);
@@ -797,7 +805,7 @@ body {background-color: red;}';
      */
     public function emptyFile(): void
     {
-        $document = self::parsedStructureForFile('-empty', Settings::create()->withMultibyteSupport(true));
+        $document = self::parsedStructureForFile('empty', Settings::create()->withMultibyteSupport(true));
         $expected = '';
         self::assertSame($expected, $document->render());
     }
@@ -807,7 +815,7 @@ body {background-color: red;}';
      */
     public function emptyFileMbOff(): void
     {
-        $document = self::parsedStructureForFile('-empty', Settings::create()->withMultibyteSupport(false));
+        $document = self::parsedStructureForFile('empty', Settings::create()->withMultibyteSupport(false));
         $expected = '';
         self::assertSame($expected, $document->render());
     }
