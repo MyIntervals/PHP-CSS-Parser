@@ -107,6 +107,68 @@ To run the existing PHPUnit tests, run this command:
 composer check:tests:unit
 ```
 
+### Location and types of PHPUnit tests
+
+- `tests/Unit/`: Tests that test a single class.
+- `tests/UnitDeprecated/`: Unit tests for classes or methods that have been
+  marked as `@deprecated` go here.
+- `tests/Functional/`: Functional tests are tests that test multiple classes in
+  conjunction. If a test calls `render()`, it should be located in this
+  directory (unless it tests the whole parse-and-render lifecycle).
+- `tests/FunctionalDeprecated/`: Functional tests for classes or methods that
+  have been marked as `@deprecated` go here.
+- `tests/Integration/`: Tests that test the complete lifecycle of parsing and
+  then re-rendering CSS. Tests for individual classes or methods should go
+  into the unit or functional tests instead.
+- `tests/Legacy/`: Old test that we plan to migrate. Never add new tests here.
+
+### Naming PHPUnit tests
+
+- Test names must be proper lowerCamelCase.
+- A test method should be a valid English sentence with a statement of the
+  behavior that is being tested.
+- Test names should be descriptive. Long test names are okay as long as they do
+  not exceed the maximum line length configured in the `.editorconfig`.
+- If a test is about a specific method, the test name should start with the name
+  of the tested method and uses it as the subject of the sentence.
+- Test names must not start with `test` or `testThat`. Instead, use the `@test`
+  annotation.
+- Test names that contain `correctly` or `expected` indicate that the test name
+  is not specific enough. Replace these with more specific names.
+- Data provider names should start with `provide` and then semantically describe
+  what the data provider returns.
+- Instances of the tested class should be named "$subject" (as a class property
+  or local variable).
+- The result of the tested method should be named "$result".
+
+### Layout and structure of PHPUnit tests
+
+- Data providers should be located directly above the first test that uses them.
+- In a test method, place a blank line between those sections in the test to
+  make the test structure more obvious:
+    - setup (optional): prepare objects and data needed for the test
+    - expectation (optional): for testing that exceptions get thrown
+    - execution: run the code to test
+    - verification (optional if there is an "expectation" section): check the
+      result
+- Tests should be very fine-grained and test as small pieces of behavior as
+  possible.
+- Tests should only contain assertions that either are relevant to the statement
+  the test is making, or that are required to ensure certain types.
+- If a test name contains `or`, this is a strong indicator that the test is
+  testing too much and that it should be split up into multiple tests.
+- If a test names contains `only`, split the test up into tests that test what
+  is included and other that test what is excluded.
+- Tests must not depend on the order in which they are run.
+- Tests must not contain parameters that switch between different behaviors. Use
+  multiple tests instead.
+- Never access `private` or `protected` methods or properties of the tested
+  classes.
+- Use the getters or (if the getters do not suffice) `getArrayRepresentation()`
+  to test the state of an object in the tests.
+- Only call `render()` to test the rendering. Do not use `render()` to test the
+  state of an object.
+
 ## Coding Style
 
 Please use the same coding style
