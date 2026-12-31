@@ -814,7 +814,7 @@ body {background-color: red;}';
      */
     public function emptyFile(): void
     {
-        $document = $this->parsedStructureForFile('-empty', Settings::create()->withMultibyteSupport(true));
+        $document = $this->parsedStructureForFile('empty', Settings::create()->withMultibyteSupport(true));
         $expected = '';
         self::assertSame($expected, $document->render());
     }
@@ -824,7 +824,7 @@ body {background-color: red;}';
      */
     public function emptyFileMbOff(): void
     {
-        $document = $this->parsedStructureForFile('-empty', Settings::create()->withMultibyteSupport(false));
+        $document = $this->parsedStructureForFile('empty', Settings::create()->withMultibyteSupport(false));
         $expected = '';
         self::assertSame($expected, $document->render());
     }
