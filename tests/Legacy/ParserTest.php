@@ -28,6 +28,7 @@ use Sabberworm\CSS\Value\CalcFunction;
 use Sabberworm\CSS\Value\Color;
 use Sabberworm\CSS\Value\Size;
 use Sabberworm\CSS\Value\URL;
+use Sabberworm\CSS\Value\Value;
 use Sabberworm\CSS\Value\ValueList;
 
 use function Safe\file_get_contents;
@@ -191,7 +192,9 @@ final class ParserTest extends TestCase
                 continue;
             }
             $contentDeclarations = $declarationBlock->getDeclarations('content');
-            $firstContentDeclarationAsString = $contentDeclarations[0]->getValue()->render(OutputFormat::create());
+            $declarationValue = $contentDeclarations[0]->getValue();
+            self::assertInstanceOf(Value::class, $declarationValue);
+            $firstContentDeclarationAsString = $declarationValue->render(OutputFormat::create());
             if ($selector === '.test-1') {
                 self::assertSame('" "', $firstContentDeclarationAsString);
             }
@@ -988,6 +991,7 @@ body {background-color: red;}';
 
         $actualColorLineNumbers = [];
         foreach ($valueOfSecondDeclaration->getColor() as $size) {
+            self::assertInstanceOf(Value::class, $size);
             $actualColorLineNumbers[] = $size->getLineNumber();
         }
 
