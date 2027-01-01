@@ -7,7 +7,6 @@ namespace Sabberworm\CSS\Tests\FunctionalDeprecated;
 use PHPUnit\Framework\TestCase;
 use Sabberworm\CSS\CSSList\Document;
 use Sabberworm\CSS\Parser;
-use Sabberworm\CSS\Settings;
 use Sabberworm\CSS\Value\Size;
 use Sabberworm\CSS\Value\ValueList;
 
@@ -18,17 +17,14 @@ use function Safe\file_get_contents;
  */
 final class ParserTest extends TestCase
 {
-    /**
-     * Parses structure for file.
-     *
-     * @param string $filename
-     * @param Settings|null $settings
-     */
-    public static function parsedStructureForFile($filename, $settings = null): Document
+    private const LEGACY_FIXTURES_DIRECTORY = __DIR__ . '/../Legacy/fixtures';
+
+    private function parsedStructureForFile(string $filename): Document
     {
-        $filename = \dirname(__DIR__) . "/Legacy/fixtures/$filename.css";
-        $parser = new Parser(file_get_contents($filename), $settings);
-        return $parser->parse();
+        $fullPath = self::LEGACY_FIXTURES_DIRECTORY . "/$filename.css";
+        self::assertFileExists($fullPath);
+
+        return (new Parser(file_get_contents($fullPath)))->parse();
     }
 
     /**
@@ -39,7 +35,7 @@ final class ParserTest extends TestCase
      */
     public function slashedValues(): void
     {
-        $document = self::parsedStructureForFile('slashed');
+        $document = $this->parsedStructureForFile('slashed');
         self::assertSame(
             '.test {font: 12px/1.5 Verdana,Arial,sans-serif;border-radius: 5px 10px 5px 10px/10px 5px 10px 5px;}',
             $document->render()
@@ -89,7 +85,7 @@ final class ParserTest extends TestCase
      */
     public function functionSyntax(): void
     {
-        $document = self::parsedStructureForFile('functions');
+        $document = $this->parsedStructureForFile('functions');
         $expected = "div.main {background-image: linear-gradient(#000,#fff);}\n"
             . '.collapser::before, .collapser::-moz-before, .collapser::-webkit-before {content: "»";font-size: 1.2em;'
             . 'margin-right: .2em;-moz-transition-property: -moz-transform;-moz-transition-duration: .2s;'

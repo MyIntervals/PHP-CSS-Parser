@@ -39,6 +39,8 @@ use function Safe\preg_match;
  */
 final class ParserTest extends TestCase
 {
+    private const LEGACY_FIXTURES_DIRECTORY = __DIR__ . '/fixtures';
+
     /**
      * @test
      */
@@ -59,9 +61,13 @@ final class ParserTest extends TestCase
     /**
      * @test
      */
-    public function files(): void
+    public function validateFixtureFiles(): void
     {
-        $directory = __DIR__ . '/fixtures';
+        $this->checkFixturesInDirectory(self::LEGACY_FIXTURES_DIRECTORY);
+    }
+
+    private function checkFixturesInDirectory(string $directory): void
+    {
         $directoryHandle = opendir($directory);
 
         /* This is the correct way to loop over the directory. */
@@ -69,7 +75,7 @@ final class ParserTest extends TestCase
             if (\strpos($filename, '.') === 0) {
                 continue;
             }
-            if (\strrpos($filename, '.css') !== \strlen($filename) - \strlen('.css')) {
+            if (\strrpos($filename, '.css') !== (\strlen($filename) - \strlen('.css'))) {
                 continue;
             }
             if (\strpos($filename, '-') === 0) {
@@ -92,13 +98,13 @@ final class ParserTest extends TestCase
     }
 
     /**
-     * @depends files
+     * @depends validateFixtureFiles
      *
      * @test
      */
     public function colorParsing(): void
     {
-        $document = self::parsedStructureForFile('colortest');
+        $document = $this->parsedStructureForFile('colortest');
         foreach ($document->getAllDeclarationBlocks() as $declarationBlock) {
             $selectors = $declarationBlock->getSelectors();
             $selector = $selectors[0]->getSelector();
@@ -177,7 +183,7 @@ final class ParserTest extends TestCase
      */
     public function unicodeParsing(): void
     {
-        $document = self::parsedStructureForFile('unicode');
+        $document = $this->parsedStructureForFile('unicode');
         foreach ($document->getAllDeclarationBlocks() as $declarationBlock) {
             $selectors = $declarationBlock->getSelectors();
             $selector = $selectors[0]->getSelector();
@@ -227,7 +233,7 @@ final class ParserTest extends TestCase
      */
     public function unicodeRangeParsing(): void
     {
-        $document = self::parsedStructureForFile('unicode-range');
+        $document = $this->parsedStructureForFile('unicode-range');
         $expected = '@font-face {unicode-range: U+0100-024F,U+0259,U+1E??-2EFF,U+202F;}';
         self::assertSame($expected, $document->render());
     }
@@ -237,7 +243,7 @@ final class ParserTest extends TestCase
      */
     public function specificity(): void
     {
-        $document = self::parsedStructureForFile('specificity');
+        $document = $this->parsedStructureForFile('specificity');
         self::assertEquals([new Selector('#test .help')], $document->getSelectorsBySpecificity('> 100'));
         self::assertEquals(
             [new Selector('#test .help'), new Selector('#file')],
@@ -265,7 +271,7 @@ final class ParserTest extends TestCase
      */
     public function manipulation(): void
     {
-        $document = self::parsedStructureForFile('atrules');
+        $document = $this->parsedStructureForFile('atrules');
         self::assertSame(
             "@charset \"utf-8\";\n"
             . "@font-face {font-family: \"CrassRoots\";src: url(\"../media/cr.ttf\");}\n"
@@ -311,7 +317,7 @@ final class ParserTest extends TestCase
             $document->render(OutputFormat::create()->setRenderComments(false))
         );
 
-        $document = self::parsedStructureForFile('values');
+        $document = $this->parsedStructureForFile('values');
         self::assertSame(
             '#header {margin: 10px 2em 1cm 2%;font-family: Verdana,Helvetica,"Gill Sans",sans-serif;'
             . 'font-size: 10px;color: red !important;background-color: green;'
@@ -343,7 +349,7 @@ body {color: green;}',
      */
     public function declarationGetters(): void
     {
-        $document = self::parsedStructureForFile('values');
+        $document = $this->parsedStructureForFile('values');
         $declarationBlocks = $document->getAllDeclarationBlocks();
         $headerBlock = $declarationBlocks[0];
         $backgroundHeaderDeclarations = $headerBlock->getDeclarations('background-');
@@ -365,7 +371,7 @@ body {color: green;}',
      */
     public function slashedValues(): void
     {
-        $document = self::parsedStructureForFile('slashed');
+        $document = $this->parsedStructureForFile('slashed');
         self::assertSame(
             '.test {font: 12px/1.5 Verdana,Arial,sans-serif;border-radius: 5px 10px 5px 10px/10px 5px 10px 5px;}',
             $document->render()
@@ -412,7 +418,7 @@ body {color: green;}',
      */
     public function functionSyntax(): void
     {
-        $document = self::parsedStructureForFile('functions');
+        $document = $this->parsedStructureForFile('functions');
         $expected = "div.main {background-image: linear-gradient(#000,#fff);}\n"
             . '.collapser::before, .collapser::-moz-before, .collapser::-webkit-before {content: "»";font-size: 1.2em;'
             . 'margin-right: .2em;-moz-transition-property: -moz-transform;-moz-transition-duration: .2s;'
@@ -446,7 +452,7 @@ body {color: green;}',
      */
     public function namespaces(): void
     {
-        $document = self::parsedStructureForFile('namespaces');
+        $document = $this->parsedStructureForFile('namespaces');
         $expected = '@namespace toto "http://toto.example.org";
 @namespace "http://example.com/foo";
 @namespace foo url("http://www.example.com/");
@@ -461,7 +467,7 @@ foo|test {gaga: 1;}
      */
     public function innerColors(): void
     {
-        $document = self::parsedStructureForFile('inner-color');
+        $document = $this->parsedStructureForFile('inner-color');
         $expected = 'test {background: -webkit-gradient(linear,0 0,0 bottom,from(#006cad),to(hsl(202,100%,49%)));}';
         self::assertSame($expected, $document->render());
     }
@@ -471,7 +477,7 @@ foo|test {gaga: 1;}
      */
     public function prefixedGradient(): void
     {
-        $document = self::parsedStructureForFile('webkit');
+        $document = $this->parsedStructureForFile('webkit');
         $expected = '.test {background: -webkit-linear-gradient(top right,white,black);}';
         self::assertSame($expected, $document->render());
     }
@@ -481,7 +487,7 @@ foo|test {gaga: 1;}
      */
     public function listValueRemoval(): void
     {
-        $document = self::parsedStructureForFile('atrules');
+        $document = $this->parsedStructureForFile('atrules');
         foreach ($document->getContents() as $contentItem) {
             if ($contentItem instanceof AtRule) {
                 $document->remove($contentItem);
@@ -490,7 +496,7 @@ foo|test {gaga: 1;}
         }
         self::assertSame('html, body {font-size: -.6em;}', $document->render());
 
-        $document = self::parsedStructureForFile('nested');
+        $document = $this->parsedStructureForFile('nested');
         foreach ($document->getAllDeclarationBlocks() as $declarationBlock) {
             $document->removeDeclarationBlockBySelector($declarationBlock, false);
             break;
@@ -502,7 +508,7 @@ foo|test {gaga: 1;}
             $document->render()
         );
 
-        $document = self::parsedStructureForFile('nested');
+        $document = $this->parsedStructureForFile('nested');
         foreach ($document->getAllDeclarationBlocks() as $declarationBlock) {
             $document->removeDeclarationBlockBySelector($declarationBlock, true);
             break;
@@ -521,7 +527,7 @@ foo|test {gaga: 1;}
     {
         $this->expectException(OutputException::class);
 
-        $document = self::parsedStructureForFile('1readme');
+        $document = $this->parsedStructureForFile('1readme');
         $declarationsBlocks = $document->getAllDeclarationBlocks();
         $declarationBlock = $declarationsBlocks[0];
         self::assertTrue($declarationBlock->removeSelector('html'));
@@ -540,7 +546,7 @@ body {font-size: 1.6em;}';
      */
     public function comments(): void
     {
-        $document = self::parsedStructureForFile('comments');
+        $document = $this->parsedStructureForFile('comments');
 
         $expected = "@import url(\"some/url.css\") screen;\n"
             . ".foo, #bar {background-color: #000;}\n"
@@ -553,7 +559,7 @@ body {font-size: 1.6em;}';
      */
     public function urlInFile(): void
     {
-        $document = self::parsedStructureForFile('url', Settings::create()->withMultibyteSupport(true));
+        $document = $this->parsedStructureForFile('url', Settings::create()->withMultibyteSupport(true));
         $expected = 'body {background: #fff url("https://somesite.com/images/someimage.gif") repeat top center;}
 body {background-url: url("https://somesite.com/images/someimage.gif");}';
         self::assertSame($expected, $document->render());
@@ -564,7 +570,7 @@ body {background-url: url("https://somesite.com/images/someimage.gif");}';
      */
     public function hexAlphaInFile(): void
     {
-        $document = self::parsedStructureForFile('hex-alpha', Settings::create()->withMultibyteSupport(true));
+        $document = $this->parsedStructureForFile('hex-alpha', Settings::create()->withMultibyteSupport(true));
         $expected = 'div {background: rgba(17,34,51,.27);}
 div {background: rgba(17,34,51,.27);}';
         self::assertSame($expected, $document->render());
@@ -575,7 +581,7 @@ div {background: rgba(17,34,51,.27);}';
      */
     public function calcInFile(): void
     {
-        $document = self::parsedStructureForFile('calc', Settings::create()->withMultibyteSupport(true));
+        $document = $this->parsedStructureForFile('calc', Settings::create()->withMultibyteSupport(true));
         $expected = 'div {width: calc(100% / 4);}
 div {margin-top: calc(-120% - 4px);}
 div {height: calc(9 / 16 * 100%) !important;width: calc(( 50px - 50% ) * 2);}
@@ -588,7 +594,7 @@ div {width: calc(50% - ( ( 4% ) * .5 ));}';
      */
     public function calcNestedInFile(): void
     {
-        $document = self::parsedStructureForFile('calc-nested', Settings::create()->withMultibyteSupport(true));
+        $document = $this->parsedStructureForFile('calc-nested', Settings::create()->withMultibyteSupport(true));
         $expected = '.test {font-size: calc(( 3 * 4px ) + -2px);top: calc(200px - calc(20 * 3px));}';
         self::assertSame($expected, $document->render());
     }
@@ -614,7 +620,7 @@ div {width: calc(50% - ( ( 4% ) * .5 ));}';
      */
     public function invalidCalcInFile(): void
     {
-        $document = self::parsedStructureForFile('calc-invalid', Settings::create()->withMultibyteSupport(true));
+        $document = $this->parsedStructureForFile('calc-invalid', Settings::create()->withMultibyteSupport(true));
         $expected = 'div {}
 div {}
 div {}
@@ -658,7 +664,7 @@ div {height: calc;}';
      */
     public function gridLineNameInFile(): void
     {
-        $document = self::parsedStructureForFile('grid-linename', Settings::create()->withMultibyteSupport(true));
+        $document = $this->parsedStructureForFile('grid-linename', Settings::create()->withMultibyteSupport(true));
         $expected = "div {grid-template-columns: [linename] 100px;}\n"
             . 'span {grid-template-columns: [linename1 linename2] 100px;}';
         self::assertSame($expected, $document->render());
@@ -669,7 +675,7 @@ div {height: calc;}';
      */
     public function emptyGridLineNameLenientInFile(): void
     {
-        $document = self::parsedStructureForFile('empty-grid-linename');
+        $document = $this->parsedStructureForFile('empty-grid-linename');
         $expected = '.test {grid-template-columns: [] 100px;}';
         self::assertSame($expected, $document->render());
     }
@@ -679,7 +685,7 @@ div {height: calc;}';
      */
     public function invalidGridLineNameInFile(): void
     {
-        $document = self::parsedStructureForFile(
+        $document = $this->parsedStructureForFile(
             'invalid-grid-linename',
             Settings::create()->withMultibyteSupport(true)
         );
@@ -692,7 +698,7 @@ div {height: calc;}';
      */
     public function unmatchedBracesInFile(): void
     {
-        $document = self::parsedStructureForFile('unmatched_braces', Settings::create()->withMultibyteSupport(true));
+        $document = $this->parsedStructureForFile('unmatched_braces', Settings::create()->withMultibyteSupport(true));
         $expected = 'button, input, checkbox, textarea {outline: 0;margin: 0;}';
         self::assertSame($expected, $document->render());
     }
@@ -702,14 +708,17 @@ div {height: calc;}';
      */
     public function invalidSelectorsInFile(): void
     {
-        $document = self::parsedStructureForFile('invalid-selectors', Settings::create()->withMultibyteSupport(true));
+        $document = $this->parsedStructureForFile('invalid-selectors', Settings::create()->withMultibyteSupport(true));
         $expected = '@keyframes mymove {from {top: 0px;}}
 #test {color: white;background: green;}
 #test {display: block;background: red;color: white;}
 #test {display: block;background: white;color: black;}';
         self::assertSame($expected, $document->render());
 
-        $document = self::parsedStructureForFile('invalid-selectors-2', Settings::create()->withMultibyteSupport(true));
+        $document = $this->parsedStructureForFile(
+            'invalid-selectors-2',
+            Settings::create()->withMultibyteSupport(true)
+        );
         $expected = '@media only screen and (max-width: 1215px) {.breadcrumb {padding-left: 10px;}
 	.super-menu > li:first-of-type {border-left-width: 0;}
 	.super-menu > li:last-of-type {border-right-width: 0;}
@@ -725,7 +734,7 @@ body {background-color: red;}';
      */
     public function selectorEscapesInFile(): void
     {
-        $document = self::parsedStructureForFile('selector-escapes', Settings::create()->withMultibyteSupport(true));
+        $document = $this->parsedStructureForFile('selector-escapes', Settings::create()->withMultibyteSupport(true));
         $expected = '#\\# {color: red;}
 .col-sm-1\\/5 {width: 20%;}';
         self::assertSame($expected, $document->render());
@@ -736,7 +745,7 @@ body {background-color: red;}';
      */
     public function identifierEscapesInFile(): void
     {
-        $document = self::parsedStructureForFile('identifier-escapes', Settings::create()->withMultibyteSupport(true));
+        $document = $this->parsedStructureForFile('identifier-escapes', Settings::create()->withMultibyteSupport(true));
         $expected = 'div {font: 14px Font Awesome\\ 5 Pro;font: 14px Font Awesome\\} 5 Pro;'
             . 'font: 14px Font Awesome\\; 5 Pro;f\\;ont: 14px Font Awesome\\; 5 Pro;}';
         self::assertSame($expected, $document->render());
@@ -747,7 +756,7 @@ body {background-color: red;}';
      */
     public function selectorIgnoresInFile(): void
     {
-        $document = self::parsedStructureForFile('selector-ignores', Settings::create()->withMultibyteSupport(true));
+        $document = $this->parsedStructureForFile('selector-ignores', Settings::create()->withMultibyteSupport(true));
         $expected = ".some[selectors-may='contain-a-{'] {}\n"
             . ".this-selector .valid {width: 100px;}\n"
             . '@media only screen and (min-width: 200px) {.test {prop: val;}}';
@@ -759,7 +768,7 @@ body {background-color: red;}';
      */
     public function keyframeSelectors(): void
     {
-        $document = self::parsedStructureForFile(
+        $document = $this->parsedStructureForFile(
             'keyframe-selector-validation',
             Settings::create()->withMultibyteSupport(true)
         );
@@ -776,7 +785,7 @@ body {background-color: red;}';
     {
         $this->expectException(UnexpectedTokenException::class);
 
-        self::parsedStructureForFile('-empty-grid-linename', Settings::create()->withLenientParsing(false));
+        $this->parsedStructureForFile('-empty-grid-linename', Settings::create()->withLenientParsing(false));
     }
 
     /**
@@ -786,7 +795,7 @@ body {background-color: red;}';
     {
         $this->expectException(UnexpectedTokenException::class);
 
-        self::parsedStructureForFile('-calc-no-space-around-minus', Settings::create()->withLenientParsing(false));
+        $this->parsedStructureForFile('-calc-no-space-around-minus', Settings::create()->withLenientParsing(false));
     }
 
     /**
@@ -794,7 +803,7 @@ body {background-color: red;}';
      */
     public function urlInFileMbOff(): void
     {
-        $document = self::parsedStructureForFile('url', Settings::create()->withMultibyteSupport(false));
+        $document = $this->parsedStructureForFile('url', Settings::create()->withMultibyteSupport(false));
         $expected = "body {background: #fff url(\"https://somesite.com/images/someimage.gif\") repeat top center;}\n"
             . 'body {background-url: url("https://somesite.com/images/someimage.gif");}';
         self::assertSame($expected, $document->render());
@@ -805,7 +814,7 @@ body {background-color: red;}';
      */
     public function emptyFile(): void
     {
-        $document = self::parsedStructureForFile('empty', Settings::create()->withMultibyteSupport(true));
+        $document = $this->parsedStructureForFile('empty', Settings::create()->withMultibyteSupport(true));
         $expected = '';
         self::assertSame($expected, $document->render());
     }
@@ -815,7 +824,7 @@ body {background-color: red;}';
      */
     public function emptyFileMbOff(): void
     {
-        $document = self::parsedStructureForFile('empty', Settings::create()->withMultibyteSupport(false));
+        $document = $this->parsedStructureForFile('empty', Settings::create()->withMultibyteSupport(false));
         $expected = '';
         self::assertSame($expected, $document->render());
     }
@@ -825,7 +834,7 @@ body {background-color: red;}';
      */
     public function charsetLenient1(): void
     {
-        $document = self::parsedStructureForFile('-charset-after-rule', Settings::create()->withLenientParsing(true));
+        $document = $this->parsedStructureForFile('-charset-after-rule', Settings::create()->withLenientParsing(true));
         $expected = '#id {prop: var(--val);}';
         self::assertSame($expected, $document->render());
     }
@@ -835,7 +844,7 @@ body {background-color: red;}';
      */
     public function charsetLenient2(): void
     {
-        $document = self::parsedStructureForFile('-charset-in-block', Settings::create()->withLenientParsing(true));
+        $document = $this->parsedStructureForFile('-charset-in-block', Settings::create()->withLenientParsing(true));
         $expected = '@media print {}';
         self::assertSame($expected, $document->render());
     }
@@ -845,7 +854,7 @@ body {background-color: red;}';
      */
     public function trailingWhitespace(): void
     {
-        $document = self::parsedStructureForFile('trailing-whitespace', Settings::create()->withLenientParsing(false));
+        $document = $this->parsedStructureForFile('trailing-whitespace', Settings::create()->withLenientParsing(false));
         $expected = 'div {width: 200px;}';
         self::assertSame($expected, $document->render());
     }
@@ -857,7 +866,7 @@ body {background-color: red;}';
     {
         $this->expectException(UnexpectedTokenException::class);
 
-        self::parsedStructureForFile('-charset-after-rule', Settings::create()->withLenientParsing(false));
+        $this->parsedStructureForFile('-charset-after-rule', Settings::create()->withLenientParsing(false));
     }
 
     /**
@@ -867,7 +876,7 @@ body {background-color: red;}';
     {
         $this->expectException(UnexpectedTokenException::class);
 
-        self::parsedStructureForFile('-charset-in-block', Settings::create()->withLenientParsing(false));
+        $this->parsedStructureForFile('-charset-in-block', Settings::create()->withLenientParsing(false));
     }
 
     /**
@@ -877,7 +886,7 @@ body {background-color: red;}';
     {
         $this->expectException(SourceException::class);
 
-        self::parsedStructureForFile('-unopened-close-brackets', Settings::create()->withLenientParsing(false));
+        $this->parsedStructureForFile('-unopened-close-brackets', Settings::create()->withLenientParsing(false));
     }
 
     /**
@@ -889,7 +898,7 @@ body {background-color: red;}';
     {
         $this->expectException(UnexpectedTokenException::class);
 
-        self::parsedStructureForFile('missing-property-value', Settings::create()->withLenientParsing(false));
+        $this->parsedStructureForFile('missing-property-value', Settings::create()->withLenientParsing(false));
     }
 
     /**
@@ -899,7 +908,7 @@ body {background-color: red;}';
      */
     public function missingPropertyValueLenient(): void
     {
-        $parsed = self::parsedStructureForFile('missing-property-value', Settings::create()->withLenientParsing(true));
+        $parsed = $this->parsedStructureForFile('missing-property-value', Settings::create()->withLenientParsing(true));
         $declarationBlocks = $parsed->getAllDeclarationBlocks();
         self::assertCount(1, $declarationBlocks);
         $block = $declarationBlocks[0];
@@ -912,27 +921,28 @@ body {background-color: red;}';
         self::assertSame('inline-block', $declaration->getValue());
     }
 
-    /**
-     * Parses structure for file.
-     *
-     * @param string $filename
-     * @param Settings|null $settings
-     */
-    public static function parsedStructureForFile($filename, $settings = null): Document
+    private function parsedStructureForFile(string $filename, ?Settings $settings = null): Document
     {
-        $filename = __DIR__ . "/fixtures/$filename.css";
-        $parser = new Parser(file_get_contents($filename), $settings);
-        return $parser->parse();
+        $fullLegacyFixturePath = self::LEGACY_FIXTURES_DIRECTORY . "/$filename.css";
+        if (\file_exists($fullLegacyFixturePath)) {
+            $fullPath = $fullLegacyFixturePath;
+        } else {
+            $message = "Fixture file not found: $filename.css"
+                . "\n- Legacy fixture file not found: $fullLegacyFixturePath";
+            throw new \RuntimeException($message);
+        }
+
+        return (new Parser(file_get_contents($fullPath), $settings))->parse();
     }
 
     /**
-     * @depends files
+     * @depends validateFixtureFiles
      *
      * @test
      */
     public function lineNumbersParsing(): void
     {
-        $document = self::parsedStructureForFile('line-numbers');
+        $document = $this->parsedStructureForFile('line-numbers');
         // array key is the expected line number
         $expected = [
             1 => [Charset::class],
@@ -1003,13 +1013,13 @@ body {background-color: red;}';
     }
 
     /**
-     * @depends files
+     * @depends validateFixtureFiles
      *
      * @test
      */
     public function commentExtracting(): void
     {
-        $document = self::parsedStructureForFile('comments');
+        $document = $this->parsedStructureForFile('comments');
         $nodes = $document->getContents();
 
         // Import property.
@@ -1150,7 +1160,7 @@ body {background-color: red;}';
     {
         $this->expectException(UnexpectedTokenException::class);
 
-        self::parsedStructureForFile('ms-filter', Settings::create()->beStrict());
+        $this->parsedStructureForFile('ms-filter', Settings::create()->beStrict());
     }
 
     /**
@@ -1158,7 +1168,7 @@ body {background-color: red;}';
      */
     public function microsoftFilterParsing(): void
     {
-        $document = self::parsedStructureForFile('ms-filter');
+        $document = $this->parsedStructureForFile('ms-filter');
         $expected = '.test {filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#80000000",'
             . 'endColorstr="#00000000",GradientType=1);}';
         self::assertSame($expected, $document->render());
@@ -1169,7 +1179,7 @@ body {background-color: red;}';
      */
     public function largeSizeValuesInFile(): void
     {
-        $document = self::parsedStructureForFile('large-z-index', Settings::create()->withMultibyteSupport(false));
+        $document = $this->parsedStructureForFile('large-z-index', Settings::create()->withMultibyteSupport(false));
         $expected = '.overlay {z-index: 10000000000000000000000;}';
         self::assertSame($expected, $document->render());
     }
@@ -1179,7 +1189,7 @@ body {background-color: red;}';
      */
     public function scientificNotationSizeValuesInFile(): void
     {
-        $document = self::parsedStructureForFile(
+        $document = $this->parsedStructureForFile(
             'scientific-notation-numbers',
             Settings::create()->withMultibyteSupport(false)
         );
@@ -1194,14 +1204,14 @@ body {background-color: red;}';
      */
     public function lonelyImport(): void
     {
-        $document = self::parsedStructureForFile('lonely-import');
+        $document = $this->parsedStructureForFile('lonely-import');
         $expected = '@import url("example.css") only screen and (max-width: 600px);';
         self::assertSame($expected, $document->render());
     }
 
     public function escapedSpecialCaseTokens(): void
     {
-        $document = self::parsedStructureForFile('escaped-tokens');
+        $document = $this->parsedStructureForFile('escaped-tokens');
         $contents = $document->getContents();
         self::assertInstanceOf(RuleSet::class, $contents[0]);
         $declarations = $contents[0]->getDeclarations();

@@ -5,20 +5,39 @@ declare(strict_types=1);
 namespace Sabberworm\CSS\Tests\Legacy\Comment;
 
 use PHPUnit\Framework\TestCase;
+use Sabberworm\CSS\CSSList\Document;
 use Sabberworm\CSS\OutputFormat;
-use Sabberworm\CSS\Tests\Legacy\ParserTest as TestsParserTest;
+use Sabberworm\CSS\Parser;
+
+use function Safe\file_get_contents;
 
 /**
  * @coversNothing
  */
 final class CommentTest extends TestCase
 {
+    private const LEGACY_FIXTURES_DIRECTORY = __DIR__ . '/../fixtures';
+
+    private function parsedStructureForFile(string $filename): Document
+    {
+        $fullLegacyFixturePath = self::LEGACY_FIXTURES_DIRECTORY . "/$filename.css";
+        if (\file_exists($fullLegacyFixturePath)) {
+            $fullPath = $fullLegacyFixturePath;
+        } else {
+            $message = "Fixture file not found: $filename.css"
+                . "\n- Legacy fixture file not found: $fullLegacyFixturePath";
+            throw new \RuntimeException($message);
+        }
+
+        return (new Parser(file_get_contents($fullPath)))->parse();
+    }
+
     /**
      * @test
      */
     public function keepCommentsInOutput(): void
     {
-        $cssDocument = TestsParserTest::parsedStructureForFile('comments');
+        $cssDocument = $this->parsedStructureForFile('comments');
 
         $expected1 = "/** Number 11 **/\n\n"
             . "/**\n"
@@ -55,7 +74,7 @@ final class CommentTest extends TestCase
      */
     public function stripCommentsFromOutput(): void
     {
-        $css = TestsParserTest::parsedStructureForFile('comments');
+        $css = $this->parsedStructureForFile('comments');
 
         $expected1 = "\n"
             . "@import url(\"some/url.css\") screen;\n\n"
