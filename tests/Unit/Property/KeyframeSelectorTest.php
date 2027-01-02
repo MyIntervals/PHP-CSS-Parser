@@ -38,7 +38,7 @@ final class KeyframeSelectorTest extends TestCase
 
         $result = $subject->getArrayRepresentation();
 
-        self::assertSame('50%', $result['components'][0]['value']);
+        self::assertSame('50%', $result['components'][0]['value'] ?? null);
     }
 
     /**
@@ -92,7 +92,7 @@ final class KeyframeSelectorTest extends TestCase
         $result = $subject->getArrayRepresentation();
 
         self::assertCount(1, $result['components']);
-        self::assertSame(\trim($selector), $result['components'][0]['value']);
+        self::assertSame(\trim($selector), $result['components'][0]['value'] ?? null);
     }
 
     /**

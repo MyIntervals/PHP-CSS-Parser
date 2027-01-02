@@ -425,6 +425,6 @@ final class SelectorTest extends TestCase
 
         $result = $subject->getArrayRepresentation();
 
-        self::assertSame('p.test', $result['components'][0]['value']);
+        self::assertSame('p.test', $result['components'][0]['value'] ?? null);
     }
 }

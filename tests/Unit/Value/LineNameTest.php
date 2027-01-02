@@ -36,7 +36,7 @@ final class LineNameTest extends TestCase
 
         $result = $subject->getArrayRepresentation();
 
-        self::assertSame($name, $result['components'][0]['value']);
+        self::assertSame($name, $result['components'][0]['value'] ?? null);
     }
 
     /**
@@ -50,8 +50,8 @@ final class LineNameTest extends TestCase
 
         $result = $subject->getArrayRepresentation();
 
-        self::assertSame($name1, $result['components'][0]['value']);
-        self::assertSame($name2, $result['components'][1]['value']);
+        self::assertSame($name1, $result['components'][0]['value'] ?? null);
+        self::assertSame($name2, $result['components'][1]['value'] ?? null);
     }
 
 

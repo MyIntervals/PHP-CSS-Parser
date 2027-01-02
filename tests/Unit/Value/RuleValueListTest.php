@@ -37,7 +37,7 @@ final class RuleValueListTest extends TestCase
 
         $result = $subject->getArrayRepresentation();
 
-        self::assertSame('Helvetica', $result['components'][0]['value']);
+        self::assertSame('Helvetica', $result['components'][0]['value'] ?? null);
     }
 
     /**
@@ -50,7 +50,7 @@ final class RuleValueListTest extends TestCase
 
         $result = $subject->getArrayRepresentation();
 
-        self::assertSame('Size', $result['components'][0]['class']);
+        self::assertSame('Size', $result['components'][0]['class'] ?? null);
     }
 
     /**
@@ -65,9 +65,9 @@ final class RuleValueListTest extends TestCase
 
         $result = $subject->getArrayRepresentation();
 
-        self::assertSame('Size', $result['components'][0]['class']);
-        self::assertSame('+', $result['components'][1]['value']);
-        self::assertSame('Size', $result['components'][2]['class']);
+        self::assertSame('Size', $result['components'][0]['class'] ?? null);
+        self::assertSame('+', $result['components'][1]['value'] ?? null);
+        self::assertSame('Size', $result['components'][2]['class'] ?? null);
     }
 
     /**
