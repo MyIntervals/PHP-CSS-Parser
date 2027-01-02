@@ -120,26 +120,28 @@ composer check:tests:unit
 - `tests/Integration/`: Tests that test the complete lifecycle of parsing and
   then re-rendering CSS. Tests for individual classes or methods should go
   into the unit or functional tests instead.
-- `tests/Legacy/`: Old test that we plan to migrate. Never add new tests here.
+- `tests/Legacy/`: Old tests that we plan to migrate. Never add new tests here.
 
 ### Naming PHPUnit tests
 
-- Test names must be proper lowerCamelCase.
-- A test method should be a valid English sentence with a statement of the
+- Test method names must be proper lowerCamelCase.
+- A test method name should be a valid English sentence with a statement of the
   behavior that is being tested.
-- Test names should be descriptive. Long test names are okay as long as they do
-  not exceed the maximum line length configured in the `.editorconfig`.
-- If a test is about a specific method, the test name should start with the name
-  of the tested method and uses it as the subject of the sentence.
-- Test names must not start with `test` or `testThat`. Instead, use the `@test`
-  annotation.
-- Test names that contain `correctly` or `expected` indicate that the test name
-  is not specific enough. Replace these with more specific names.
+- Test method names should be descriptive. Long test method names are okay as
+  long as they do not exceed the maximum line length configured in the
+  `.editorconfig`.
+- If a test is about a specific method, the test method name should start with
+  the name of the tested method and use it as the subject of the sentence.
+- Test method names must not start with `test` or `testThat`. Instead, use the
+  `@test` annotation.
+- Test method names that contain `correctly` or `expected` indicate that the
+  test method name is not specific enough. Replace these with more specific
+  names.
 - Data provider names should start with `provide` and then semantically describe
   what the data provider returns.
-- Instances of the tested class should be named "$subject" (as a class property
+- Instances of the tested class should be named `$subject` (as a class property
   or local variable).
-- The result of the tested method should be named "$result".
+- The result of the tested method should be named `$result`.
 
 ### Layout and structure of PHPUnit tests
 
@@ -153,12 +155,12 @@ composer check:tests:unit
       result
 - Tests should be very fine-grained and test as small pieces of behavior as
   possible.
-- Tests should only contain assertions that either are relevant to the statement
+- Tests should only contain assertions that are either relevant to the statement
   the test is making, or that are required to ensure certain types.
-- If a test name contains `or`, this is a strong indicator that the test is
-  testing too much and that it should be split up into multiple tests.
-- If a test names contains `only`, split the test up into tests that test what
-  is included and other that test what is excluded.
+- If a test method name contains `or`, this is a strong indicator that the test
+  is testing too much and that it should be split up into multiple tests.
+- If a test method name contains `only`, split the test up into tests that test
+  what is _included_ and another that tests what is _excluded_.
 - Tests must not depend on the order in which they are run.
 - Tests must not contain parameters that switch between different behaviors. Use
   multiple tests instead.
