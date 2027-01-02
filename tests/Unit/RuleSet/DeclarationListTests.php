@@ -27,7 +27,7 @@ trait DeclarationListTests
     }
 
     /**
-     * @return array<string, array{0: list<non-empty-string>}>
+     * @return array<non-empty-string, array{0: list<non-empty-string>}>
      */
     public static function providePropertyNames(): array
     {
@@ -40,7 +40,7 @@ trait DeclarationListTests
     }
 
     /**
-     * @return array<string, array{0: non-empty-string}>
+     * @return array<non-empty-string, array{0: non-empty-string}>
      */
     public static function provideAnotherPropertyName(): array
     {
@@ -52,7 +52,7 @@ trait DeclarationListTests
     }
 
     /**
-     * @return DataProvider<string, array{0: list<string>, 1: string}>
+     * @return DataProvider<non-empty-string, array{0: list<non-empty-string>, 1: non-empty-string}>
      */
     public static function provideInitialPropertyNamesAndAnotherPropertyName(): DataProvider
     {
@@ -62,7 +62,8 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param non-empty-string $propertyNameToAdd
      *
      * @dataProvider provideInitialPropertyNamesAndAnotherPropertyName
      */
@@ -82,7 +83,8 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param non-empty-string $propertyNameToAdd
      *
      * @dataProvider provideInitialPropertyNamesAndAnotherPropertyName
      */
@@ -102,7 +104,8 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param non-empty-string $propertyNameToAdd
      *
      * @dataProvider provideInitialPropertyNamesAndAnotherPropertyName
      */
@@ -124,7 +127,8 @@ trait DeclarationListTests
      *
      * @dataProvider provideInitialPropertyNamesAndAnotherPropertyName
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param non-empty-string $propertyNameToAdd
      */
     public function addDeclarationWithOnlyLineNumberWithoutSiblingAddsDeclaration(
         array $initialPropertyNames,
@@ -144,7 +148,8 @@ trait DeclarationListTests
      *
      * @dataProvider provideInitialPropertyNamesAndAnotherPropertyName
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param non-empty-string $propertyNameToAdd
      */
     public function addDeclarationWithOnlyLineNumberWithoutSiblingSetsColumnNumber(
         array $initialPropertyNames,
@@ -165,7 +170,8 @@ trait DeclarationListTests
      *
      * @dataProvider provideInitialPropertyNamesAndAnotherPropertyName
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param non-empty-string $propertyNameToAdd
      */
     public function addDeclarationWithOnlyLineNumberWithoutSiblingPreservesLineNumber(
         array $initialPropertyNames,
@@ -185,7 +191,8 @@ trait DeclarationListTests
      *
      * @dataProvider provideInitialPropertyNamesAndAnotherPropertyName
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param non-empty-string $propertyNameToAdd
      */
     public function addDeclarationWithOnlyColumnNumberWithoutSiblingAddsDeclarationAfterInitialDeclarations(
         array $initialPropertyNames,
@@ -206,7 +213,8 @@ trait DeclarationListTests
      *
      * @dataProvider provideInitialPropertyNamesAndAnotherPropertyName
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param non-empty-string $propertyNameToAdd
      */
     public function addDeclarationWithOnlyColumnNumberWithoutSiblingSetsLineNumber(
         array $initialPropertyNames,
@@ -227,7 +235,8 @@ trait DeclarationListTests
      *
      * @dataProvider provideInitialPropertyNamesAndAnotherPropertyName
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param non-empty-string $propertyNameToAdd
      */
     public function addDeclarationWithOnlyColumnNumberWithoutSiblingPreservesColumnNumber(
         array $initialPropertyNames,
@@ -247,7 +256,8 @@ trait DeclarationListTests
      *
      * @dataProvider provideInitialPropertyNamesAndAnotherPropertyName
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param non-empty-string $propertyNameToAdd
      */
     public function addDeclarationWithCompletePositionWithoutSiblingAddsDeclaration(
         array $initialPropertyNames,
@@ -267,7 +277,8 @@ trait DeclarationListTests
      *
      * @dataProvider provideInitialPropertyNamesAndAnotherPropertyName
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param non-empty-string $propertyNameToAdd
      */
     public function addDeclarationWithCompletePositionWithoutSiblingPreservesPosition(
         array $initialPropertyNames,
@@ -305,7 +316,7 @@ trait DeclarationListTests
     }
 
     /**
-     * @return array<string, array{0: non-empty-list<non-empty-string>, 1: int<0, max>}>
+     * @return array<non-empty-string, array{0: non-empty-list<non-empty-string>, 1: int<0, max>}>
      */
     public static function provideInitialPropertyNamesAndIndexOfOne(): array
     {
@@ -325,7 +336,10 @@ trait DeclarationListTests
     }
 
     /**
-     * @return DataProvider<string, array{0: non-empty-list<string>, 1: int<0, max>, 2: string}>
+     * @return DataProvider<
+     *           non-empty-string,
+     *           array{0: non-empty-list<non-empty-string>, 1: int<0, max>, 2: non-empty-string}
+     *         >
      */
     public static function provideInitialPropertyNamesAndSiblingIndexAndPropertyNameToAdd(): DataProvider
     {
@@ -338,8 +352,9 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param non-empty-list<string> $initialPropertyNames
+     * @param non-empty-list<non-empty-string> $initialPropertyNames
      * @param int<0, max> $siblingIndex
+     * @param non-empty-string $propertyNameToAdd
      *
      * @dataProvider provideInitialPropertyNamesAndSiblingIndexAndPropertyNameToAdd
      */
@@ -363,8 +378,9 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param non-empty-list<string> $initialPropertyNames
+     * @param non-empty-list<non-empty-string> $initialPropertyNames
      * @param int<0, max> $siblingIndex
+     * @param non-empty-string $propertyNameToAdd
      *
      * @dataProvider provideInitialPropertyNamesAndSiblingIndexAndPropertyNameToAdd
      */
@@ -386,8 +402,9 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param non-empty-list<string> $initialPropertyNames
+     * @param non-empty-list<non-empty-string> $initialPropertyNames
      * @param int<0, max> $siblingIndex
+     * @param non-empty-string $propertyNameToAdd
      *
      * @dataProvider provideInitialPropertyNamesAndSiblingIndexAndPropertyNameToAdd
      */
@@ -409,7 +426,8 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param non-empty-string $propertyNameToAdd
      *
      * @dataProvider provideInitialPropertyNamesAndAnotherPropertyName
      */
@@ -431,7 +449,8 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param non-empty-string $propertyNameToAdd
      *
      * @dataProvider provideInitialPropertyNamesAndAnotherPropertyName
      */
@@ -453,7 +472,8 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param non-empty-string $propertyNameToAdd
      *
      * @dataProvider provideInitialPropertyNamesAndAnotherPropertyName
      */
@@ -475,7 +495,7 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param non-empty-list<string> $initialPropertyNames
+     * @param non-empty-list<non-empty-string> $initialPropertyNames
      * @param int<0, max> $indexToRemove
      *
      * @dataProvider provideInitialPropertyNamesAndIndexOfOne
@@ -493,7 +513,7 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param non-empty-list<string> $initialPropertyNames
+     * @param non-empty-list<non-empty-string> $initialPropertyNames
      * @param int<0, max> $indexToRemove
      *
      * @dataProvider provideInitialPropertyNamesAndIndexOfOne
@@ -511,7 +531,8 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param non-empty-string $propertyNameToRemove
      *
      * @dataProvider provideInitialPropertyNamesAndAnotherPropertyName
      */
@@ -529,7 +550,7 @@ trait DeclarationListTests
     }
 
     /**
-     * @return array<string, array{0: list<string>, 1: string, 2: list<string>}>
+     * @return array<non-empty-string, array{0: list<non-empty-string>, 1: string, 2: list<non-empty-string>}>
      */
     public static function providePropertyNamesAndPropertyNameToRemoveAndExpectedRemainingPropertyNames(): array
     {
@@ -580,7 +601,7 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
      *
      * @dataProvider providePropertyNamesAndPropertyNameToRemoveAndExpectedRemainingPropertyNames
      */
@@ -598,8 +619,8 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $initialPropertyNames
-     * @param list<string> $expectedRemainingPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param list<non-empty-string> $expectedRemainingPropertyNames
      *
      * @dataProvider providePropertyNamesAndPropertyNameToRemoveAndExpectedRemainingPropertyNames
      */
@@ -622,7 +643,7 @@ trait DeclarationListTests
     }
 
     /**
-     * @return array<string, array{0: list<string>, 1: string, 2: list<string>}>
+     * @return array<non-empty-string, array{0: list<non-empty-string>, 1: string, 2: list<non-empty-string>}>
      */
     public static function providePropertyNamesAndPropertyNamePrefixToRemoveAndExpectedRemainingPropertyNames(): array
     {
@@ -663,7 +684,7 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $initialPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
      *
      * @dataProvider providePropertyNamesAndPropertyNamePrefixToRemoveAndExpectedRemainingPropertyNames
      */
@@ -686,8 +707,8 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $initialPropertyNames
-     * @param list<string> $expectedRemainingPropertyNames
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param list<non-empty-string> $expectedRemainingPropertyNames
      *
      * @dataProvider providePropertyNamesAndPropertyNamePrefixToRemoveAndExpectedRemainingPropertyNames
      */
@@ -713,7 +734,7 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $propertyNamesToRemove
+     * @param list<non-empty-string> $propertyNamesToRemove
      *
      * @dataProvider providePropertyNames
      */
@@ -729,7 +750,7 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $propertyNamesToSet
+     * @param list<non-empty-string> $propertyNamesToSet
      *
      * @dataProvider providePropertyNames
      */
@@ -743,7 +764,7 @@ trait DeclarationListTests
     }
 
     /**
-     * @return DataProvider<string, array{0: list<string>, 1: list<string>}>
+     * @return DataProvider<non-empty-string, array{0: list<non-empty-string>, 1: list<non-empty-string>}>
      */
     public static function provideInitialPropertyNamesAndPropertyNamesToSet(): DataProvider
     {
@@ -753,8 +774,8 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $initialPropertyNames
-     * @param list<string> $propertyNamesToSet
+     * @param list<non-empty-string> $initialPropertyNames
+     * @param list<non-empty-string> $propertyNamesToSet
      *
      * @dataProvider provideInitialPropertyNamesAndPropertyNamesToSet
      */
@@ -865,7 +886,7 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $propertyNamesToSet
+     * @param list<non-empty-string> $propertyNamesToSet
      *
      * @dataProvider providePropertyNames
      */
@@ -910,7 +931,7 @@ trait DeclarationListTests
     }
 
     /**
-     * @return array<string, array{0: list<string>, 1: string, 2: list<string>}>
+     * @return array<string, array{0: list<non-empty-string>, 1: non-empty-string, 2: list<non-empty-string>}>
      */
     public static function providePropertyNamesAndSearchPatternAndMatchingPropertyNames(): array
     {
@@ -986,8 +1007,8 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $propertyNamesToSet
-     * @param list<string> $matchingPropertyNames
+     * @param list<non-empty-string> $propertyNamesToSet
+     * @param list<non-empty-string> $matchingPropertyNames
      *
      * @dataProvider providePropertyNamesAndSearchPatternAndMatchingPropertyNames
      */
@@ -1015,7 +1036,7 @@ trait DeclarationListTests
     }
 
     /**
-     * @return array<string, array{0: list<string>, 1: string}>
+     * @return array<string, array{0: list<non-empty-string>, 1: non-empty-string}>
      */
     public static function providePropertyNamesAndNonMatchingSearchPattern(): array
     {
@@ -1038,7 +1059,7 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $propertyNamesToSet
+     * @param list<non-empty-string> $propertyNamesToSet
      *
      * @dataProvider providePropertyNamesAndNonMatchingSearchPattern
      */
@@ -1083,7 +1104,7 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $propertyNamesToSet
+     * @param list<non-empty-string> $propertyNamesToSet
      *
      * @dataProvider provideDistinctPropertyNames
      */
@@ -1143,8 +1164,8 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $propertyNamesToSet
-     * @param list<string> $matchingPropertyNames
+     * @param list<non-empty-string> $propertyNamesToSet
+     * @param list<non-empty-string> $matchingPropertyNames
      *
      * @dataProvider providePropertyNamesAndSearchPatternAndMatchingPropertyNames
      */
@@ -1166,7 +1187,7 @@ trait DeclarationListTests
     /**
      * @test
      *
-     * @param list<string> $propertyNamesToSet
+     * @param list<non-empty-string> $propertyNamesToSet
      *
      * @dataProvider providePropertyNamesAndNonMatchingSearchPattern
      */
@@ -1197,7 +1218,7 @@ trait DeclarationListTests
     }
 
     /**
-     * @param list<string> $propertyNames
+     * @param list<non-empty-string> $propertyNames
      */
     private function setDeclarationsFromPropertyNames(array $propertyNames): void
     {
@@ -1205,7 +1226,7 @@ trait DeclarationListTests
     }
 
     /**
-     * @param list<string> $propertyNames
+     * @param list<non-empty-string> $propertyNames
      *
      * @return list<Declaration>
      */

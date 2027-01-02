@@ -247,16 +247,10 @@ parameters:
 			path: ../../tests/Unit/Property/SelectorTest.php
 
 		-
-			message: '#^Parameter \#1 \$propertyName of class Sabberworm\\CSS\\Property\\Declaration constructor expects non\-empty\-string, string given\.$#'
+			message: '#^Parameter \#1 \$propertyNames of static method Sabberworm\\CSS\\Tests\\Unit\\RuleSet\\DeclarationBlockTest\:\:createDeclarationsFromPropertyNames\(\) expects list\<non\-empty\-string\>, list\<string\> given\.$#'
 			identifier: argument.type
-			count: 19
+			count: 1
 			path: ../../tests/Unit/RuleSet/DeclarationBlockTest.php
-
-		-
-			message: '#^Parameter \#1 \$propertyName of class Sabberworm\\CSS\\Property\\Declaration constructor expects non\-empty\-string, string given\.$#'
-			identifier: argument.type
-			count: 19
-			path: ../../tests/Unit/RuleSet/RuleSetTest.php
 
 		-
 			message: '#^Parameter \#2 \$haystack of static method PHPUnit\\Framework\\Assert\:\:assertCount\(\) expects Countable\|iterable, array\<mixed\>\|bool\|float\|int\|string\|null given\.$#'
