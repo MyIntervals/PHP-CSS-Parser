@@ -146,6 +146,8 @@ composer check:tests:unit
 ### Layout and structure of PHPUnit tests
 
 - Data providers should be located directly above the first test that uses them.
+- The `@dataProvider` annotation should be placed _below_ the `@param`
+  annotations (if there are any).
 - In a test method, place a blank line between those sections in the test to
   make the test structure more obvious:
     - setup (optional): prepare objects and data needed for the test
