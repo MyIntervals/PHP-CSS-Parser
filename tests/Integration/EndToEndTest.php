@@ -30,12 +30,23 @@ final class EndToEndTest extends TestCase
             'empty' => ['own/empty.css'],
         ];
     }
+    /**
+     * @return array<non-empty-string, array{0: non-empty-string}>
+     */
+    public static function provideThirdPartyCssFixtures(): array
+    {
+        return [
+            'Simple.css (un-minified)' => ['3rd-party/simple.css'],
+            'Simple.css (minified)' => ['3rd-party/simple.min.css'],
+        ];
+    }
 
     /**
      * @test
      *
      * @param non-empty-string $fixture
      * @dataProvider provideOwnCssFixtures
+     * @dataProvider provideThirdPartyCssFixtures
      */
     public function parseWithStrictParsingAndRenderWithDefaultOutputFormatCreatesFunctionallyEquivalentCss(
         string $fixture
@@ -58,6 +69,7 @@ final class EndToEndTest extends TestCase
      *
      * @param non-empty-string $fixture
      * @dataProvider provideOwnCssFixtures
+     * @dataProvider provideThirdPartyCssFixtures
      */
     public function parseWithLenientParsingAndRenderWithDefaultOutputFormatCreatesFunctionallyEquivalentCss(
         string $fixture
@@ -80,6 +92,7 @@ final class EndToEndTest extends TestCase
      *
      * @param non-empty-string $fixture
      * @dataProvider provideOwnCssFixtures
+     * @dataProvider provideThirdPartyCssFixtures
      */
     public function parseWithStrictParsingAndRenderWithCompactOutputFormatCreatesFunctionallyEquivalentCss(
         string $fixture
@@ -102,6 +115,7 @@ final class EndToEndTest extends TestCase
      *
      * @param non-empty-string $fixture
      * @dataProvider provideOwnCssFixtures
+     * @dataProvider provideThirdPartyCssFixtures
      */
     public function parseWithLenientParsingRenderWithCompactOutputFormatCreatesFunctionallyEquivalentCss(
         string $fixture
@@ -124,6 +138,7 @@ final class EndToEndTest extends TestCase
      *
      * @param non-empty-string $fixture
      * @dataProvider provideOwnCssFixtures
+     * @dataProvider provideThirdPartyCssFixtures
      */
     public function parseWithStrictParsingRenderWithPrettyOutputFormatCreatesFunctionallyEquivalentCss(
         string $fixture
@@ -146,6 +161,7 @@ final class EndToEndTest extends TestCase
      *
      * @param non-empty-string $fixture
      * @dataProvider provideOwnCssFixtures
+     * @dataProvider provideThirdPartyCssFixtures
      */
     public function parseWithLenientParsingAndRenderWithPrettyOutputFormatCreatesFunctionallyEquivalentCss(
         string $fixture
