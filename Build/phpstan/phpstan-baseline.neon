@@ -187,18 +187,6 @@ parameters:
 			path: ../../tests/Functional/Value/ValueTest.php
 
 		-
-			message: '#^Cannot call method getLineNumber\(\) on Sabberworm\\CSS\\Value\\Value\|string\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: ../../tests/Legacy/ParserTest.php
-
-		-
-			message: '#^Cannot call method render\(\) on Sabberworm\\CSS\\Value\\Value\|string\.$#'
-			identifier: method.nonObject
-			count: 1
-			path: ../../tests/Legacy/ParserTest.php
-
-		-
 			message: '#^Method Sabberworm\\CSS\\Tests\\Unit\\Comment\\CommentContainerTest\:\:provideAlternativeNonemptyCommentArray\(\) should return array\<non\-empty\-string, array\{non\-empty\-list\<Sabberworm\\CSS\\Comment\\Comment\>\}\> but returns array\<non\-empty\-string, array\{list\<Sabberworm\\CSS\\Comment\\Comment\>\}\>\.$#'
 			identifier: return.type
 			count: 1
