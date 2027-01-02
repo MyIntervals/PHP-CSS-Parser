@@ -135,11 +135,13 @@ class RuleSet implements CSSElement, CSSListItem, Positionable, DeclarationList
                 $siblingColumnNumber = $sibling->getColumnNumber();
                 foreach ($this->declarations as $declarationsForAProperty) {
                     foreach ($declarationsForAProperty as $declaration) {
+                        $declarationColumnNumber = $declaration->getColumnNumber();
                         if (
                             $declaration->getLineNumber() === $siblingLineNumber
-                            && $declaration->getColumnNumber() >= $siblingColumnNumber
+                            && $declarationColumnNumber >= $siblingColumnNumber
                         ) {
-                            $declaration->setPosition($siblingLineNumber, $declaration->getColumnNumber() + 1);
+                            $nextColumnNumber = is_int($declarationColumnNumber) ? $declarationColumnNumber + 1 : null;
+                            $declaration->setPosition($siblingLineNumber, $nextColumnNumber);
                         }
                     }
                 }

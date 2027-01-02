@@ -35,6 +35,7 @@ Please also have a look at our
 
 ### Fixed
 
+- Avoid type errors in`RuleSet` if no column number has been set (#1854)
 - Provide a class name in parsing exceptions (#1818)
 - Improve some type annotations (#1809, #1823, #1824, #1830, #1836)
 - Render a carriage return or form feed in a string as an escape instead of
