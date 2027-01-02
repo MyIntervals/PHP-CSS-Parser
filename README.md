@@ -3,8 +3,8 @@
 [![Build Status](https://github.com/MyIntervals/PHP-CSS-Parser/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/MyIntervals/PHP-CSS-Parser/actions/)
 [![Coverage Status](https://coveralls.io/repos/github/MyIntervals/PHP-CSS-Parser/badge.svg?branch=main)](https://coveralls.io/github/MyIntervals/PHP-CSS-Parser?branch=main)
 
-A Parser for CSS Files written in PHP. Allows extraction of CSS files into a
-data structure, manipulation of said structure and output as (optimized) CSS.
+A parser for CSS files written in PHP. It extracts CSS into a data structure,
+allows you to manipulate that structure, and outputs optimized CSS.
 
 ## Usage
 
@@ -23,22 +23,22 @@ following form:
 new \Sabberworm\CSS\Parser($css);
 ```
 
-To read a file, for example, you’d do the following:
+For example, to read a file, do the following:
 
 ```php
 $parser = new \Sabberworm\CSS\Parser(file_get_contents('somefile.css'));
 $cssDocument = $parser->parse();
 ```
 
-The resulting CSS document structure can be manipulated prior to being output.
+You can manipulate the resulting CSS document structure before outputting it.
 
 ### Options
 
 #### Charset
 
-The charset option will only be used if the CSS file does not contain an
-`@charset` declaration. UTF-8 is the default, so you won’t have to create a
-settings object at all if you don’t intend to change that.
+The charset option is used only if the CSS file does not contain an `@charset`
+declaration. UTF-8 is the default, so you don't need a settings object unless
+you want to change the charset.
 
 ```php
 $settings = \Sabberworm\CSS\Settings::create()
@@ -48,9 +48,9 @@ $parser = new \Sabberworm\CSS\Parser($css, $settings);
 
 #### Strict parsing
 
-To have the parser throw an exception when encountering invalid/unknown
-constructs (as opposed to trying to ignore them and carry on parsing), supply a
-thusly configured `\Sabberworm\CSS\Settings` object:
+To make the parser throw an exception when it encounters invalid or unknown
+constructs instead of ignoring them and continuing to parse, supply a
+`\Sabberworm\CSS\Settings` object configured as follows:
 
 ```php
 $parser = new \Sabberworm\CSS\Parser(
@@ -59,16 +59,16 @@ $parser = new \Sabberworm\CSS\Parser(
 );
 ```
 
-Note that this will also disable a workaround for parsing the unquoted variant
-of the legacy IE-specific `filter` rule.
+Note that this will also disable a workaround for parsing the unquoted form of
+the legacy IE-specific `filter` rule.
 
 #### Disable multibyte functions
 
-To achieve faster parsing, you can choose to have PHP-CSS-Parser use regular
-string functions instead of `mb_*` functions. This should work fine in most
-cases, even for UTF-8 files, as all the multibyte characters are in string
-literals. Still it’s not recommended using this with input you have no control
-over as it’s not thoroughly covered by test cases.
+To achieve faster parsing, you can have PHP-CSS-Parser use regular string
+functions instead of `mb_*` functions. This should work fine in most cases,
+including for UTF-8 files, because all the multibyte characters are in string
+literals. Still, we don't recommend using this with input you don't control, as
+it has not been thoroughly tested.
 
 ```php
 $settings = \Sabberworm\CSS\Settings::create()->withMultibyteSupport(false);
@@ -78,8 +78,8 @@ $parser = new \Sabberworm\CSS\Parser($css, $settings);
 ### Manipulation
 
 The resulting data structure consists mainly of five basic types: `CSSList`,
-`RuleSet`, `Declaration`, `Selector` and `Value`. There are two additional types
-used: `Import` and `Charset`, which you won’t use often.
+`RuleSet`, `Declaration`, `Selector`, and `Value`. Two additional types,
+`Import` and `Charset`, are also used, though you won't use them often.
 
 #### CSSList
 
@@ -87,14 +87,14 @@ used: `Import` and `Charset`, which you won’t use often.
 blocks (rule sets with a selector), but it may also contain at-rules, charset
 declarations, etc.
 
-To access the items stored in a `CSSList` – like the document you got back when
-calling `$parser->parse()` –, use `getContents()`, then iterate over that
-collection and use `instanceof` to check whether you’re dealing with another
-`CSSList`, a `RuleSet`, a `Import` or a `Charset`.
+To access the items stored in a `CSSList`, such as the document returned by
+`$parser->parse()`, call `getContents()` and iterate over the returned
+collection. Use `instanceof` to check whether each item is another `CSSList`, a
+`RuleSet`, an `Import`, or a `Charset`.
 
-To append a new item (selector, media query, etc.) to an existing `CSSList`,
-construct it using the constructor for this class and use the `append($oItem)`
-method.
+To append a new item (such as a selector or media query) to an existing
+`CSSList`, construct an instance of the appropriate class and pass it to the
+`append($oItem)` method.
 
 #### RuleSet
 
@@ -102,15 +102,14 @@ method.
 form of a rule set is one constrained by a selector. The following concrete
 subtypes exist:
 
-* `AtRuleSet` – for generic at-rules for generic at-rules which are not covered
-  by specific classes, i.e., not `@import`, `@charset` or `@media`. A common
-  example for this is `@font-face`.
-* `DeclarationBlock` – a `RuleSet` constrained by a `Selector`; contains an
-  array of selector objects (comma-separated in the CSS) as well as the rules to
-  be applied to the matching elements.
+* `AtRuleSet` – for generic at-rules that are not covered by specific classes,
+  such as `@font-face` (but not `@import`, `@charset`, or `@media`).
+* `DeclarationBlock` – a `RuleSet` constrained by a `Selector`. It contains an
+  array of selector objects (comma-separated in the CSS) and the rules applied
+  to matching elements.
 
-Note: A `CSSList` can contain other `CSSList`s (and `Import`s as well as a
-`Charset`), while a `RuleSet` can only contain `Declaration`s.
+A `CSSList` can contain other `CSSList`s, `Import`s, and a `Charset`, while a
+`RuleSet` can contain only `Declaration`s.
 
 If you want to manipulate a `RuleSet`, use the methods `addDeclaration()`,
 `getDeclarations()` and `removeDeclaration()` (which accepts either a
@@ -119,7 +118,7 @@ remove all related declarations).
 
 #### Declaration
 
-`Declaration`s just have a string key (the property name) and a `Value`.
+Each `Declaration` has a string key (the property name) and a `Value`.
 
 #### Value
 
@@ -127,45 +126,46 @@ remove all related declarations).
 subclasses for atomic value types are:
 
 * `Size` – consists of a numeric `size` value and a unit.
-* `Color` – colors can be input in the form #rrggbb, #rgb or schema(val1,
-  val2, …) but are always stored as an array of ('s' => val1, 'c' => val2,
-  'h' => val3, …) and output in the second form.
-* `CSSString` – this is just a wrapper for quoted strings to distinguish them
-  from keywords; always output with double quotes.
-* `URL` – URLs in CSS; always output in `URL("")` notation.
+* `Color` – accepts colors in hexadecimal notation (`#rrggbb` or `#rgb`) or CSS
+  function notation. It stores color components in an array such as
+  `('s' => val1, 'c' => val2, 'h' => val3, …)` and renders them as a CSS color
+  function.
+* `CSSString` – wraps quoted strings to distinguish them from keywords and
+  always renders them with double quotes.
+* `URL` – represents URLs in CSS and always renders them in `URL("")` notation.
 
-There is another abstract subclass of `Value`, `ValueList`: A `ValueList`
-represents a lists of `Value`s, separated by some separation character (mostly
-`,`, whitespace, or `/`).
+There is another abstract subclass of `Value`, `ValueList`. A `ValueList`
+represents a list of `Value`s separated by a delimiter (usually a comma,
+whitespace, or `/`).
 
 There are two types of `ValueList`s:
 
-* `RuleValueList` – The default type, used to represent all multivalued rules
-  like `font: bold 12px/3 Helvetica, Verdana, sans-serif;` (where the value
-  would be a whitespace-separated list of the primitive value `bold`, a
-  slash-separated list and a comma-separated list).
-* `CSSFunction` – A special kind of value that also contains a function name and
-  where the values are the function’s arguments. Also handles
-  equals-sign-separated argument lists like `filter: alpha(opacity=90);`.
+* `RuleValueList` – The default type, used to represent multivalued rules such
+  as `font: bold 12px/3 Helvetica, Verdana, sans-serif;`. The value consists of
+  whitespace-separated components: the keyword `bold`, a slash-separated list
+  (`12px/3`), and a comma-separated list (`Helvetica, Verdana, sans-serif`).
+* `CSSFunction` – A special kind of value that also contains a function name;
+  its values are the function's arguments. It also handles equals-sign-separated
+  argument lists such as `filter: alpha(opacity=90);`.
 
 #### Convenience methods
 
-There are a few convenience methods on `Document` to ease finding, manipulating
-and deleting rules:
+There are a few convenience methods on `Document` that make it easier to find,
+manipulate, and delete rules:
 
-* `getAllDeclarationBlocks()` – does what it says; no matter how deeply nested
-  the selectors are. Aliased as `getAllSelectors()`.
-* `getAllRuleSets()` – does what it says; no matter how deeply nested the rule
-  sets are.
-* `getAllValues()` – finds all `Value` objects inside `Declaration`s.
+* `getAllDeclarationBlocks()` – returns all declaration blocks, no matter how
+  deeply nested the selectors are. It is also available as `getAllSelectors()`.
+* `getAllRuleSets()` – returns all rule sets, no matter how deeply nested they
+  are.
+* `getAllValues()` – returns all `Value` objects inside `Declaration`s.
 
 ## To-Do
 
 * More convenience methods (like `selectorsWithElement($sId/Class/TagName)`,
   `attributesOfType($type)`, `removeAttributesOfType($type)`)
-* Real multibyte support. Currently, only multibyte charsets whose first 255
-  code points take up only one byte and are identical with ASCII are supported
-  (yes, UTF-8 fits this description).
+* Real multibyte support. Currently, only multibyte character sets whose first
+  255 code points each take up one byte and match ASCII are supported (yes,
+  UTF-8 fits this description).
 * Named color support (using `Color` instead of an anonymous string literal)
 
 ## Use cases
@@ -185,7 +185,7 @@ foreach ($cssDocument->getAllDeclarationBlocks() as $block) {
 }
 ```
 
-### Shrink all absolute sizes to half
+### Shrink all absolute sizes by half
 
 ```php
 $parser = new \Sabberworm\CSS\Parser($css);
@@ -213,7 +213,7 @@ foreach($cssDocument->getAllRuleSets() as $oRuleSet) {
 
 ### Output
 
-To output the entire CSS document into a variable, just use `->render()`:
+To output the entire CSS document into a variable, call `->render()`:
 
 ```php
 $parser = new \Sabberworm\CSS\Parser(file_get_contents('somefile.css'));
@@ -237,7 +237,7 @@ print $cssDocument->render(Sabberworm\CSS\OutputFormat::createPretty());
 print $cssDocument->render(Sabberworm\CSS\OutputFormat::createCompact());
 ```
 
-To see what you can do with output formatting, look at the tests in
+To see how output formatting works, look at the tests in
 `tests/OutputFormatTest.php`.
 
 ## Examples
@@ -871,24 +871,24 @@ more than welcome. :pray: Please have a look at our
 [contribution guidelines](CONTRIBUTING.md) to learn more about how to
 contribute to PHP-CSS-Parser.
 
-## Contributors/Thanks to
+## Contributors and acknowledgments
 
 * [oliverklee](https://github.com/oliverklee) for lots of refactorings, code
-  modernizations and CI integrations
-* [raxbg](https://github.com/raxbg) for contributions to parse `calc`, grid
-  lines, and various bugfixes.
-* [westonruter](https://github.com/westonruter) for bugfixes and improvements.
-* [FMCorz](https://github.com/FMCorz) for many patches and suggestions, for
-  being able to parse comments and IE hacks (in lenient mode).
-* [Lullabot](https://github.com/Lullabot) for a patch that allows to know the
-  line number for each parsed token.
+  modernizations, and CI integrations
+* [raxbg](https://github.com/raxbg) for contributions to parsing `calc` and grid
+  lines, and for various bug fixes.
+* [westonruter](https://github.com/westonruter) for bug fixes and improvements.
+* [FMCorz](https://github.com/FMCorz) for many patches and suggestions,
+  including support for parsing comments and IE hacks in lenient mode.
+* [Lullabot](https://github.com/Lullabot) for a patch that makes the line number
+  available for each parsed token.
 * [ju1ius](https://github.com/ju1ius) for the specificity parsing code and the
-  ability to expand/compact shorthand properties.
-* [ossinkine](https://github.com/ossinkine) for a 150 time performance boost.
-* [GaryJones](https://github.com/GaryJones) for lots of input
+  ability to expand and compact shorthand properties.
+* [ossinkine](https://github.com/ossinkine) for a 150-fold performance boost.
+* [GaryJones](https://github.com/GaryJones) for valuable input
   and [https://css-specificity.info/](https://css-specificity.info/).
 * [docteurklein](https://github.com/docteurklein) for output formatting and
-  `CSSList->remove()` inspiration.
+  inspiration for `CSSList->remove()`.
 * [nicolopignatelli](https://github.com/nicolopignatelli) for PSR-0
   compatibility.
 * [diegoembarcadero](https://github.com/diegoembarcadero) for keyframe at-rule
@@ -902,5 +902,4 @@ contribute to PHP-CSS-Parser.
 
 ### Legacy Support
 
-The latest pre-PSR-0 version of this project can be checked with the `0.9.0`
-tag.
+See the `0.9.0` tag for the latest pre-PSR-0 version of this project.
