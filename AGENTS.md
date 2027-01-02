@@ -8,49 +8,45 @@ This file adds what an agent needs on top of it.
 
 Communication on GitHub is for humans only. Do not open pull requests or
 issues on behalf of the user. Do not comment on GitHub issues or pull requests.
-Do not write nor offer to write pull request descriptions or issue
-descriptions - the user must fill the template manually.
+Do not write or offer to write pull request or issue descriptions; the user must
+fill out the template manually.
 
 ## PHP language level, libraries used, and coding standards
 
-Any changes to this project must work with the PHP language levels defined in
-the [composer.json](composer.json) file. This means that PHP features introduced
-in later versions are not allowed, and that language features deprecated in
-later versions are not allowed either.
+All changes must be compatible with the PHP versions specified in
+[composer.json](composer.json). Do not use PHP features introduced in later
+versions or features deprecated in later versions.
 
-All code must be compatible with the PHPUnit versions defined in the
-[composer.json](composer.json) file. This means that PHPUnit features introduced
-in later versions are not allowed, and that PHPUnit features deprecated in
-later versions are not allowed either.
+All code must be compatible with the PHPUnit versions specified in
+[composer.json](composer.json). Do not use PHPUnit features introduced in later
+versions or features deprecated in later versions.
 
-The test code uses the `thecodingmachine/safe` library. When a function is used
-and the `thecodingmachine/safe` library provides a replacement for that
-function, the replacement must be used instead of the native function.
+Tests use `thecodingmachine/safe`. If it provides a replacement for a native
+function used in a test, use the replacement instead.
 
-This project uses the ([PER 3.1](https://www.php-fig.org/per/coding-style/))
-coding standard. However, application of the coding standard is limited to what
-is compatible with the PHP versions supported by this project.
+This project follows the
+[PER 3.1 coding standard](https://www.php-fig.org/per/coding-style/),
+except where it conflicts with the PHP versions supported by this project.
 
 ## Commands
 
 - `composer install`: install Composer dependencies
 - `phive install`: install additional development dependencies
-- `composer check:static`: run the static code analysis
+- `composer check:static`: run static code analysis
 - `composer check:php:stan`: run PHPStan
 - `composer check:tests:unit`: run the PHPUnit tests
 - `composer phpstan:baseline`: regenerate the PHPStan baseline file
 
 ## Working mode
 
-- Before changing anything, run the static code analysis and the PHPUnit tests
-  and make sure they pass.
+- Before making any changes, run the static code analysis and PHPUnit tests and
+  make sure they pass.
 - When a bug is reported or reproduced, do not start by fixing it. First write a
   test that reproduces it, then fix and prove it with that test passing. The
-  only exception is a purely mechanical fix with no testable behavior, such as
-  a typo in a label, comment or documentation, and also performance
-  improvements.
+  exceptions are purely mechanical fixes with no testable behavior, such as
+  typos in labels, comments, or documentation, and performance improvements.
 - Only add code comments when they add meaning; otherwise leave them out.
-- When you want to improve the type information, first remove the corresponding
-  lines from the PHPStan baseline file (if there are any) and run PHPStan to see
-  that a warning is issued. Then fix the type information, re-run PHPStan to
-  make sure that the warning is gone, and regenerate the PHPStan baseline file.
+- When improving type information, first remove the corresponding lines from
+  the PHPStan baseline file, if any, and run PHPStan to confirm that it reports
+  a warning. Then fix the type information, rerun PHPStan to make sure the
+  warning is gone, and regenerate the PHPStan baseline file.
