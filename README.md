@@ -674,6 +674,7 @@ class Sabberworm\CSS\CSSList\Document#4 (2) {
 ## Class diagram
 
 ```mermaid
+    %% start of the generated part
 classDiagram
     direction LR
 
@@ -857,6 +858,7 @@ classDiagram
     Declaration ..> Comment: dependency
     RuleSet ..> Comment: dependency
     ValueList ..> Value: dependency
+    %% end of the generated part
 ```
 
 ## API and deprecation policy
