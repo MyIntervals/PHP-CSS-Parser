@@ -120,7 +120,9 @@ final class CalcFunctionTest extends TestCase
 
         $result = $subject->getArrayRepresentation();
 
-        self::assertCount(2, $result['components'] ?? null);
+        $components = $result['components'] ?? null;
+        self::assertIsArray($components);
+        self::assertCount(2, $components);
         self::assertSame('CalcRuleValueList', $result['components'][0]['class'] ?? null);
         self::assertCount(3, $result['components'][0]['components'] ?? null);
     }

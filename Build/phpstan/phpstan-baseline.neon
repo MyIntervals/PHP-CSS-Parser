@@ -257,9 +257,3 @@ parameters:
 			identifier: argument.type
 			count: 19
 			path: ../../tests/Unit/RuleSet/RuleSetTest.php
-
-		-
-			message: '#^Parameter \#2 \$haystack of static method PHPUnit\\Framework\\Assert\:\:assertCount\(\) expects Countable\|iterable, array\<mixed\>\|bool\|float\|int\|string\|null given\.$#'
-			identifier: argument.type
-			count: 1
-			path: ../../tests/Unit/Value/CalcFunctionTest.php
