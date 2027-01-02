@@ -27,7 +27,39 @@ final class EndToEndTest extends TestCase
     public static function provideOwnCssFixtures(): array
     {
         return [
+            'IE hacks' => ['own/ie.css'],
+            'Unicode range' => ['own/unicode-range.css'],
+            'WebKit vendor prefix' => ['own/webkit.css'],
+            'declarations with values' => ['own/values.css'],
+            'different specificities' => ['own/specificity.css'],
             'empty' => ['own/empty.css'],
+            'escaped identifier' => ['own/identifier-escapes.css'],
+            'example 1 from the README' => ['own/1readme.css'],
+            'example 2 from the README' => ['own/2readme.css'],
+            'functions' => ['own/functions.css'],
+            'inner color' => ['own/inner-color.css'],
+            'keyframe selector' => ['own/keyframe-selector-validation.css'],
+            'nested CSS' => ['own/nested.css'],
+            'selector escaping' => ['own/selector-escapes.css'],
+            'trailing whitespace' => ['own/trailing-whitespace.css'],
+            // '!important' => ['own/important.css'], // fails
+            // 'URLs' => ['own/url.css'], // fails
+            // 'Unicode characters' => ['own/unicode.css'], // fails
+            // 'at-rules' => ['own/atrules.css'], // fails
+            // 'calc()' => ['own/calc.css'], // fails
+            // 'case insensitivity' => ['own/case-insensitivity.css'], // fails
+            // 'colors' => ['own/colortest.css'], // fails
+            // 'comments in different places' => ['own/comments.css'], // fails
+            // 'escaped tokens' => ['own/escaped-tokens.css'], // fails
+            // 'grid with line names' => ['own/grid-linename.css'], // fails
+            // 'large z index' => ['own/large-z-index.css'], // fails
+            // 'line numbers' => ['own/line-numbers.css'], // fails
+            // 'lonely import' => ['own/lonely-import.css'], // fails
+            // 'namespaces' => ['own/namespaces.css'], // fails
+            // 'nested calc()' => ['own/calc-nested.css'], // fails
+            // 'scientific number notation' => ['own/scientific-notation-numbers.css'], // fails
+            // 'selector ignores' => ['own/selector-ignores.css'], // fails
+            // 'sizes with slashes' => ['own/slashed.css'], // fails
         ];
     }
 

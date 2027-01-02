@@ -40,6 +40,8 @@ use function Safe\preg_match;
  */
 final class ParserTest extends TestCase
 {
+    private const INTEGRATION_FIXTURES_DIRECTORY = __DIR__ . '/../Integration/Fixtures/own';
+
     private const LEGACY_FIXTURES_DIRECTORY = __DIR__ . '/fixtures';
 
     /**
@@ -64,6 +66,7 @@ final class ParserTest extends TestCase
      */
     public function validateFixtureFiles(): void
     {
+        $this->checkFixturesInDirectory(self::INTEGRATION_FIXTURES_DIRECTORY);
         $this->checkFixturesInDirectory(self::LEGACY_FIXTURES_DIRECTORY);
     }
 
@@ -926,11 +929,15 @@ body {background-color: red;}';
 
     private function parsedStructureForFile(string $filename, ?Settings $settings = null): Document
     {
+        $fullIntegrationFixturePath = self::INTEGRATION_FIXTURES_DIRECTORY . "/$filename.css";
         $fullLegacyFixturePath = self::LEGACY_FIXTURES_DIRECTORY . "/$filename.css";
-        if (\file_exists($fullLegacyFixturePath)) {
+        if (file_exists($fullIntegrationFixturePath)) {
+            $fullPath = $fullIntegrationFixturePath;
+        } elseif (file_exists($fullLegacyFixturePath)) {
             $fullPath = $fullLegacyFixturePath;
         } else {
             $message = "Fixture file not found: $filename.css"
+                . "\n- Integration fixture file not found: $fullIntegrationFixturePath"
                 . "\n- Legacy fixture file not found: $fullLegacyFixturePath";
             throw new \RuntimeException($message);
         }
