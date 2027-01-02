@@ -47,6 +47,17 @@ code to this project, you agree to license your contribution under the same
 terms, and you are responsible for ensuring that your contribution does not
 violate any third-party licenses.
 
+## Repository layout
+
+- `.github/`: CI workflows and GitHub configuration files
+- `.phive/`: PHIVE configuration file and PHARS for some non-Composer
+  development tools
+- `bin/`: script used for generating examples in the README
+- `Build/`: configuration files for the development tools
+- `docs/`: documentation
+- `src/`: production source code
+- `tests/`: PHPUnit tests
+
 ## About code reviews
 
 After you have submitted a pull request, the maintainers will review your
